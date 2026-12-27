@@ -82,3 +82,6 @@ function curves(c,paths,step){
  }
  c.restore()
 }
+
+// Let the numerical tests exercise the same update rule as the browser.
+if (typeof module !== "undefined") module.exports = { loss, trace };
