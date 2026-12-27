@@ -1,4 +1,4 @@
-const palette=['#5cdfff','#ffb252','#a88bff','#ff7699','#63efb1','#fe7f50','#5d98ff','#e6f36d','#ef91ff','#28decf'];
+const palette=['#ffe3b0','#e090c2','#ce7652','#efc351','#ed775d','#cca0ec','#c4c89b','#f6a172','#fb819e','#f8d4da'];
 const wrong=DATA.map((p,i)=>p[4]>=0&&p[3]!==p[4]?i:-1).filter(i=>i>=0);
 const sizes=palette.map((_,n)=>DATA.filter(p=>p[3]===n).length);
 function render(c,w,h,az,tilt,zoom=1,picked=-1,filter=-1,mode='all',poster=false){
@@ -11,12 +11,12 @@ function render(c,w,h,az,tilt,zoom=1,picked=-1,filter=-1,mode='all',poster=false
  c.save();
  c.beginPath();c.rect(0,0,w,h);c.clip();
  const gradient=c.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h)*.62);
- gradient.addColorStop(0,'#1a2041');gradient.addColorStop(1,'#0b1021');c.fillStyle=gradient;c.fillRect(0,0,w,h);
- for(let i=0;i<180;i++){c.fillStyle=i%3?'#394367':'#576286';c.fillRect((i*101.822*w)%w,((i+3)*13.1345*h)%h,1,1)}
+ gradient.addColorStop(0,'#302423');gradient.addColorStop(1,'#151314');c.fillStyle=gradient;c.fillRect(0,0,w,h);
+ for(let i=0;i<180;i++){c.fillStyle=i%3?'#55423b':'#725849';c.fillRect((i*101.822*w)%w,((i+3)*13.1345*h)%h,1,1)}
  c.lineWidth=.8;
  const draw=(p,q,col)=>{c.strokeStyle=col;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()};
  for(let i=-6;i<=6;i++){
-   let t=i/6,tone=i===0?'#37476b':'#263454';
+   let t=i/6,tone=i===0?'#57433a':'#3a302e';
    draw(project(t,.86,-1),project(t,.86,1),tone);
    draw(project(-1,.86,t),project(1,.86,t),tone);
  }
@@ -28,7 +28,7 @@ function render(c,w,h,az,tilt,zoom=1,picked=-1,filter=-1,mode='all',poster=false
  let rad=poster?2.5:Math.min(3.15,Math.max(1.85,h*.0054));rad*=Math.sqrt(zoom);
  for(let pt of order){
    const {a,b,d,l,on,error}=pt;
-   if(!on){c.fillStyle='#7584b72e';dot(a,b,rad*.66);continue}
+   if(!on){c.fillStyle='#9986752e';dot(a,b,rad*.66);continue}
    let r=rad*(1+.45*d)*(mode==='err'?1.85:1);
    c.fillStyle=palette[l];c.globalAlpha=.09;dot(a,b,r*2.05);
    c.globalAlpha=Math.min(1,.8+.32*d);dot(a,b,r);

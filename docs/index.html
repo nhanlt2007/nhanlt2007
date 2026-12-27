@@ -5,37 +5,37 @@
 <title>Digit Atlas · Lâm Thành Nhân</title>
 <meta name="description" content="Khám phá 1.797 chữ số viết tay trong không gian 3D. Xem sáu mẫu KNN đoán sai.">
 <style>
-:root{color-scheme:dark;--ink:#f4f5ff;--soft:#a6b4ce;--line:#29334b;--teal:#77f4da;--coral:#ffad97;--panel:#101729}*{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#080d1a}
+:root{color-scheme:dark;--ink:#f7eee5;--soft:#c3af99;--line:#413532;--teal:#ffbc86;--coral:#f69a8b;--panel:#191617}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#110f10}
 main{width:min(1260px,94vw);margin:auto;padding:22px 0 32px}
 a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 nav,header,.bar,.switches,.metric,.foot,.controls,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 nav{padding-bottom:17px;border-bottom:1px solid var(--line);font-size:14px}
 nav a:first-child{font-weight:650;display:flex;gap:10px;align-items:center;color:var(--ink)}
-.logo{width:27px;height:25px;background:radial-gradient(circle at 20% 23%,#9979ff 15%,transparent 17%),radial-gradient(circle at 78% 26%,#fd9995 15%,transparent 17%),radial-gradient(circle at 50% 78%,var(--teal) 15%,transparent 17%)}
-header{margin:26px 0 23px;gap:24px}h1{margin:0;font-size:clamp(40px,4.9vw,68px);letter-spacing:-.055em;line-height:1.08}h1 span{color:var(--teal)}p{margin:7px 0 0;color:var(--soft)}
+.logo{width:27px;height:25px;background:radial-gradient(circle at 20% 23%,#df8059 15%,transparent 17%),radial-gradient(circle at 78% 26%,#fd9995 15%,transparent 17%),radial-gradient(circle at 50% 78%,var(--teal) 15%,transparent 17%)}
+header{margin:26px 0 23px;gap:24px}h1{font-family:Georgia,serif;font-weight:500;margin:0;font-size:clamp(40px,4.9vw,68px);letter-spacing:-.038em;line-height:1.08}h1 span{color:var(--teal)}p{margin:7px 0 0;color:var(--soft)}
 .metric{gap:23px}.metric div{padding-left:22px;border-left:1px solid var(--line)}.metric b{font-size:26px;display:block;letter-spacing:-.03em}.metric small{color:var(--soft);font-size:13px}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 306px;gap:17px}
 section,aside{border:1px solid var(--line);border-radius:17px;background:var(--panel);overflow:hidden}section{display:flex;flex-direction:column}
-button,input{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid #394660;background:#182038;border-radius:9px;font-size:14px;font-weight:580;cursor:pointer;line-height:1.3}
-button:hover,button:focus-visible{border-color:var(--teal);filter:brightness(1.15)}button[aria-pressed=true]{background:var(--teal);color:#09242c;border-color:var(--teal)}
+button,input{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid #51413a;background:#2b2322;border-radius:9px;font-size:14px;font-weight:580;cursor:pointer;line-height:1.3}
+button:hover,button:focus-visible{border-color:var(--teal);filter:brightness(1.15)}button[aria-pressed=true]{background:var(--teal);color:#271915;border-color:var(--teal)}
 .bar{padding:15px 17px;border-bottom:1px solid var(--line)}.switches,.controls{justify-content:flex-start;gap:6px}.controls button{padding:8px 10px}#err{color:var(--coral)}#err[aria-pressed=true]{color:#191525;background:var(--coral);border-color:var(--coral)}
 .scene{position:relative;min-height:395px;height:49vh;max-height:630px;flex:auto;isolation:isolate}#view{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#view:active{cursor:grabbing}
-#tip,.count{position:absolute;background:#10172be6;border:1px solid var(--line);border-radius:7px;padding:5px 10px;pointer-events:none;font-size:13px}.count{top:13px;left:16px;color:var(--soft);font:12px Menlo,monospace}
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:11px 10px;border-top:1px solid var(--line)}.legend button{background:transparent;padding:7px 10px;gap:6px;border-color:transparent;color:white}.legend button[aria-pressed=true]{border-color:var(--d);background:#222d49}.legend i{border-radius:100%;width:10px;height:10px;background:var(--d)}
+#tip,.count{position:absolute;background:#171314ee;border:1px solid var(--line);border-radius:7px;padding:5px 10px;pointer-events:none;font-size:13px}.count{top:13px;left:16px;color:var(--soft);font:12px Menlo,monospace}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:11px 10px;border-top:1px solid var(--line)}.legend button{background:transparent;padding:7px 10px;gap:6px;border-color:transparent;color:white}.legend button[aria-pressed=true]{border-color:var(--d);background:#3a2b25}.legend i{border-radius:100%;width:10px;height:10px;background:var(--d)}
 aside{padding:24px;display:flex;flex-direction:column;gap:14px}h2{font-size:19px;letter-spacing:-.025em;margin:0}
 .tag{font:12px Menlo,monospace;letter-spacing:.05em;color:var(--teal)}
 #sample{width:min(172px,90%);align-self:center;margin:3px auto;image-rendering:pixelated}.values{display:flex;gap:14px}.values div{flex:1;border-top:1px solid var(--line);padding-top:9px}.values span{font-size:13px;color:var(--soft)}.values strong{display:block;font-size:28px}
 #note{font-size:14px;min-height:64px;margin:0}#prev,#next{flex:1}.row.nav{margin-top:auto;gap:7px}
 details{margin:18px 0;border-bottom:1px solid var(--line);padding:0 0 15px}
 summary{cursor:pointer;font-weight:600}details p{max-width:940px;font-size:15px}.foot{font-size:13px;color:var(--soft)}footer{margin-top:23px}.sky{position:relative;height:100px;border-radius:12px;overflow:hidden;margin-top:12px}.sky img{width:100%;height:100%;object-fit:cover;object-position:center 76%}
-#lookup{padding-top:13px}#lookup input{border:1px solid #43516d;border-radius:8px;background:#0d1323;padding:11px;width:min(540px,100%)}#results{padding-left:20px;line-height:1.9}
+#lookup{padding-top:13px}#lookup input{border:1px solid #684d3f;border-radius:8px;background:#1d1817;padding:11px;width:min(540px,100%)}#results{padding-left:20px;line-height:1.9}
 @media(max-width:980px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:110px 1fr;gap:12px 21px;padding:18px}aside>.row:first-child,.row.nav{grid-column:1/-1}#sample{grid-row:2/4;align-self:start;width:100%}#note{min-height:0}.metric div:first-child{border:0;padding:0}.scene{min-height:320px;height:48vh}}
 @media(max-width:600px){main{width:94vw;padding-top:14px}header{margin:16px 0;gap:12px}h1{font-size:40px}p{font-size:14px}.metric{gap:15px}.metric div{padding-left:13px}.metric b{font-size:21px}.metric small{font-size:12px}button{font-size:13px;padding:8px 10px}.controls button{font-size:12px;padding:6px 9px}.bar{gap:8px;padding:10px}.scene{height:88vw;min-height:280px}.legend{gap:3px;padding:7px 4px}.legend button{padding:6px 7px;gap:4px}.layout{gap:10px}aside{grid-template-columns:83px 1fr;padding:14px}.values strong{font-size:22px}#note{font-size:13px}.foot{gap:6px}nav{font-size:13px}.sky{height:75px}}
 </style>
 </head>
 <body><main>
-<nav><a href="https://github.com/nhanlt2007"><span class="logo"></span>Lâm Thành Nhân</a><a href="https://github.com/nhanlt2007/nhanlt2007/blob/main/digits.py">Mã Python ↗</a></nav>
+<nav><a href="https://github.com/nhanlt2007"><span class="logo"></span>Lâm Thành Nhân</a><div><a href="./math.html">Toán ML →</a> &nbsp; · &nbsp; <a href="https://github.com/nhanlt2007/nhanlt2007/blob/main/digits.py">Python ↗</a></div></nav>
 <header><div><h1>Digit Atlas<span>.</span></h1><p>Kéo để xoay bản đồ 3D. Chọn một điểm để xem chữ số viết tay.</p></div>
 <div class="metric"><div><b>1.797</b><small>mẫu chữ số</small></div><div><b>354 / 360</b><small>dự đoán đúng</small></div><div><b style="color:var(--teal)">98,33%</b><small>độ chính xác</small></div></div></header>
 <div class="layout">
@@ -83,7 +83,7 @@ function sync(){
  if(!choices.includes(selected))selected=choices[0];
  let p=DATA[selected],t=el('truth'),g=el('guess'),note=el('note');
  el('num').textContent='#'+String(selected).padStart(4,'0');
- t.textContent=p[3];t.style.color=palette[p[3]];g.textContent=p[4]<0?'—':p[4];g.style.color=p[4]===-1?'#a6b4ce':p[4]===p[3]?'#77f4da':'#ffad97';
+ t.textContent=p[3];t.style.color=palette[p[3]];g.textContent=p[4]<0?'—':p[4];g.style.color=p[4]===-1?'#c3af99':p[4]===p[3]?'#ffbc86':'#f69a8b';
  note.textContent=p[4]<0?'Mẫu huấn luyện. Ảnh này không tham gia tính độ chính xác.':p[3]===p[4]?'Dự đoán đúng. Nhãn thật trùng với kết quả bỏ phiếu của 5 láng giềng.':'Dự đoán sai. Mô hình đọc số '+p[3]+' thành số '+p[4]+'. Đây là một trong 6 lỗi trên tập kiểm tra.';
  const grid=el('sample').getContext('2d');grid.clearRect(0,0,192,192);tiles(grid,selected,0,0,192);
  el('sample').setAttribute('aria-label','Chữ viết tay số '+p[3]);
@@ -96,7 +96,7 @@ function sync(){
  el('play').textContent=play?'Dừng xoay':'Tự xoay';el('tip').hidden=true;dirty=true;
 }
 for(let n=-1;n<10;n++){
- const b=document.createElement('button');b.dataset.num=n;b.style.setProperty('--d',n<0?'#9caec5':palette[n]);
+ const b=document.createElement('button');b.dataset.num=n;b.style.setProperty('--d',n<0?'#c3a78c':palette[n]);
  b.innerHTML=n===-1?'0–9':'<i></i>'+n;b.title=n<0?'Mọi chữ số':'Số '+n+' · '+sizes[n]+' mẫu';
  b.onclick=()=>{filter=filter===n?-1:n;zoom=1;sync()};el('legend').append(b)
 }
