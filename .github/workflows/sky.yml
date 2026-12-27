@@ -1,0 +1,47 @@
+name: Saigon skyline
+on:
+  workflow_dispatch:
+  schedule:
+    # UTC. Local time in Vietnam is UTC+7.
+    - cron: '0 22,1,10,12 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: saigon-sky
+  cancel-in-progress: false
+jobs:
+  sky:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Point the banner at the current scene
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          hour=$(TZ=Asia/Ho_Chi_Minh date +%-H)
+          if (( hour < 5 || hour >= 19 )); then scene=night
+          elif (( hour < 8 )); then scene=dawn
+          elif (( hour < 17 )); then scene=day
+          else scene=sunset
+          fi
+          repo="repos/$GITHUB_REPOSITORY"
+          file=$(gh api "$repo/contents/docs/sky/$scene.gif?ref=main" --jq .sha)
+          ref=profile-sky
+          prior=$(gh api "$repo/git/ref/heads/$ref" --jq .object.sha 2>/dev/null || true)
+          if [[ -n "$prior" ]]; then
+            old=$(gh api "$repo/contents/sky.gif?ref=$prior" --jq .sha)
+            if [[ "$file" == "$old" ]]; then echo "$scene is already active"; exit 0; fi
+          fi
+          tree=$(jq -n --arg id "$file" '{tree:[{path:"sky.gif",mode:"100644",type:"blob",sha:$id}]}' |
+            gh api --method POST "$repo/git/trees" --input - --jq .sha)
+          next=$(jq -n --arg t "$tree" --arg parent "$prior" --arg scene "$scene" \
+            '{message:("Saigon · " + $scene),tree:$t,parents:([$parent] | map(select(length > 0)))}' |
+            gh api --method POST "$repo/git/commits" --input - --jq .sha)
+          if [[ -z "$prior" ]]; then
+            gh api --method POST "$repo/git/refs" -f ref="refs/heads/$ref" -f sha="$next" --silent
+          else
+            gh api --method PATCH "$repo/git/refs/heads/$ref" -f sha="$next" --silent
+          fi
+          echo "Active scene: $scene"
