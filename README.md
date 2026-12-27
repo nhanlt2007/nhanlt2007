@@ -14,15 +14,17 @@
 
 **Can a model find the right passage and still give a poor answer?** Try question 47. BM25 puts one of the two required sources at rank 7. Switch to RRF and both move into the top three.
 
-<a href="https://nhanlt2007.github.io/minh-chung-rag/"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/minh-chung-rag/272ee5775664a045815adb16e6cba4d056254413/reports/preview.jpg" alt="Minh Chứng · Rotate the 3D evidence map and compare the rankings of four retrieval methods"></a>
+<a href="https://nhanlt2007.github.io/minh-chung-rag/"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/minh-chung-rag/38fd20defa379b6780cb654dd153ccce5a78aacc/reports/preview.jpg" alt="Minh Chứng · Rotate the 3D evidence map and compare the rankings of four retrieval methods"></a>
 
 | Experiment | Result |
 |:---|:---|
 | Find the labeled passage in 240 Vietnamese XQuAD examples | **239/240** in the first five after BGE reranking |
-| Insert the source and ask Qwen3.5 9B for an exact quote | **11 → 18** matches out of 48 after revising the prompt |
-| Remove the source and check whether Qwen declines¹ | **13 → 19** refusals out of 40 |
+| Insert the source and ask Qwen3.5 9B for an exact quote | **21/48** exact spans before verification, **18/48** after |
+| Remove the source and check whether Qwen declines¹ | **34/40** model refusals, **39/40** system refusals after verification |
 
-¹ I excluded eight pairs where a reference string remained in another passage. The 3D lab shows every pair, including the misses.
+¹ I excluded eight pairs where a reference string remained in another passage. The second pass also withheld 10 of 48 answers when a labeled source was present. The [paired experiment](https://nhanlt2007.github.io/minh-chung-rag/#probe) shows this trade-off.
+
+In a separate [local QA app](https://nhanlt2007.github.io/minh-chung-rag/qa.html), Qwen selects evidence cards for verbatim quotation. The system passed 88/88 known regression cases, including 22 unsupported questions.
 
 **[Open the 3D lab ↗](https://nhanlt2007.github.io/minh-chung-rag/)** · [Inspect Qwen](https://nhanlt2007.github.io/minh-chung-rag/#probe) · [Ask about my ML experiments](https://nhanlt2007.github.io/minh-chung-rag/qa.html) · [Methods & code](https://github.com/nhanlt2007/minh-chung-rag/blob/main/reports/lab.md)
 
@@ -30,7 +32,7 @@
 
 **DMN’s revenue rose 11.9% while operating profit fell 66.3%. Where did the difference come from?** Follow the waterfall from 2023 to 2024. Select an expense to inspect its exact amount, page and original row.
 
-<a href="https://nhanlt2007.github.io/verifiable-rag/"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/verifiable-rag/1b2e1b852b7b435a17dde76536cc90c2e413870e/docs/preview.jpg" alt="Đối Chiếu · Interactive operating profit flows and evidence from Vietnamese financial statements"></a>
+<a href="https://nhanlt2007.github.io/verifiable-rag/"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/verifiable-rag/042513eb630d70b4650aa35676cbce7afbe8cc19/docs/preview.jpg" alt="Đối Chiếu · Interactive operating profit flows and evidence from Vietnamese financial statements"></a>
 
 Across eight reports, SQLite checks reconcile **130 of 133** accounting identities. The other three remain visible for review. The offline answer service skips flagged rows.
 
@@ -70,7 +72,7 @@ Adding four shifted copies of each training digit recovered **30.51 percentage p
 
 Mình là Nhân, sinh viên ngành Khoa học dữ liệu và Trí tuệ nhân tạo, định hướng AI Engineer. Mình thích trực quan hóa dữ liệu, xây dựng công cụ tìm kiếm tiếng Việt và kiểm tra câu trả lời của mô hình ngôn ngữ.
 
-Trong [Minh Chứng](https://nhanlt2007.github.io/minh-chung-rag/), chuyển từ BM25 sang RRF ở câu 47 rồi mở [bản hỏi đáp](https://nhanlt2007.github.io/minh-chung-rag/qa.html), chọn **Dịch chéo** để xem Qwen so sánh hai mô hình. Ở phần đánh giá, lọc **Chưa đạt** để xem câu nào sai, thiếu nguồn hoặc bị bộ lọc chặn.
+Trong [Minh Chứng](https://nhanlt2007.github.io/minh-chung-rag/), chuyển từ BM25 sang RRF ở câu 47 rồi mở [bản hỏi đáp](https://nhanlt2007.github.io/minh-chung-rag/qa.html), chọn **Dịch chéo** để xem Qwen so sánh hai mô hình. Ở phần [kiểm tra Qwen](https://nhanlt2007.github.io/minh-chung-rag/#probe), thử chuyển giữa các cách đọc để xem khi nào hệ thống bỏ sót câu có thể trả lời.
 
 Mở [Đối Chiếu](https://nhanlt2007.github.io/verifiable-rag/) và chọn một dải màu để xem số gốc theo kỳ báo cáo. Chọn SVC năm 2023 để kiểm tra phần lệch một đồng ở mã 30. [Ba phép đối chiếu chưa khớp](https://github.com/nhanlt2007/verifiable-rag/blob/main/docs/table-audit.md) cho thấy vì sao cần kiểm tra cả dữ liệu nguồn.
 
