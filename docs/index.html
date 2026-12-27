@@ -11,7 +11,7 @@ main{width:min(1260px,94vw);margin:auto;padding:22px 0 32px}
 a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 nav,header,.bar,.switches,.metric,.foot,.controls,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 nav{padding-bottom:17px;border-bottom:1px solid var(--line);font-size:14px}
-nav a:first-child{font-weight:650;display:flex;gap:10px;align-items:center;color:var(--ink)}
+nav>a:first-child{font-weight:650;display:flex;gap:10px;align-items:center;color:var(--ink)}
 .logo{width:27px;height:25px;background:radial-gradient(circle at 20% 23%,#df8059 15%,transparent 17%),radial-gradient(circle at 78% 26%,#fd9995 15%,transparent 17%),radial-gradient(circle at 50% 78%,var(--teal) 15%,transparent 17%)}
 header{margin:26px 0 23px;gap:24px}h1{font-family:Georgia,serif;font-weight:500;margin:0;font-size:clamp(40px,4.9vw,68px);letter-spacing:-.038em;line-height:1.08}h1 span{color:var(--teal)}p{margin:7px 0 0;color:var(--soft)}
 .metric{gap:23px}.metric div{padding-left:22px;border-left:1px solid var(--line)}.metric b{font-size:26px;display:block;letter-spacing:-.03em}.metric small{color:var(--soft);font-size:13px}
@@ -28,10 +28,10 @@ aside{padding:24px;display:flex;flex-direction:column;gap:14px}h2{font-size:19px
 #sample{width:min(172px,90%);align-self:center;margin:3px auto;image-rendering:pixelated}.values{display:flex;gap:14px}.values div{flex:1;border-top:1px solid var(--line);padding-top:9px}.values span{font-size:13px;color:var(--soft)}.values strong{display:block;font-size:28px}
 #note{font-size:14px;min-height:64px;margin:0}#prev,#next{flex:1}.row.nav{margin-top:auto;gap:7px}
 details{margin:18px 0;border-bottom:1px solid var(--line);padding:0 0 15px}
-summary{cursor:pointer;font-weight:600}details p{max-width:940px;font-size:15px}.foot{font-size:13px;color:var(--soft)}footer{margin-top:23px}.sky{position:relative;height:100px;border-radius:12px;overflow:hidden;margin-top:12px}.sky img{width:100%;height:100%;object-fit:cover;object-position:center 76%}
+summary{cursor:pointer;font-weight:600}details p{max-width:940px;font-size:15px}.foot{font-size:13px;color:var(--soft)}footer{margin-top:23px}.sky{position:relative;height:100px;border-radius:12px;overflow:hidden;margin-top:12px}.sky img{width:100%;height:100%;object-fit:cover;object-position:center 95%}
 #lookup{padding-top:13px}#lookup input{border:1px solid #684d3f;border-radius:8px;background:#1d1817;padding:11px;width:min(540px,100%)}#results{padding-left:20px;line-height:1.9}
 @media(max-width:980px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:110px 1fr;gap:12px 21px;padding:18px}aside>.row:first-child,.row.nav{grid-column:1/-1}#sample{grid-row:2/4;align-self:start;width:100%}#note{min-height:0}.metric div:first-child{border:0;padding:0}.scene{min-height:320px;height:48vh}}
-@media(max-width:600px){main{width:94vw;padding-top:14px}header{margin:16px 0;gap:12px}h1{font-size:40px}p{font-size:14px}.metric{gap:15px}.metric div{padding-left:13px}.metric b{font-size:21px}.metric small{font-size:12px}button{font-size:13px;padding:8px 10px}.controls button{font-size:12px;padding:6px 9px}.bar{gap:8px;padding:10px}.scene{height:88vw;min-height:280px}.legend{gap:3px;padding:7px 4px}.legend button{padding:6px 7px;gap:4px}.layout{gap:10px}aside{grid-template-columns:83px 1fr;padding:14px}.values strong{font-size:22px}#note{font-size:13px}.foot{gap:6px}nav{font-size:13px}.sky{height:75px}}
+@media(max-width:600px){main{width:94vw;padding-top:14px}header{margin:16px 0;gap:12px}h1{font-size:40px}p{font-size:14px}.metric{gap:15px}.metric div{padding-left:13px}.metric b{font-size:21px}.metric small{font-size:12px}button{font-size:13px;padding:8px 10px}.controls button{font-size:12px;padding:6px 9px}.bar{gap:8px;padding:10px}.scene{height:88vw;min-height:280px}.legend{gap:3px;padding:7px 4px}.legend button{padding:6px 7px;gap:4px}.layout{gap:10px}aside{grid-template-columns:83px 1fr;padding:14px}.values strong{font-size:22px}#note{font-size:13px}.foot{gap:6px}nav{font-size:13px}.sky{height:auto}.sky img{display:block;height:auto}nav{gap:5px;font-size:12px}nav>div{white-space:nowrap}}
 </style>
 </head>
 <body><main>

@@ -1,7 +1,7 @@
 <img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/nhanlt2007/profile-sky/sky.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time">
 
 <p align="center">
-  <b>Data Science &amp; AI Student</b> &nbsp; · &nbsp; <a href="https://github.com/nhanlt2007?tab=repositories">Projects</a> &nbsp; / &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/">3D Lab</a> &nbsp; / &nbsp; <a href="https://gist.github.com/nhanlt2007">Gists</a>
+  <b>Data Science &amp; AI Student</b> &nbsp; · &nbsp; <a href="https://github.com/nhanlt2007?tab=repositories">Projects</a> &nbsp; / &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/">Digit Atlas</a> &nbsp; / &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/math.html">Gradient Lab</a> &nbsp; / &nbsp; <a href="https://gist.github.com/nhanlt2007">Gists</a>
 </p>
 
 **Xin chào, I’m Nhân.** I’m studying Data Science and AI to become an AI engineer. I build Vietnamese search tools and explore how to evaluate LLMs, retrieval systems and AI agents.
@@ -10,12 +10,24 @@
 
 ## Data Science Lab
 
-**What makes an 8 look like a 7?** Rotate the map, pick a handwritten digit and see how its label compares with the model’s prediction.
+### 01　Digit Atlas
+
+**What makes an 8 look like a 7?** Rotate the 3D map of 1,797 handwritten digits and inspect the six mistakes made by a nearest-neighbors classifier.
 
 <a href="https://nhanlt2007.github.io/nhanlt2007/"><img width="100%" src="./atlas.gif" alt="Digit Atlas · Animated 3D t-SNE map of 1,797 handwritten digits, colored by their true labels. The 5-NN classifier got 354 of 360 test samples right."></a>
 
 <p align="center">
   <a href="https://nhanlt2007.github.io/nhanlt2007/"><strong>Explore in 3D ↗</strong></a> &nbsp; · &nbsp; <a href="./digits.py">Python source</a> &nbsp; · &nbsp; <a href="https://doi.org/10.24432/C50P49">UCI dataset</a>
+</p>
+
+### 02　Gradient Lab
+
+**How far should a model move in one step?** Watch gradient descent and momentum start from the same point. Change the learning rate to see when the loss starts to grow.
+
+<a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><img width="100%" src="./loss.gif" alt="Optimization on a quadratic loss surface. The dashed orange line shows gradient descent, the solid yellow line shows momentum. The chart compares loss on a logarithmic scale."></a>
+
+<p align="center">
+  <a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><strong>Try the optimizer ↗</strong></a> &nbsp; · &nbsp; <a href="./docs/loss.js">Equations &amp; code</a>
 </p>
 
 ## GitHub at a glance
@@ -28,6 +40,8 @@
 Mình là Nhân, sinh viên ngành Khoa học dữ liệu và Trí tuệ nhân tạo, định hướng AI Engineer. Mình thích trực quan hóa dữ liệu, xây dựng công cụ tìm kiếm tiếng Việt và kiểm tra câu trả lời của mô hình ngôn ngữ.
 
 Trong [Digit Atlas](https://nhanlt2007.github.io/nhanlt2007/), mỗi điểm đại diện cho một chữ số viết tay. Màu cho biết nhãn thật. Thử chọn **Xem 6 lỗi** để khám phá những nét chữ khiến mô hình nhầm lẫn.
+
+Trong [Gradient Lab](https://nhanlt2007.github.io/nhanlt2007/math.html), hãy chọn **Thử η quá lớn** để xem sai số tăng như thế nào. Đặt hệ số động lượng β bằng 0 để kiểm tra hai thuật toán cho cùng kết quả.
 
 </details>
 
