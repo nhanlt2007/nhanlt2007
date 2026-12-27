@@ -1,16 +1,30 @@
 <img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/nhanlt2007/profile-sky/sky.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time">
 
 <p align="center">
-  <a href="https://github.com/nhanlt2007?tab=repositories"><b>Projects</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/"><b>3D Lab</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><b>Math Lab</b></a> &nbsp; · &nbsp; <a href="https://gist.github.com/nhanlt2007"><b>Gists</b></a>
+  <a href="https://nhanlt2007.github.io/minh-chung-rag/"><b>Vietnamese RAG</b></a> &nbsp; · &nbsp; <a href="https://github.com/nhanlt2007?tab=repositories"><b>Projects</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/"><b>3D Lab</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><b>Math Lab</b></a> &nbsp; · &nbsp; <a href="https://gist.github.com/nhanlt2007"><b>Gists</b></a>
 </p>
 
-**Xin chào, I’m Nhân.** I study **Data Science & AI**. I work on Vietnamese search and model evaluation. My current question is how much a small change in the input can alter a prediction.
+**Xin chào, I’m Nhân.** I study **Data Science & AI**. I build Vietnamese search tools and test where models fail, from a misplaced citation to a one-pixel shift.
 
 <picture><source media="(max-width: 600px)" srcset="./toolbox-small.png"><img width="100%" src="./toolbox.png" alt="Tools I use and study · Python, C++, NumPy, PyTorch, Hugging Face and Git"></picture>
 
 ## Data Science Lab
 
-### 01　Digit Atlas · One pixel left
+### 01　Minh Chứng · Vietnamese RAG
+
+**Can a model cite a real number and still be wrong?** Qwen once gave a decision tree the Macro-F1 score of a logistic regression model. I built a Vietnamese Q&A demo where you can inspect the evidence behind each answer.
+
+| Challenge set · 24 questions | Result |
+|:---|---:|
+| All required passages in the top five · BM25 + multilingual E5 | **16/16** |
+| Answer matched the key facts and exact citation set | **14/16** |
+| Unsupported answers shown to the user | **1/8** |
+
+The public demo replays 64 development cases and searches the evidence in your browser. The [FastAPI service](https://github.com/nhanlt2007/minh-chung-rag/tree/main/app) runs Qwen3.5 9B locally.
+
+**[Explore Minh Chứng ↗](https://nhanlt2007.github.io/minh-chung-rag/)** · [Source code](https://github.com/nhanlt2007/minh-chung-rag) · [Error analysis](https://github.com/nhanlt2007/minh-chung-rag/blob/main/reports/evaluation.md#challenge-errors) · [Challenge data](https://github.com/nhanlt2007/minh-chung-rag/blob/main/eval/challenge.tsv)
+
+### 02　Digit Atlas · One pixel left
 
 **A one-pixel horizontal or vertical shift cut 5-NN accuracy from 97.89% to 67.22%.** I compared five classifier configurations on the [UCI writer split](https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits.names) using 30 writers for training and 13 different writers for testing.
 
@@ -25,7 +39,7 @@ Adding four shifted copies of each training digit recovered **30.51 percentage p
 
 **[Try the shift ↗](https://nhanlt2007.github.io/nhanlt2007/#shift)** · [See a regression](https://nhanlt2007.github.io/nhanlt2007/#regression) · [Methods & results](./study/) · [Predictions](./study/results/predictions.csv)
 
-### 02　Gradient Lab
+### 03　Gradient Lab
 
 **Why does a learning rate of 0.25 fail here?** On this quadratic, gradient descent converges only for step sizes below 2/9 and above zero. Run 36 steps and see how momentum changes the outcome.
 
@@ -43,6 +57,8 @@ Adding four shifted copies of each training digit recovered **30.51 percentage p
 <summary><b>Đọc bằng tiếng Việt</b></summary>
 
 Mình là Nhân, sinh viên ngành Khoa học dữ liệu và Trí tuệ nhân tạo, định hướng AI Engineer. Mình thích trực quan hóa dữ liệu, xây dựng công cụ tìm kiếm tiếng Việt và kiểm tra câu trả lời của mô hình ngôn ngữ.
+
+Trong [Minh Chứng](https://nhanlt2007.github.io/minh-chung-rag/), chọn **Dịch chéo** để xem Qwen so sánh hai mô hình. Ở phần đánh giá, lọc **Chưa đạt** để xem câu nào sai, thiếu nguồn hoặc bị bộ lọc chặn.
 
 Trong [Digit Atlas](https://nhanlt2007.github.io/nhanlt2007/#shift), hãy thử dịch chữ số 8 sang trái một pixel. Mô hình 5-NN đọc nhầm thành 5. Chọn **Thử 5-NN tăng cường** để kiểm tra lại. Cách này vẫn có thể gây lỗi mới, như ở [mẫu 134](https://nhanlt2007.github.io/nhanlt2007/#regression).
 
