@@ -4,28 +4,30 @@ Data: E. Alpaydin & C. Kaynak, Optical Recognition of Handwritten Digits,
 UCI Machine Learning Repository, https://doi.org/10.24432/C50P49 (CC BY 4.0).
 The 1,797 examples are the subset packaged with scikit-learn.
 """
+import csv
 import json
 from pathlib import Path
 
 import numpy as np
 from sklearn.datasets import load_digits
 from sklearn.manifold import TSNE
-from sklearn.model_selection import train_test_split
-from sklearn.neighbors import KNeighborsClassifier
 from threadpoolctl import threadpool_limits
 
 
 def build():
     X, y = load_digits(return_X_y=True)
-    # Train on original 64-pixel features. The 3D coordinates never enter the classifier.
-    train, test = train_test_split(np.arange(len(y)), test_size=0.2, stratify=y, random_state=42)
-    model = KNeighborsClassifier(n_neighbors=5).fit(X[train], y[train])
-    pred = np.full(len(y), -1)
-    pred[test] = model.predict(X[test])
-    matches = int((pred[test] == y[test]).sum())
-    print(f"5-NN: {matches}/{len(test)} correct ({matches/len(test):.2%})")
-    print("Mistakes (row, truth, prediction):",
-          [(int(i), int(y[i]), int(pred[i])) for i in test if pred[i] != y[i]])
+    # optdigits.tes is the same ordered set as load_digits. Verify labels and row IDs.
+    with (Path(__file__).parent / "study/results/predictions.csv").open() as src:
+        rows = list(csv.DictReader(src))
+    clean = [r for r in rows if r["condition"] == "clean"]
+    assert len(clean) == len(y)
+    assert all((int(r["test_id"]), int(r["true"])) == (i, y[i]) for i,r in enumerate(clean))
+    pred = np.array([int(r["knn"]) for r in clean])
+    variants = {}
+    for row in rows:
+        values = variants.setdefault(row["condition"], [])
+        assert int(row["test_id"]) == len(values)
+        values.append("".join(row[m] for m in ["majority","logreg","knn","svm","augmented"]))
     # Unsupervised visualization of the full set. Nearby points tend to be similar;
     # the axes and distances between separated clusters have no physical meaning.
     xyz = TSNE(n_components=3, perplexity=35, init="pca", learning_rate="auto",
@@ -39,6 +41,7 @@ def build():
     out = Path(__file__).with_name("docs")
     out.mkdir(exist_ok=True)
     (out / "data.js").write_text("const DATA=" + json.dumps(points, separators=(",", ":")) + ";\n")
+    (out / "scores.js").write_text("const SCORES=" + json.dumps(variants, separators=(",", ":")) + ";\n")
     return points
 
 
