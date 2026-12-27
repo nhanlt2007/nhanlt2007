@@ -1,20 +1,20 @@
 <img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/nhanlt2007/profile-sky/sky.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time">
 
 <p align="center">
-  <b>Data Science &amp; AI Student</b> &nbsp; · &nbsp; <a href="https://github.com/nhanlt2007?tab=repositories">Projects</a> &nbsp; / &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/">Digit Atlas</a> &nbsp; / &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/math.html">Gradient Lab</a> &nbsp; / &nbsp; <a href="https://gist.github.com/nhanlt2007">Gists</a>
+  <a href="https://github.com/nhanlt2007?tab=repositories"><b>Projects</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/"><b>3D Lab</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><b>Math Lab</b></a> &nbsp; · &nbsp; <a href="https://gist.github.com/nhanlt2007"><b>Gists</b></a>
 </p>
 
-**Xin chào, I’m Nhân.** I’m studying Data Science and AI to become an AI engineer. I build Vietnamese search tools and explore how to evaluate LLMs, retrieval systems and AI agents.
+**Xin chào, I’m Nhân.** I study **Data Science & AI**. I build Vietnamese search tools, explore LLMs and RAG, and visualize where models go wrong.
 
-<img width="100%" src="./toolbox.png" alt="Tools I use and study · Python, C++, NumPy, PyTorch, Hugging Face and Git">
+<picture><source media="(max-width: 600px)" srcset="./toolbox-small.png"><img width="100%" src="./toolbox.png" alt="Tools I use and study · Python, C++, NumPy, PyTorch, Hugging Face and Git"></picture>
 
 ## Data Science Lab
 
 ### 01　Digit Atlas
 
-**What makes an 8 look like a 7?** Rotate the 3D map of 1,797 handwritten digits and inspect the six mistakes made by a nearest-neighbors classifier.
+**Why did the model read an 8 as a 7?** Explore 1,797 handwritten digits in 3D and inspect the six errors made by a 5-NN classifier.
 
-<a href="https://nhanlt2007.github.io/nhanlt2007/"><img width="100%" src="./atlas.gif" alt="Digit Atlas · Animated 3D t-SNE map of 1,797 handwritten digits, colored by their true labels. The 5-NN classifier got 354 of 360 test samples right."></a>
+<a href="https://nhanlt2007.github.io/nhanlt2007/"><picture><source media="(max-width: 600px)" srcset="./atlas-small.gif"><img width="100%" src="./atlas.gif" alt="Digit Atlas · Animated 3D t-SNE map of 1,797 handwritten digits, colored by their true labels. The 5-NN classifier got 354 of 360 test samples right."></picture></a>
 
 <p align="center">
   <a href="https://nhanlt2007.github.io/nhanlt2007/"><strong>Explore in 3D ↗</strong></a> &nbsp; · &nbsp; <a href="./digits.py">Python source</a> &nbsp; · &nbsp; <a href="https://doi.org/10.24432/C50P49">UCI dataset</a>
@@ -22,9 +22,9 @@
 
 ### 02　Gradient Lab
 
-**How far should a model move in one step?** Watch gradient descent and momentum start from the same point. Change the learning rate to see when the loss starts to grow.
+**What happens when the learning rate is too high?** Compare gradient descent with momentum over 36 steps on the same loss surface.
 
-<a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><img width="100%" src="./loss.gif" alt="Optimization on a quadratic loss surface. The dashed orange line shows gradient descent, the solid yellow line shows momentum. The chart compares loss on a logarithmic scale."></a>
+<a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><picture><source media="(max-width: 600px)" srcset="./loss-small.gif"><img width="100%" src="./loss.gif" alt="Optimization on a quadratic loss surface. The dashed orange line shows gradient descent, the solid yellow line shows momentum. The chart compares loss on a logarithmic scale."></picture></a>
 
 <p align="center">
   <a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><strong>Try the optimizer ↗</strong></a> &nbsp; · &nbsp; <a href="./docs/loss.js">Equations &amp; code</a>
