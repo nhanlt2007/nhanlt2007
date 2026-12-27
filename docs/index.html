@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digit Atlas · Lâm Thành Nhân</title>
+<meta name="description" content="Khám phá 1.797 chữ số viết tay trong không gian 3D. Xem sáu mẫu KNN đoán sai.">
+<style>
+:root{color-scheme:dark;--ink:#f4f5ff;--soft:#a6b4ce;--line:#29334b;--teal:#77f4da;--coral:#ffad97;--panel:#101729}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#080d1a}
+main{width:min(1260px,94vw);margin:auto;padding:22px 0 32px}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+nav,header,.bar,.switches,.metric,.foot,.controls,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding-bottom:17px;border-bottom:1px solid var(--line);font-size:14px}
+nav a:first-child{font-weight:650;display:flex;gap:10px;align-items:center;color:var(--ink)}
+.logo{width:27px;height:25px;background:radial-gradient(circle at 20% 23%,#9979ff 15%,transparent 17%),radial-gradient(circle at 78% 26%,#fd9995 15%,transparent 17%),radial-gradient(circle at 50% 78%,var(--teal) 15%,transparent 17%)}
+header{margin:26px 0 23px;gap:24px}h1{margin:0;font-size:clamp(40px,4.9vw,68px);letter-spacing:-.055em;line-height:1.08}h1 span{color:var(--teal)}p{margin:7px 0 0;color:var(--soft)}
+.metric{gap:23px}.metric div{padding-left:22px;border-left:1px solid var(--line)}.metric b{font-size:26px;display:block;letter-spacing:-.03em}.metric small{color:var(--soft);font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 306px;gap:17px}
+section,aside{border:1px solid var(--line);border-radius:17px;background:var(--panel);overflow:hidden}section{display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid #394660;background:#182038;border-radius:9px;font-size:14px;font-weight:580;cursor:pointer;line-height:1.3}
+button:hover,button:focus-visible{border-color:var(--teal);filter:brightness(1.15)}button[aria-pressed=true]{background:var(--teal);color:#09242c;border-color:var(--teal)}
+.bar{padding:15px 17px;border-bottom:1px solid var(--line)}.switches,.controls{justify-content:flex-start;gap:6px}.controls button{padding:8px 10px}#err{color:var(--coral)}#err[aria-pressed=true]{color:#191525;background:var(--coral);border-color:var(--coral)}
+.scene{position:relative;min-height:395px;height:49vh;max-height:630px;flex:auto;isolation:isolate}#view{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#view:active{cursor:grabbing}
+#tip,.count{position:absolute;background:#10172be6;border:1px solid var(--line);border-radius:7px;padding:5px 10px;pointer-events:none;font-size:13px}.count{top:13px;left:16px;color:var(--soft);font:12px Menlo,monospace}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:11px 10px;border-top:1px solid var(--line)}.legend button{background:transparent;padding:7px 10px;gap:6px;border-color:transparent;color:white}.legend button[aria-pressed=true]{border-color:var(--d);background:#222d49}.legend i{border-radius:100%;width:10px;height:10px;background:var(--d)}
+aside{padding:24px;display:flex;flex-direction:column;gap:14px}h2{font-size:19px;letter-spacing:-.025em;margin:0}
+.tag{font:12px Menlo,monospace;letter-spacing:.05em;color:var(--teal)}
+#sample{width:min(172px,90%);align-self:center;margin:3px auto;image-rendering:pixelated}.values{display:flex;gap:14px}.values div{flex:1;border-top:1px solid var(--line);padding-top:9px}.values span{font-size:13px;color:var(--soft)}.values strong{display:block;font-size:28px}
+#note{font-size:14px;min-height:64px;margin:0}#prev,#next{flex:1}.row.nav{margin-top:auto;gap:7px}
+details{margin:18px 0;border-bottom:1px solid var(--line);padding:0 0 15px}
+summary{cursor:pointer;font-weight:600}details p{max-width:940px;font-size:15px}.foot{font-size:13px;color:var(--soft)}footer{margin-top:23px}.sky{position:relative;height:100px;border-radius:12px;overflow:hidden;margin-top:12px}.sky img{width:100%;height:100%;object-fit:cover;object-position:center 76%}
+#lookup{padding-top:13px}#lookup input{border:1px solid #43516d;border-radius:8px;background:#0d1323;padding:11px;width:min(540px,100%)}#results{padding-left:20px;line-height:1.9}
+@media(max-width:980px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:110px 1fr;gap:12px 21px;padding:18px}aside>.row:first-child,.row.nav{grid-column:1/-1}#sample{grid-row:2/4;align-self:start;width:100%}#note{min-height:0}.metric div:first-child{border:0;padding:0}.scene{min-height:320px;height:48vh}}
+@media(max-width:600px){main{width:94vw;padding-top:14px}header{margin:16px 0;gap:12px}h1{font-size:40px}p{font-size:14px}.metric{gap:15px}.metric div{padding-left:13px}.metric b{font-size:21px}.metric small{font-size:12px}button{font-size:13px;padding:8px 10px}.controls button{font-size:12px;padding:6px 9px}.bar{gap:8px;padding:10px}.scene{height:88vw;min-height:280px}.legend{gap:3px;padding:7px 4px}.legend button{padding:6px 7px;gap:4px}.layout{gap:10px}aside{grid-template-columns:83px 1fr;padding:14px}.values strong{font-size:22px}#note{font-size:13px}.foot{gap:6px}nav{font-size:13px}.sky{height:75px}}
+</style>
+</head>
+<body><main>
+<nav><a href="https://github.com/nhanlt2007"><span class="logo"></span>Lâm Thành Nhân</a><a href="https://github.com/nhanlt2007/nhanlt2007/blob/main/digits.py">Mã Python ↗</a></nav>
+<header><div><h1>Digit Atlas<span>.</span></h1><p>Kéo để xoay bản đồ 3D. Chọn một điểm để xem chữ số viết tay.</p></div>
+<div class="metric"><div><b>1.797</b><small>mẫu chữ số</small></div><div><b>354 / 360</b><small>dự đoán đúng</small></div><div><b style="color:var(--teal)">98,33%</b><small>độ chính xác</small></div></div></header>
+<div class="layout">
+<section aria-label="Bản đồ t-SNE">
+<div class="bar"><div class="switches"><button id="all">Tất cả</button><button id="test">Tập kiểm tra</button><button id="err">Xem 6 lỗi</button></div>
+<div class="controls"><button id="play">Dừng xoay</button><button id="minus" aria-label="Thu nhỏ">−</button><button id="plus" aria-label="Phóng to">+</button><button id="reset">Đặt lại</button></div></div>
+<div class="scene"><canvas tabindex="0" id="view" aria-label="Bản đồ 3D. Dùng phím mũi tên để xoay, dấu cộng hoặc trừ để thu phóng."></canvas><div class="count" id="count"></div><div id="tip" hidden></div></div>
+<div class="legend" id="legend" aria-label="Lọc theo chữ số"></div>
+</section>
+<aside>
+<div class="row"><h2>Mẫu đang chọn</h2><span class="tag" id="num"></span></div>
+<canvas id="sample" width="192" height="192" aria-label="Ảnh chữ số 8 × 8"></canvas>
+<div class="values"><div><span>Nhãn thật</span><strong id="truth"></strong></div><div><span>KNN dự đoán</span><strong id="guess"></strong></div></div>
+<p id="note" aria-live="polite"></p>
+<div class="row nav"><button id="prev">← Trước</button><button id="next">Tiếp theo →</button></div>
+</aside>
+</div>
+<details><summary>Vì sao các điểm gần nhau? Mô hình được chấm thế nào?</summary>
+<p>Mỗi điểm là một ảnh 8 × 8 pixel. Thuật toán t-SNE dùng 64 giá trị độ sáng để xếp các ảnh có nét viết tương tự lại gần nhau trong không gian ba chiều. Màu biểu thị nhãn thật. Khoảng cách giữa các cụm xa nhau không thể hiện trực tiếp độ khác biệt giữa hai chữ số.</p>
+<p>Mô hình 5-NN bỏ phiếu theo 5 ảnh gần nhất trong không gian gốc 64 chiều. Tập huấn luyện có 1.437 ảnh. Trong 360 ảnh kiểm tra, mô hình đoán sai 6 ảnh. Bản đồ dùng toàn bộ dữ liệu để minh họa, còn mô hình không dùng tọa độ 3D để dự đoán.</p></details>
+<details id="lookup"><summary>Tìm nhanh thuật ngữ AI bằng tiếng Việt</summary>
+<p>Thử nhập “lang gieng”, “độ chính xác” hoặc “RAG”. Có thể bỏ dấu.</p>
+<p><input id="query" type="search" placeholder="Tìm thuật ngữ…" aria-label="Tìm thuật ngữ"></p><ul id="results"></ul></details>
+<footer><div class="foot"><span>Dữ liệu 8 × 8 đã chiếu sang 3D · E. Alpaydin &amp; C. Kaynak · <a href="https://doi.org/10.24432/C50P49">UCI Digits</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span id="sceneName"></span></div>
+<div class="sky"><img id="sky" alt="Sài Gòn theo giờ Việt Nam"></div></footer>
+</main>
+<script src="data.js"></script><script src="plot.js"></script>
+<script>
+const el=id=>document.getElementById(id),cv=el('view'),ctx=cv.getContext('2d');
+let selected=1666,filter=-1,mode='all',yaw=4.86,pitch=.64,zoom=1,play=!matchMedia('(prefers-reduced-motion: reduce)').matches,order=[],drag=null,w,h,last=0,dirty=true;
+function dim(){
+ let d=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;
+ cv.width=Math.round(w*d);cv.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);dirty=true;
+}
+new ResizeObserver(dim).observe(cv);dim();
+function loop(now){
+ if(play&&!drag&&now-last>32){yaw+=Math.min((now-last)*.000105,.01);last=now;dirty=true}
+ if(dirty){order=render(ctx,w,h,yaw,pitch,zoom,selected,filter,mode);dirty=false}
+ requestAnimationFrame(loop)
+}
+function relevant(p){return (filter===-1||filter===p[3])&&(mode==='all'||(p[4]>=0&&(mode==='test'||p[3]!==p[4])))}
+function items(){return DATA.map((p,i)=>relevant(p)?i:-1).filter(i=>i>=0)}
+function sync(){
+ let choices=items();
+ if(!choices.includes(selected))selected=choices[0];
+ let p=DATA[selected],t=el('truth'),g=el('guess'),note=el('note');
+ el('num').textContent='#'+String(selected).padStart(4,'0');
+ t.textContent=p[3];t.style.color=palette[p[3]];g.textContent=p[4]<0?'—':p[4];g.style.color=p[4]===-1?'#a6b4ce':p[4]===p[3]?'#77f4da':'#ffad97';
+ note.textContent=p[4]<0?'Mẫu huấn luyện. Ảnh này không tham gia tính độ chính xác.':p[3]===p[4]?'Dự đoán đúng. Nhãn thật trùng với kết quả bỏ phiếu của 5 láng giềng.':'Dự đoán sai. Mô hình đọc số '+p[3]+' thành số '+p[4]+'. Đây là một trong 6 lỗi trên tập kiểm tra.';
+ const grid=el('sample').getContext('2d');grid.clearRect(0,0,192,192);tiles(grid,selected,0,0,192);
+ el('sample').setAttribute('aria-label','Chữ viết tay số '+p[3]);
+ el('count').textContent='t-SNE  /  '+choices.length.toLocaleString('vi-VN')+' điểm';
+ for(const id of ['all','test','err'])el(id).setAttribute('aria-pressed',mode===id);
+ for(const b of el('legend').children){
+   let n=+b.dataset.num;b.setAttribute('aria-pressed',filter===n);
+   b.disabled=mode==='err'&&n>=0&&!wrong.some(i=>DATA[i][3]===n);b.style.opacity=b.disabled?'.32':'1';
+ }
+ el('play').textContent=play?'Dừng xoay':'Tự xoay';el('tip').hidden=true;dirty=true;
+}
+for(let n=-1;n<10;n++){
+ const b=document.createElement('button');b.dataset.num=n;b.style.setProperty('--d',n<0?'#9caec5':palette[n]);
+ b.innerHTML=n===-1?'0–9':'<i></i>'+n;b.title=n<0?'Mọi chữ số':'Số '+n+' · '+sizes[n]+' mẫu';
+ b.onclick=()=>{filter=filter===n?-1:n;zoom=1;sync()};el('legend').append(b)
+}
+for(const id of ['all','test','err'])el(id).onclick=()=>{filter=-1;mode=id;zoom=1;if(mode==='err'){selected=1666;play=false}sync()};
+function jump(step){let a=items();selected=a[(a.indexOf(selected)+a.length+step)%a.length];sync()}
+el('prev').onclick=()=>jump(-1);el('next').onclick=()=>jump(1);
+el('play').onclick=()=>{play=!play;sync()};
+function mag(r){zoom=Math.min(2.7,Math.max(.65,zoom*r));dirty=true}
+el('minus').onclick=()=>mag(.83);el('plus').onclick=()=>mag(1.2);
+el('reset').onclick=()=>{yaw=4.86;pitch=.64;zoom=1;filter=-1;selected=1666;mode='all';sync()};
+function near(e){
+ let r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,dist=17,pick;
+ for(const p of order)if(p.on){let dd=Math.hypot(x-p.a,y-p.b);if(dd<dist){dist=dd;pick=p}}
+ return pick;
+}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch];el('tip').hidden=true};
+cv.onpointermove=e=>{
+ if(drag){let dx=e.clientX-drag[0],dy=e.clientY-drag[1];yaw=drag[2]+dx*.009;pitch=Math.max(-1.55,Math.min(1.55,drag[3]+dy*.009));dirty=true;return}
+ const p=near(e),tip=el('tip');tip.hidden=!p;
+ if(p){tip.textContent='Số '+p.l+'  ·  #'+p.i;tip.style.left=Math.max(0,Math.min(w-120,p.a+13))+'px';tip.style.top=Math.max(0,p.b-34)+'px'}
+};
+cv.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){let p=near(e);if(p)selected=p.i}drag=null;play=false;sync()};
+cv.onpointercancel=()=>{drag=null};cv.onpointerleave=()=>el('tip').hidden=true;
+cv.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();play=false;yaw+=(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0)*.14;pitch+=(e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0)*.12;sync()}if(e.key==='+')mag(1.2);if(e.key==='-')mag(.83)};
+const terms=[
+ ['KNN','K láng giềng gần nhất. Mô hình phân loại một điểm theo nhãn của các mẫu gần nó.'],
+ ['t-SNE','Giảm số chiều để trực quan hóa các nhóm dữ liệu có đặc trưng gần nhau.'],
+ ['Accuracy','Độ chính xác là tỷ lệ dự đoán đúng trên tập kiểm tra.'],
+ ['RAG','Truy xuất tài liệu liên quan rồi cung cấp chúng cho mô hình ngôn ngữ khi tạo câu trả lời.'],
+ ['LLM','Mô hình ngôn ngữ lớn học cách dự đoán các đơn vị văn bản tiếp theo trong ngữ cảnh.'],
+ ['Embedding','Biểu diễn đối tượng bằng một vector để có thể so sánh độ tương đồng.'],
+ ['Overfitting','Quá khớp xảy ra khi mô hình học tốt dữ liệu huấn luyện nhưng kết quả kém trên dữ liệu mới.']];
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+el('query').oninput=()=>{let out=el('results');out.replaceChildren();for(const [k,v] of terms)if(fold(k+' '+v).includes(fold(el('query').value.trim()))){let li=document.createElement('li');li.textContent=k+' · '+v;out.append(li)}if(!out.children.length)out.textContent='Chưa có thuật ngữ này.'};
+el('query').oninput();
+function sky(){let hr=(new Date().getUTCHours()+7)%24;let [name,text]=hr<5||hr>=19?['night','Đêm']:hr<8?['dawn','Bình minh']:hr<17?['day','Ban ngày']:['sunset','Hoàng hôn'];if(el('sky').dataset.active!==name){el('sky').dataset.active=name;el('sky').src='sky/'+name+'.gif';el('sceneName').textContent=text+' · Sài Gòn (UTC+7)'}}
+sky();setInterval(sky,60000);sync();requestAnimationFrame(loop)
+</script>
+</body></html>
