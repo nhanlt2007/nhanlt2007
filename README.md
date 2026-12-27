@@ -1,7 +1,7 @@
 <img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/nhanlt2007/profile-sky/sky.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time">
 
 <p align="center">
-  <a href="https://nhanlt2007.github.io/minh-chung-rag/"><b>Vietnamese RAG</b></a> &nbsp; · &nbsp; <a href="https://github.com/nhanlt2007?tab=repositories"><b>Projects</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/"><b>3D Lab</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><b>Math Lab</b></a> &nbsp; · &nbsp; <a href="https://gist.github.com/nhanlt2007"><b>Gists</b></a>
+  <a href="https://nhanlt2007.github.io/minh-chung-rag/"><b>RAG Lab</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/verifiable-rag/"><b>Financial Data</b></a> &nbsp; · &nbsp; <a href="https://github.com/nhanlt2007?tab=repositories"><b>Projects</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/"><b>3D Lab</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><b>Math Lab</b></a> &nbsp; · &nbsp; <a href="https://gist.github.com/nhanlt2007"><b>Gists</b></a>
 </p>
 
 **Xin chào, I’m Nhân.** I study **Data Science & AI**. I build Vietnamese search tools and test where models fail, from a misplaced citation to a one-pixel shift.
@@ -10,29 +10,31 @@
 
 ## Data Science Lab
 
-### 01　Minh Chứng · Vietnamese RAG
+### 01　Minh Chứng · Vietnamese retrieval & local LLMs
 
-**Can a model cite a real number and still be wrong?** Qwen once gave a decision tree the Macro-F1 score of a logistic regression model. I built a Vietnamese Q&A demo where you can inspect the evidence behind each answer.
+**Can a model find the right passage and still give a poor answer?** Try question 47. BM25 puts one of the two required sources at rank 7. Switch to RRF and both move into the top three.
 
-| Regression check · 24 known questions | Result |
-|:---|---:|
-| All required passages in the top five · BM25 + multilingual E5 | **16/16** |
-| Answer matched the key facts and exact citation set | **16/16** |
-| Unsupported answers shown to the user | **0/8** |
+<a href="https://nhanlt2007.github.io/minh-chung-rag/"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/minh-chung-rag/272ee5775664a045815adb16e6cba4d056254413/reports/preview.jpg" alt="Minh Chứng · Rotate the 3D evidence map and compare the rankings of four retrieval methods"></a>
 
-After the [first run](https://github.com/nhanlt2007/minh-chung-rag/blob/7d852021d2793b1695ef154b6b1870c556fa7db0/reports/challenge.json) scored 14/16, I added terminology hints and preserved source fractions. On the eight unsupported prompts, Qwen declined six and validation blocked two.
+| Experiment | Result |
+|:---|:---|
+| Find the labeled passage in 240 Vietnamese XQuAD examples | **239/240** in the first five after BGE reranking |
+| Insert the source and ask Qwen3.5 9B for an exact quote | **11 → 18** matches out of 48 after revising the prompt |
+| Remove the source and check whether Qwen declines¹ | **13 → 19** refusals out of 40 |
 
-The public demo replays 64 development cases and searches the evidence in your browser. The [FastAPI service](https://github.com/nhanlt2007/minh-chung-rag/tree/main/app) runs Qwen3.5 9B locally.
+¹ I excluded eight pairs where a reference string remained in another passage. The 3D lab shows every pair, including the misses.
 
-**[Explore Minh Chứng ↗](https://nhanlt2007.github.io/minh-chung-rag/)** · [Source code](https://github.com/nhanlt2007/minh-chung-rag) · [Error analysis](https://github.com/nhanlt2007/minh-chung-rag/blob/main/reports/evaluation.md#challenge-errors) · [Challenge data](https://github.com/nhanlt2007/minh-chung-rag/blob/main/eval/challenge.tsv)
+**[Open the 3D lab ↗](https://nhanlt2007.github.io/minh-chung-rag/)** · [Inspect Qwen](https://nhanlt2007.github.io/minh-chung-rag/#probe) · [Ask about my ML experiments](https://nhanlt2007.github.io/minh-chung-rag/qa.html) · [Methods & code](https://github.com/nhanlt2007/minh-chung-rag/blob/main/reports/lab.md)
 
-### 02　Verifiable RAG · Financial statements in Vietnamese
+### 02　Đối Chiếu · Verifiable financial data
 
-**What happens when the numbers in a statement disagree by one đồng?** The table checker preserves the difference and flags the affected rows. The SQLite answer path skips those rows.
+**DMN’s revenue rose 11.9% while operating profit fell 66.3%. Where did the difference come from?** Follow the waterfall from 2023 to 2024. Select an expense to inspect its exact amount, page and original row.
 
-Across eight reports, **130 of 133 accounting checks** matched. I traced the three exceptions back to the original tables and included a reproducible offline demo. Each supported answer links the figure to its report, page and line code.
+<a href="https://nhanlt2007.github.io/verifiable-rag/"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/verifiable-rag/1b2e1b852b7b435a17dde76536cc90c2e413870e/docs/preview.jpg" alt="Đối Chiếu · Interactive operating profit flows and evidence from Vietnamese financial statements"></a>
 
-**[Try the offline example ↗](https://github.com/nhanlt2007/verifiable-rag#thử-ngay-trên-máy)** · [Check the discrepancies](https://github.com/nhanlt2007/verifiable-rag/blob/main/docs/table-audit.md) · [Test results](https://github.com/nhanlt2007/verifiable-rag/actions/workflows/ci.yml)
+Across eight reports, SQLite checks reconcile **130 of 133** accounting identities. The other three remain visible for review. The offline answer service skips flagged rows.
+
+**[Explore the statements ↗](https://nhanlt2007.github.io/verifiable-rag/)** · [Trace the change](https://nhanlt2007.github.io/verifiable-rag/#bridge) · [Inspect discrepancies](https://nhanlt2007.github.io/verifiable-rag/#audit) · [Code & offline API](https://github.com/nhanlt2007/verifiable-rag)
 
 ### 03　Digit Atlas · One pixel left
 
@@ -68,9 +70,9 @@ Adding four shifted copies of each training digit recovered **30.51 percentage p
 
 Mình là Nhân, sinh viên ngành Khoa học dữ liệu và Trí tuệ nhân tạo, định hướng AI Engineer. Mình thích trực quan hóa dữ liệu, xây dựng công cụ tìm kiếm tiếng Việt và kiểm tra câu trả lời của mô hình ngôn ngữ.
 
-Trong [Minh Chứng](https://nhanlt2007.github.io/minh-chung-rag/), chọn **Dịch chéo** để xem Qwen so sánh hai mô hình. Ở phần đánh giá, lọc **Chưa đạt** để xem câu nào sai, thiếu nguồn hoặc bị bộ lọc chặn.
+Trong [Minh Chứng](https://nhanlt2007.github.io/minh-chung-rag/), chuyển từ BM25 sang RRF ở câu 47 rồi mở [bản hỏi đáp](https://nhanlt2007.github.io/minh-chung-rag/qa.html), chọn **Dịch chéo** để xem Qwen so sánh hai mô hình. Ở phần đánh giá, lọc **Chưa đạt** để xem câu nào sai, thiếu nguồn hoặc bị bộ lọc chặn.
 
-Với [Verifiable RAG](https://github.com/nhanlt2007/verifiable-rag), bạn có thể tra số liệu theo mã dòng, trang báo cáo và kỳ kế toán trên máy. [Ba phép đối chiếu chưa khớp](https://github.com/nhanlt2007/verifiable-rag/blob/main/docs/table-audit.md) cho thấy vì sao cần kiểm tra cả dữ liệu nguồn.
+Mở [Đối Chiếu](https://nhanlt2007.github.io/verifiable-rag/) và chọn một dải màu để xem số gốc theo kỳ báo cáo. Chọn SVC năm 2023 để kiểm tra phần lệch một đồng ở mã 30. [Ba phép đối chiếu chưa khớp](https://github.com/nhanlt2007/verifiable-rag/blob/main/docs/table-audit.md) cho thấy vì sao cần kiểm tra cả dữ liệu nguồn.
 
 Trong [Digit Atlas](https://nhanlt2007.github.io/nhanlt2007/#shift), hãy thử dịch chữ số 8 sang trái một pixel. Mô hình 5-NN đọc nhầm thành 5. Chọn **Thử 5-NN tăng cường** để kiểm tra lại. Cách này vẫn có thể gây lỗi mới, như ở [mẫu 134](https://nhanlt2007.github.io/nhanlt2007/#regression).
 
@@ -81,7 +83,7 @@ Trong [Gradient Lab](https://nhanlt2007.github.io/nhanlt2007/math.html), hãy ch
 <details>
 <summary><b>Methods &amp; credits</b></summary>
 
-The map uses t-SNE to project 64 pixel values into 3D. The models use the original 64 features, with 3,823 training images and 1,797 test images. Each family of shifts contains four derived views per test image. These views share the same original. The 3D coordinates are for display only.
+The Digit Atlas map uses t-SNE to project 64 pixel values into 3D. The models use the original 64 features, with 3,823 training images and 1,797 test images. Each family of shifts contains four derived views per test image. These views share the same original. The 3D coordinates are for display only.
 
 Data adapted from E. Alpaydin & C. Kaynak, [Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), UCI, 1998 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), via scikit-learn. Tool logos from [Simple Icons](https://simpleicons.org/).
 
