@@ -29,7 +29,7 @@ jobs:
           repo="repos/$GITHUB_REPOSITORY"
           file=$(gh api "$repo/contents/docs/sky/$scene.gif?ref=main" --jq .sha)
           ref=profile-sky
-          prior=$(gh api "$repo/git/ref/heads/$ref" --jq .object.sha 2>/dev/null || true)
+          if ! prior=$(gh api "$repo/git/ref/heads/$ref" --jq .object.sha 2>/dev/null); then prior=""; fi
           if [[ -n "$prior" ]]; then
             old=$(gh api "$repo/contents/sky.gif?ref=$prior" --jq .sha)
             if [[ "$file" == "$old" ]]; then echo "$scene is already active"; exit 0; fi
