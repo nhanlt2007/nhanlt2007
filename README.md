@@ -1,45 +1,43 @@
-<img width="100%" src="./saigon.gif" alt="Lâm Thành Nhân · AI Engineer · A train passing the Saigon skyline at sunset">
+<img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/nhanlt2007/profile-sky/sky.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time">
 
 <p align="center">
-  <b>Data Science &amp; AI student</b> &nbsp; · &nbsp; <a href="https://github.com/nhanlt2007?tab=repositories">Projects</a> &nbsp; / &nbsp; <a href="https://gist.github.com/nhanlt2007">Python Gists</a> &nbsp; / &nbsp; <a href="https://github.com/nhanlt2007/ProductLinkedList">C++ catalog</a>
+  <b>Data Science &amp; AI Student</b> &nbsp; · &nbsp; <a href="https://github.com/nhanlt2007?tab=repositories">Projects</a> &nbsp; / &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/">3D Lab</a> &nbsp; / &nbsp; <a href="https://gist.github.com/nhanlt2007">Gists</a>
 </p>
 
-**Xin chào, I’m Nhân.** I’m studying to become an **AI engineer**. I’m interested in Vietnamese language models, retrieval-augmented generation (RAG) and how AI agents use tools to check their answers.
+**Xin chào, I’m Nhân.** I’m studying Data Science and AI to become an AI engineer. I build Vietnamese search tools and explore how to evaluate LLMs, retrieval systems and AI agents.
 
 <img width="100%" src="./toolbox.png" alt="Tools I use and study · Python, C++, NumPy, PyTorch, Hugging Face and Git">
 
-## Can an AI stay under budget?
+## Data Science Lab
 
-I used the sample data from [ProductLinkedList](https://github.com/nhanlt2007/ProductLinkedList), my C++ catalog, to test a shopping assistant’s answer. The question is simple. **Which laptops cost less than 20 million VND?**
+**What makes an 8 look like a 7?** Rotate the map, pick a handwritten digit and see how its label compares with the model’s prediction.
 
-<a href="https://gist.github.com/nhanlt2007/6349433d33064c897a2cb6147ffb6625"><img width="100%" src="./catalog.gif" alt="Animated example of a Python check. Acer Nitro exceeds the budget. Dell Inspiron and HP Pavilion pass."></a>
+<a href="https://nhanlt2007.github.io/nhanlt2007/"><img width="100%" src="./atlas.gif" alt="Digit Atlas · Animated 3D t-SNE map of 1,797 handwritten digits, colored by their true labels. The 5-NN classifier got 354 of 360 test samples right."></a>
 
-The Acer Nitro’s price is correct, but it doesn’t belong in the answer. That’s why the [Python check](https://gist.github.com/nhanlt2007/6349433d33064c897a2cb6147ffb6625) verifies both the price and the buyer’s limit.
+<p align="center">
+  <a href="https://nhanlt2007.github.io/nhanlt2007/"><strong>Explore in 3D ↗</strong></a> &nbsp; · &nbsp; <a href="./digits.py">Python source</a> &nbsp; · &nbsp; <a href="https://doi.org/10.24432/C50P49">UCI dataset</a>
+</p>
 
-## Three small experiments in Python
+## GitHub at a glance
 
-Each script runs on Python 3.9+ with the standard library. No API key needed.
-
-| Experiment | Try it |
-| :--- | :--- |
-| **[01 · Vietnamese search](https://gist.github.com/nhanlt2007/7b087666f88655f3c8fc42cb4a2ed296)** | Search for `dien thoai` and `điện thoại`. Compare their TF-IDF rankings. |
-| **[02 · RAG context](https://gist.github.com/nhanlt2007/9645aa3112aadf0455ab4c592430d505)** | Fit two product sources into 100 characters without repeating a citation. |
-| **[03 · Answer evaluation](https://gist.github.com/nhanlt2007/6349433d33064c897a2cb6147ffb6625)** | Catch an incorrect price, a missing laptop or an item over budget. |
+<a href="https://github.com/nhanlt2007?tab=repositories"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/nhanlt2007/profile-sky/languages.svg" alt="Language share by code bytes across my public non-fork repositories, with repository and public Gist counts"></a>
 
 <details>
-<summary><b>🇻🇳 Đọc bằng tiếng Việt</b></summary>
+<summary><b>Đọc bằng tiếng Việt</b></summary>
 
-Mình là Nhân, sinh viên ngành Khoa học dữ liệu và Trí tuệ nhân tạo, định hướng AI Engineer. Mình muốn tìm hiểu cách trợ lý AI trả lời bằng tiếng Việt và kiểm tra lại câu trả lời dựa trên dữ liệu gốc.
+Mình là Nhân, sinh viên ngành Khoa học dữ liệu và Trí tuệ nhân tạo, định hướng AI Engineer. Mình thích trực quan hóa dữ liệu, xây dựng công cụ tìm kiếm tiếng Việt và kiểm tra câu trả lời của mô hình ngôn ngữ.
 
-Trong ví dụ trên, khách hỏi mua laptop dưới 20 triệu đồng. Máy Acer Nitro giá 25 triệu được báo đúng giá nhưng vượt ngân sách. Chỉ có Dell Inspiron (18 triệu) và HP Pavilion (17,5 triệu) đáp ứng yêu cầu. Bạn có thể đối chiếu với [dữ liệu C++](https://github.com/nhanlt2007/ProductLinkedList/blob/main/main.cpp#L53-L78) hoặc thử sửa giới hạn trong [đoạn Python](https://gist.github.com/nhanlt2007/6349433d33064c897a2cb6147ffb6625).
+Trong [Digit Atlas](https://nhanlt2007.github.io/nhanlt2007/), mỗi điểm đại diện cho một chữ số viết tay. Màu cho biết nhãn thật. Thử chọn **Xem 6 lỗi** để khám phá những nét chữ khiến mô hình nhầm lẫn.
 
 </details>
 
 <details>
-<summary><b>📈 GitHub activity</b></summary>
+<summary><b>Methods &amp; credits</b></summary>
 
-[![Recent public contributions](https://github-readme-activity-graph.vercel.app/graph?username=nhanlt2007&bg_color=101222&color=cebffa&line=ff9893&point=72f5cf&area=true&area_color=8258a6&hide_border=true&hide_title=true&radius=10&height=270)](https://github.com/nhanlt2007?tab=repositories)
+The map uses t-SNE to project 64 pixel values into 3D. The 5-nearest-neighbors classifier uses the original 64 features, with 1,437 training images and 360 held-out examples. The projection is for visualization only.
+
+Data adapted from E. Alpaydin & C. Kaynak, [Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), UCI, 1998 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), via scikit-learn. Tool logos from [Simple Icons](https://simpleicons.org/).
+
+The skyline follows Vietnam time (UTC+7). The language chart uses GitHub Linguist byte counts for original public repositories. Gists are counted separately.
 
 </details>
-
-<!-- Tool marks from Simple Icons · https://simpleicons.org -->
