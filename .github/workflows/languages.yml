@@ -1,0 +1,28 @@
+name: Public language chart
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 23 * * *'
+permissions:
+  contents: write
+concurrency: public-language-chart
+jobs:
+  chart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Refresh only when public code statistics change
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          gh api "$repo/contents/.github/languages.py?ref=$GITHUB_SHA" --jq .content | base64 -d > render.py
+          python3 render.py
+          file=$(git hash-object languages.svg)
+          previous=$(gh api "$repo/contents/languages.svg?ref=profile-sky" --jq .sha 2>/dev/null) || previous=""
+          if [[ "$file" == "$previous" ]]; then echo 'Already up to date'; exit 0; fi
+          args=()
+          if [[ -n "$previous" ]]; then args=(-f "sha=$previous"); fi
+          gh api --method PUT "$repo/contents/languages.svg" -f branch=profile-sky -f message="Update public language shares" -f content="$(base64 -w0 languages.svg)" "${args[@]}" --silent
