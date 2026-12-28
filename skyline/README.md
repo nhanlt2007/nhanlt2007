@@ -20,6 +20,8 @@ Tên, mô tả, liên kết và biểu tượng dùng chung bộ quy tắc trong
 - Tùy chỉnh tên hiển thị, tóm tắt, mô tả, liên kết demo hoặc theme trong [collection.json](../docs/collection.json). Cấu hình này ưu tiên hơn dữ liệu tự nhận diện. Topic chỉ định biểu tượng được ưu tiên cao nhất.
 - Tên không khớp chủ đề nào dùng đường chân trời tạo riêng từ tên kho. Đổi tên hay chuyển riêng tư sẽ loại hàng cũ sau lần đồng bộ thành công. Không nhập thông tin nhạy cảm vào mô tả công khai.
 
+Thanh chọn dự án và các nút mũi tên chạy trên toàn bộ kết quả tìm kiếm hoặc lọc. Với bản xem thử GIF trong docs/showcase, trường preview chỉ cần tên tệp. Khi giảm chuyển động, ảnh đại diện tĩnh thay GIF. Nếu thiếu ảnh, thẻ tự quay về biểu tượng của dự án.
+
 ## Đồng hồ tương tác
 
 Trên trang 3D, trình duyệt dùng Asia/Ho_Chi_Minh để cập nhật vị trí mặt trời, mặt trăng và vệt sáng mỗi phút. Kéo thanh thời gian để xem thử. Nút Giờ hiện tại khôi phục cả giờ và mùa lễ. Trang dừng hoạt ảnh khi ra ngoài màn hình và tôn trọng tùy chọn giảm chuyển động.

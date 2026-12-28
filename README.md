@@ -1,10 +1,10 @@
 <a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Sài Gòn · Xem theo giờ Việt Nam và mùa lễ"><img width="100%" src="./docs/sky/christmas-night.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
 
 <p align="center">
-  <a href="https://nhanlt2007.github.io/nhanlt2007/projects.html"><b>✦ Dự án</b></a>　·　<a href="https://nhanlt2007.github.io/nhanlt2007/projects.html#chon">Chọn dự án</a>　·　<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon">Sài Gòn trực tiếp</a>　·　<a href="https://gist.github.com/nhanlt2007">Gists</a>
+  <a href="https://nhanlt2007.github.io/nhanlt2007/projects.html"><b>✦ Dự án</b></a>　·　<a href="#về-mình">Về mình</a>　·　<a href="https://nhanlt2007.github.io/nhanlt2007/projects.html#chon">Chọn dự án</a>　·　<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon">Sài Gòn trực tiếp</a>　·　<a href="https://gist.github.com/nhanlt2007">Gists</a>
 </p>
 
-**Xin chào, mình là Nhân.** Mình học Khoa học dữ liệu và AI. Mình thích thử xem mô hình còn làm đúng đến đâu khi thiếu một nguồn tin, một chiếc xe bị che khuất hay một chữ số lệch đúng một pixel.
+**Xin chào, mình là Lâm Thành Nhân.** Mình học Khoa học dữ liệu và Trí tuệ nhân tạo, theo hướng AI Engineering. Đây là nơi mình thử các ý tưởng với dữ liệu thật và ghi lại cả những lần mô hình đoán sai.
 
 <img width="100%" src="./docs/headings/atlas.svg" alt="Một pixel đổi cả dự đoán">
 
@@ -18,16 +18,16 @@
 
 ✦ Mục nổi bật &nbsp; · &nbsp; [Tất cả kho công khai ↗](https://github.com/nhanlt2007?tab=repositories)
 
-| Dự án | Khám phá |
-|:--|:--|
-| <img width="40" height="40" align="middle" src="./docs/icons/repo-evidroute.svg" alt=""> **[EvidRoute](https://github.com/nhanlt2007/evidroute)** ✦ | Kiểm tra trích dẫn khi thiếu một trong hai nguồn · Rust + Python |
-| <img width="40" height="40" align="middle" src="./docs/icons/repo-opensight.svg" alt=""> **[OpenSight](https://github.com/nhanlt2007/opensight)** ✦ | Theo dõi xe và dự báo quỹ đạo trong hai giây tiếp theo |
-| <img width="40" height="40" align="middle" src="./docs/icons/repo-minh-chung-rag.svg" alt=""> **[Minh Chứng](https://github.com/nhanlt2007/minh-chung-rag)** ✦ | So sánh bốn cách tìm bằng chứng tiếng Việt trên bản đồ 3D · [Demo](https://nhanlt2007.github.io/minh-chung-rag/) |
-| <img width="40" height="40" align="middle" src="./docs/icons/repo-verifiable-rag.svg" alt=""> **[Đối Chiếu](https://github.com/nhanlt2007/verifiable-rag)** ✦ | Truy ngược biến động lợi nhuận đến từng dòng báo cáo · [Demo](https://nhanlt2007.github.io/verifiable-rag/) |
-| <img width="40" height="40" align="middle" src="./docs/icons/repo-settlement-liquidity.svg" alt=""> **[Settlement Liquidity](https://github.com/nhanlt2007/settlement-liquidity)** | Đối soát giao dịch và mô phỏng nhu cầu thanh khoản |
-| <img width="40" height="40" align="middle" src="./docs/icons/repo-quant-guard.svg" alt=""> **[Quant Guard](https://github.com/nhanlt2007/quant-guard)** | Đo độ tin cậy bằng phép chiếu và bộ lọc Kalman |
-| <img width="40" height="40" align="middle" src="./docs/icons/lab-atlas.svg" alt=""> **[Digit Atlas](https://nhanlt2007.github.io/nhanlt2007/#shift)** | Thử đánh lừa 5-NN bằng cách dịch chữ số một pixel |
-| <img width="40" height="40" align="middle" src="./docs/icons/lab-gradient.svg" alt=""> **[Gradient Lab](https://nhanlt2007.github.io/nhanlt2007/math.html)** | So sánh hai đường tối ưu khi thay đổi tốc độ học |
+| Dự án | Khám phá | Chủ đề |
+|:--|:--|:--|
+| <img width="40" height="40" align="middle" src="./docs/icons/repo-evidroute.svg" alt=""> **[EvidRoute](https://github.com/nhanlt2007/evidroute)** ✦ | Kiểm tra trích dẫn khi thiếu một trong hai nguồn · Rust + Python | AI &#38; RAG |
+| <img width="40" height="40" align="middle" src="./docs/icons/repo-opensight.svg" alt=""> **[OpenSight](https://github.com/nhanlt2007/opensight)** ✦ | Theo dõi xe và dự báo quỹ đạo trong hai giây tiếp theo | Thị giác máy tính |
+| <img width="40" height="40" align="middle" src="./docs/icons/repo-minh-chung-rag.svg" alt=""> **[Minh Chứng](https://github.com/nhanlt2007/minh-chung-rag)** ✦ | So sánh bốn cách tìm bằng chứng tiếng Việt trên bản đồ 3D · [Demo](https://nhanlt2007.github.io/minh-chung-rag/) | AI &#38; RAG |
+| <img width="40" height="40" align="middle" src="./docs/icons/repo-verifiable-rag.svg" alt=""> **[Đối Chiếu](https://github.com/nhanlt2007/verifiable-rag)** ✦ | Truy ngược biến động lợi nhuận đến từng dòng báo cáo · [Demo](https://nhanlt2007.github.io/verifiable-rag/) | Tài chính |
+| <img width="40" height="40" align="middle" src="./docs/icons/repo-settlement-liquidity.svg" alt=""> **[Settlement Liquidity](https://github.com/nhanlt2007/settlement-liquidity)** | Đối soát giao dịch và mô phỏng nhu cầu thanh khoản | Tài chính |
+| <img width="40" height="40" align="middle" src="./docs/icons/repo-quant-guard.svg" alt=""> **[Quant Guard](https://github.com/nhanlt2007/quant-guard)** | Đo độ tin cậy bằng phép chiếu và bộ lọc Kalman | AI &#38; RAG |
+| <img width="40" height="40" align="middle" src="./docs/icons/lab-atlas.svg" alt=""> **[Digit Atlas](https://nhanlt2007.github.io/nhanlt2007/#shift)** | Thử đánh lừa 5-NN bằng cách dịch chữ số một pixel | Toán &#38; ML |
+| <img width="40" height="40" align="middle" src="./docs/icons/lab-gradient.svg" alt=""> **[Gradient Lab](https://nhanlt2007.github.io/nhanlt2007/math.html)** | So sánh hai đường tối ưu khi thay đổi tốc độ học | Toán &#38; ML |
 
 <!-- repos:end -->
 
@@ -100,6 +100,20 @@ Adding four shifted copies of each training digit recovered **30.51 percentage p
 <img width="100%" src="./docs/headings/github.svg" alt="Mã nguồn công khai">
 
 <a href="https://github.com/nhanlt2007?tab=repositories"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/nhanlt2007/profile-sky/languages.svg" alt="Language share by code bytes across my public non-fork repositories, with repository and public Gist counts"></a>
+
+## Về mình
+
+<img width="100%" src="./docs/studio.svg" alt="Góc học tập bên cửa sổ Sài Gòn, một chú mèo đen và màn hình đang vẽ đồ thị">
+
+Mình thích bắt đầu từ một câu hỏi nhỏ. **Nếu bỏ đi một nguồn, liệu mô hình có biết lúc nào nên dừng trả lời?** Đó là câu hỏi mình dùng để thử hệ thống tìm kiếm tiếng Việt và cũng là cách mình tiếp cận các bài toán AI khác.
+
+- **LLM và RAG** · Mình tách việc tìm đúng đoạn văn khỏi việc trả lời đúng, rồi kiểm tra từng bước khi bằng chứng bị thiếu.
+- **Thị giác máy tính** · Mình quan tâm đến cách mô hình theo dõi một chiếc xe khi nó khuất sau xe khác.
+- **Khoa học dữ liệu** · Với một biểu đồ tài chính, mình muốn người đọc lần ngược được đến dòng số liệu gốc.
+
+Mình dùng **Python** để thử nghiệm và **Rust** cho những phần cần xử lý nhanh. Nếu bạn tìm được trường hợp làm mô hình sai, mình rất muốn xem đầu vào và kết quả bạn mong đợi.
+
+**[Các dự án đang làm](https://github.com/nhanlt2007?tab=repositories)**　·　[Đoạn mã ngắn](https://gist.github.com/nhanlt2007)　·　[Thử các mô hình](https://nhanlt2007.github.io/nhanlt2007/projects.html)
 
 <details>
 <summary><b>Methods &amp; credits</b></summary>

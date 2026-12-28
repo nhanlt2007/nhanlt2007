@@ -69,8 +69,8 @@ def gallery(repos, output=None):
         "",
         "✦ Mục nổi bật &nbsp; · &nbsp; [Tất cả kho công khai ↗](https://github.com/nhanlt2007?tab=repositories)",
         "",
-        "| Dự án | Khám phá |",
-        "|:--|:--|",
+        "| Dự án | Khám phá | Chủ đề |",
+        "|:--|:--|:--|",
     ]
     for item in directory(repos):
         key, title, summary = item["name"], item["title"], item["summary"]
@@ -93,7 +93,7 @@ def gallery(repos, output=None):
         )
         icon = f'<img width="40" height="40" align="middle" src="./docs/icons/{filename}" alt="">'
         lines.append(
-            f"| {icon} **[{plain(title)}]({url})**{mark} | {plain(summary)}{demo} |"
+            f"| {icon} **[{plain(title)}]({url})**{mark} | {plain(summary)}{demo} | {plain(item['field'])} |"
         )
     if output is not None:
         for path in output.glob("*.svg"):

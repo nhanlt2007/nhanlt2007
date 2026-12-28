@@ -101,6 +101,7 @@ async function publicRepos() {
 let collection = {},
   pins = [],
   records = [],
+  visible = [],
   selected = [],
   current = params.get("project"),
   custom = null,
@@ -121,20 +122,58 @@ function populate(rows) {
     ...[...all.values()].filter((p) => !selected.includes(p.name)),
   ];
   if (!records.some((r) => r.field === category)) category = "";
-  show(current);
   filters();
   draw();
   chips();
 }
 function show(name, move = false) {
-  const p = records.find((r) => r.name === name) || records[0];
-  if (!p) return;
+  const p = visible.find((r) => r.name === name) || visible[0];
+  $("prev").disabled = $("next").disabled = visible.length < 2;
+  if (!p) {
+    $("field").textContent = "Danh mục";
+    $("title").textContent = "Chưa có kết quả";
+    $("intro").textContent = "Thử đổi chủ đề hoặc từ khóa tìm kiếm.";
+    $("number").textContent = "0 / 0";
+    $("art").hidden =
+      $("open").hidden =
+      $("preview").hidden =
+      $("code").hidden =
+        true;
+    return;
+  }
+  $("open").hidden = $("art").hidden = false;
   current = p.name;
-  const i = records.indexOf(p);
+  const i = visible.indexOf(p);
+  const track = $("rail");
+  for (const [j, item] of Array.from(track.children).entries()) {
+    item.setAttribute("aria-pressed", String(i === j));
+  }
+  const item = track.children[i];
+  if (item) {
+    const a = item.getBoundingClientRect(),
+      b = track.getBoundingClientRect();
+    if (a.left < b.left || a.right > b.right)
+      track.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
+  }
   $("title").textContent = p.title;
   $("title").classList.toggle("long", p.title.length > 14);
-  picture($("art"), p);
-  $("number").textContent = pad(i + 1) + " / " + pad(records.length);
+  const art = $("art");
+  const media = art.parentElement;
+  const animated =
+    /^[a-z0-9_-]+\.gif$/i.test(p.preview || "") &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  media.classList.toggle("animated", animated);
+  art.onerror = null;
+  if (animated) {
+    art.dataset.project = p.name + "/demo";
+    art.onerror = () => {
+      art.onerror = null;
+      media.classList.remove("animated");
+      picture(art, p);
+    };
+    art.src = "showcase/" + p.preview;
+  } else picture(art, p);
+  $("number").textContent = pad(i + 1) + " / " + pad(visible.length);
   $("field").textContent = (selected.includes(current) ? "✦ " : "") + p.field;
   $("intro").textContent = p.info;
   $("open").href = p.link;
@@ -142,21 +181,23 @@ function show(name, move = false) {
   $("code").hidden = p.link === p.source;
   $("code").href = p.source;
   $("preview").hidden = !p.preview;
-  $("preview").onclick = () => {
-    $("caption").textContent = p.title;
-    $("mediaError").hidden = true;
-    $("screen").hidden = false;
-    $("screen").onerror = () => {
-      $("mediaError").hidden = false;
-      $("screen").hidden = true;
-    };
-    $("screen").src = p.preview.startsWith("https:")
-      ? p.preview
-      : "showcase/" + p.preview;
-    $("viewer").showModal();
-  };
+  $("preview").onclick = !p.preview
+    ? null
+    : () => {
+        $("caption").textContent = p.title;
+        $("mediaError").hidden = true;
+        $("screen").hidden = false;
+        $("screen").onerror = () => {
+          $("mediaError").hidden = false;
+          $("screen").hidden = true;
+        };
+        $("screen").src = p.preview.startsWith("https:")
+          ? p.preview
+          : "showcase/" + p.preview;
+        $("viewer").showModal();
+      };
   const step = (d) =>
-    show(records[(i + d + records.length) % records.length].name, true);
+    show(visible[(i + d + visible.length) % visible.length].name, true);
   $("prev").onclick = () => step(-1);
   $("next").onclick = () => step(1);
   if (move) {
@@ -185,6 +226,20 @@ function draw() {
         ].join(" "),
       ).includes(q),
   );
+  visible = results;
+  $("rail").replaceChildren(
+    ...results.map((project, i) => {
+      const b = button(null, () => show(project.name, true));
+      const img = el("img");
+      img.alt = "";
+      picture(img, project);
+      b.append(img, el("span", pad(i + 1) + "  " + project.title));
+      b.title = project.title;
+      return b;
+    }),
+  );
+  $("rail").hidden = !results.length;
+  show(current);
   $("count").textContent = results.length;
   $("list").replaceChildren(
     ...results.map((p) => {
@@ -270,12 +325,8 @@ function toggle(name) {
   save();
   chips();
   draw();
-  show(current);
   const i = records.findIndex((r) => r.name === name);
-  if (!editing) {
-    finish();
-    return;
-  }
+  if (!editing) populate(snapshot);
   [...$("list").querySelectorAll(".pin")]
     .find((b) => b.getAttribute("aria-label").endsWith(records[i].title))
     ?.focus({ preventScroll: true });
@@ -288,6 +339,8 @@ function edit(active) {
   draw();
 }
 function finish() {
+  $("search").value = "";
+  category = "";
   edit(false);
   current = null;
   populate(snapshot);
@@ -307,7 +360,6 @@ $("clear").onclick = () => {
   save();
   chips();
   draw();
-  show(current);
 };
 $("reset").onclick = () => {
   custom = null;
@@ -355,12 +407,12 @@ function navigate() {
   if (location.hash === "#chon") {
     edit(true);
     $("tat-ca").scrollIntoView();
-  } else if (["#ky-nang", "#tat-ca"].includes(location.hash))
+  } else if (["#ky-nang", "#tat-ca", "#ve-minh"].includes(location.hash))
     $(location.hash.slice(1)).scrollIntoView();
 }
 async function init() {
   [collection, pins, snapshot] = await Promise.all(
-    ["collection.json", "pins.json", "repos.json"].map(read),
+    ["collection.json?v=5", "pins.json", "repos.json"].map(read),
   );
   const initial = current;
   populate(snapshot);
@@ -370,8 +422,7 @@ async function init() {
     if (initial && !records.some((p) => p.name === initial) && !editing)
       current = initial;
     snapshot = live;
-    if (!editing) populate(live);
-    else if (!document.activeElement?.closest("#list")) populate(live);
+    if (!editing || !document.activeElement?.closest("#list")) populate(live);
   } catch {
     $("notice").hidden = false;
     try {
