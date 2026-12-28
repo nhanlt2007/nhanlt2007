@@ -1,60 +1,57 @@
 name: Saigon skyline
 on:
   workflow_dispatch:
+  workflow_call:
+  workflow_run:
+    workflows: ["Public language chart"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['docs/pins.json', 'docs/collection.json', 'docs/sky/**', '.github/catalog.py', '.github/workflows/sky.yml']
   schedule:
-    # Recheck after a late or dropped run. Commit only on a change.
-    - cron: '3,23,43 * * * *'
+    # Vietnam 05, 07, 10, 15, 17, 19, and midnight for seasonal changes
+    - cron: '2 0,3,8,10,12,17,22 * * *'
+    - cron: '13,33,53 * * * *'
 permissions:
   contents: write
 concurrency:
-  group: saigon-sky
+  group: profile-refresh
   cancel-in-progress: false
 jobs:
-  sky:
-    if: github.ref == 'refs/heads/main'
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.repository == 'nhanlt2007/nhanlt2007'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          persist-credentials: false
-          sparse-checkout: |
-            docs/sky/calendar.mjs
-            skyline/calendar.test.mjs
-          sparse-checkout-cone-mode: false
-      - name: Check time and festival boundaries
-        run: node --test skyline/calendar.test.mjs
-      - name: Point the banner at the current scene
+          ref: main
+      - name: Check Vietnam calendar and public gallery
+        run: |
+          node --test skyline/calendar.test.mjs
+          python3 .github/test_catalog.py
+      - name: Update scene and public directory
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
           scene=$(node --input-type=module -e '
-            import {vietnam, sceneAt} from "./docs/sky/calendar.mjs";
-            console.log(sceneAt(vietnam()).file);
+            import { vietnam, sceneAt } from "./docs/sky/calendar.mjs"
+            console.log(sceneAt(vietnam()).file)
           ')
-          echo "Vietnam time $(TZ=Asia/Ho_Chi_Minh date -Iseconds) -> $scene"
-          repo="repos/$GITHUB_REPOSITORY"
-          file=$(gh api "$repo/contents/docs/sky/$scene?ref=$GITHUB_SHA" --jq .sha)
-          ref=profile-sky
-          if ! prior=$(gh api "$repo/git/ref/heads/$ref" --jq .object.sha 2>/dev/null); then prior=""; fi
-          if [[ -n "$prior" ]]; then
-            old=$(gh api "$repo/contents/sky.gif?ref=$prior" --jq .sha)
-            if [[ "$file" == "$old" ]]; then echo "$scene is already active"; exit 0; fi
-          fi
-          base=""
-          if [[ -n "$prior" ]]; then
-            base=$(gh api "$repo/git/commits/$prior" --jq .tree.sha)
-          fi
-          tree=$(jq -n --arg base "$base" --arg id "$file" '{tree:[{path:"sky.gif",mode:"100644",type:"blob",sha:$id}]} + (if $base=="" then {} else {base_tree:$base} end)' |
-            gh api --method POST "$repo/git/trees" --input - --jq .sha)
-          next=$(jq -n --arg t "$tree" --arg parent "$prior" --arg scene "$scene" \
-            '{message:("Saigon · " + $scene),tree:$t,parents:([$parent] | map(select(length > 0)))}' |
-            gh api --method POST "$repo/git/commits" --input - --jq .sha)
-          if [[ -z "$prior" ]]; then
-            gh api --method POST "$repo/git/refs" -f ref="refs/heads/$ref" -f sha="$next" --silent
+          echo "$(TZ=Asia/Ho_Chi_Minh date -Iseconds) → $scene"
+          if gh api 'users/nhanlt2007/repos?type=owner&per_page=100' --paginate --slurp > "$RUNNER_TEMP/repos.json" &&
+            python3 .github/catalog.py "$scene" < "$RUNNER_TEMP/repos.json"; then
+            echo "Public directory checked"
           else
-            gh api --method PATCH "$repo/git/refs/heads/$ref" -f sha="$next" --silent
+            echo "::warning::Keeping previous directory until GitHub API recovers"
+            python3 .github/catalog.py "$scene" --sky-only
           fi
-          echo "Active scene: $scene"
+          git add -- README.md docs/repos.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh profile · $scene"
+          git push origin HEAD:main

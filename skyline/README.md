@@ -2,7 +2,15 @@
 
 [Đổi giờ và xem thử mùa lễ](https://nhanlt2007.github.io/nhanlt2007/#saigon)
 
-README dùng GIF lặp 12 giây. GitHub Actions kiểm tra giờ Việt Nam vào phút 03, 23 và 43. Khi cảnh đổi, workflow thay tệp sky.gif trên nhánh profile-sky và giữ nguyên biểu đồ ngôn ngữ. GitHub có thể chạy lịch muộn hoặc lưu tạm ảnh cũ. Tải lại trang để xem ảnh mới. Có thể chạy thủ công Saigon skyline từ Actions.
+README dùng GIF lặp 12 giây. Workflow Saigon skyline chọn trực tiếp đường dẫn theo buổi và mùa trong docs/sky. Mỗi cảnh có URL riêng để tránh dùng lại ảnh cũ. Lịch UTC kiểm tra lúc phút 02 ở các mốc đổi cảnh, sau đó vào phút 13, 33 và 53 mỗi giờ. Lịch danh mục cũng đồng bộ cả hai mục hai lần mỗi ngày. Actions có thể chạy muộn hoặc bỏ lượt. Trang hồ sơ đang mở cần tải lại để lấy README mới. Có thể chạy [Saigon skyline](https://github.com/nhanlt2007/nhanlt2007/actions/workflows/sky.yml) thủ công khi cần.
+
+## Danh mục tự cập nhật
+
+Kho công khai thuộc tài khoản được lấy qua tất cả các trang API. Kho hồ sơ chứa hai phòng thí nghiệm nên hai mục này xuất hiện riêng. Mỗi kho mới tự có tên, mô tả và liên kết. Không cần tạo thẻ. Trang danh mục lấy dữ liệu mới mỗi lần mở, có bản lưu dự phòng khi GitHub giới hạn truy cập.
+
+Mở [Chọn dự án](https://nhanlt2007.github.io/nhanlt2007/projects.html#chon) để chọn thứ tự, lưu trong trình duyệt hoặc chia sẻ đường dẫn. Muốn áp dụng công khai, sao chép danh sách và thay nội dung [docs/pins.json](../docs/pins.json) trên nhánh main. Có thể thêm chủ đề `featured` ngay trong GitHub của một kho để ưu tiên nó. Các mục còn lại xếp theo lần đẩy mã gần nhất. Tùy chọn trong docs/collection.json chỉ bổ sung nội dung tiếng Việt, hình theo chủ đề và demo cho những mục đã biên tập.
+
+## Đồng hồ tương tác
 
 Trên trang 3D, trình duyệt dùng Asia/Ho_Chi_Minh để cập nhật vị trí mặt trời, mặt trăng và vệt sáng mỗi phút. Kéo thanh thời gian để xem thử. Nút Giờ hiện tại khôi phục cả giờ và mùa lễ. Trang dừng hoạt ảnh khi ra ngoài màn hình và tôn trọng tùy chọn giảm chuyển động.
 

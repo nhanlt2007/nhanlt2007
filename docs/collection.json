@@ -1,0 +1,90 @@
+{
+  "evidroute": [
+    "EvidRoute",
+    "AI & RAG",
+    "Rust · Python · PyO3",
+    "Nếu truy vấn cần hai nguồn nhưng chỉ tìm thấy một, hệ thống có nên trả lời? Kiểm tra bằng chứng và định tuyến yêu cầu theo ngân sách.",
+    "https://pypi.org/project/evidroute/",
+    "PyPI",
+    "evidroute.svg",
+    "agents",
+    "Kiểm tra trích dẫn khi thiếu một trong hai nguồn · Rust + Python"
+  ],
+  "opensight": [
+    "OpenSight",
+    "Thị giác máy tính",
+    "Rust · PyTorch · OpenCV",
+    "Theo dõi từng xe trên đường cao tốc. Xem quỹ đạo dự đoán trong hai giây tiếp theo thay đổi thế nào khi một chiếc xe khuất tầm nhìn.",
+    null,
+    null,
+    "https://raw.githubusercontent.com/nhanlt2007/opensight/0fa35ccae12b3261a995bb7a598ad55e1a672980/assets/demo_preview.gif",
+    "vision",
+    "Theo dõi xe và dự báo quỹ đạo trong hai giây tiếp theo"
+  ],
+  "minh-chung-rag": [
+    "Minh Chứng",
+    "AI & RAG",
+    "Python · BM25 · E5 · Qwen",
+    "Mở câu 47 và chuyển từ BM25 sang RRF. Quan sát hai đoạn văn cần thiết dịch chuyển trên bản đồ truy hồi tiếng Việt.",
+    "https://nhanlt2007.github.io/minh-chung-rag/",
+    "Thử truy hồi",
+    "minh.jpg",
+    "search",
+    "So sánh bốn cách tìm bằng chứng tiếng Việt trên bản đồ 3D"
+  ],
+  "verifiable-rag": [
+    "Đối Chiếu",
+    "Tài chính",
+    "SQLite · Python · FastAPI",
+    "Doanh thu tăng mà lợi nhuận lại giảm. Lần theo biểu đồ đến đúng trang và dòng dữ liệu trong tám báo cáo tài chính Việt Nam.",
+    "https://nhanlt2007.github.io/verifiable-rag/",
+    "Mở báo cáo",
+    "finance.jpg",
+    "finance",
+    "Truy ngược biến động lợi nhuận đến từng dòng báo cáo"
+  ],
+  "settlement-liquidity": [
+    "Settlement Liquidity",
+    "Tài chính",
+    "Python · SQL · Simulation",
+    "Đối soát dòng tiền của người bán và so sánh các phương án dự phòng thanh khoản trên dữ liệu mô phỏng.",
+    null,
+    null,
+    null,
+    "data",
+    "Đối soát giao dịch và mô phỏng nhu cầu thanh khoản"
+  ],
+  "quant-guard": [
+    "Quant Guard",
+    "AI & RAG",
+    "Rust · Kalman · Python",
+    "Dùng phép chiếu vector và bộ lọc Kalman để theo dõi độ tin cậy. Chọn mô hình với hai giới hạn về chi phí và độ trễ.",
+    null,
+    null,
+    null,
+    "systems",
+    "Đo độ tin cậy bằng phép chiếu và bộ lọc Kalman"
+  ],
+  "@atlas": [
+    "Digit Atlas",
+    "Toán & ML",
+    "NumPy · scikit-learn · t-SNE",
+    "Dịch chữ số 8 sang trái một pixel. So sánh dự đoán của 5-NN trước và sau khi tăng cường dữ liệu.",
+    "./#shift",
+    "Mở bản đồ 3D",
+    "digits.gif",
+    "ml",
+    "Thử đánh lừa 5-NN bằng cách dịch chữ số một pixel"
+  ],
+  "@gradient": [
+    "Gradient Lab",
+    "Toán & ML",
+    "JavaScript · Optimization",
+    "Thay đổi tốc độ học và động lượng. Xem hai thuật toán đi qua bề mặt hàm mất mát trong 36 bước.",
+    "./math.html",
+    "Thử tối ưu",
+    "gradient.gif",
+    "math",
+    "So sánh hai đường tối ưu khi thay đổi tốc độ học"
+  ]
+}

@@ -1,25 +1,131 @@
 <!doctype html>
 <html lang="vi">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dự án · Lâm Thành Nhân</title>
-<meta name="description" content="Tìm dự án của Lâm Thành Nhân về AI, thị giác máy tính, tài chính và toán học.">
-<link rel="stylesheet" href="projects.css">
-<header><a href="https://github.com/nhanlt2007" class="brand"><span>LN</span> Lâm Thành Nhân</a><nav><a href="#noi-bat">Nổi bật</a><a href="#tat-ca">Tất cả</a><a href="#ky-nang">Kỹ năng</a></nav></header>
-<main>
-<section id="noi-bat">
-<div class="label">01 &nbsp; / &nbsp; Dự án nổi bật</div>
-<div class="title"><h1 id="title"></h1><div class="controls"><button aria-label="Trước" id="prev">←</button><button aria-label="Tiếp" id="next">→</button></div></div>
-<div class="feature"><a id="art" aria-label="Mở dự án"></a><div class="about"><div id="field"></div><p id="intro"></p><a id="open">Xem dự án ↗</a></div></div>
-<div id="picks" aria-label="Chọn dự án nổi bật"></div>
-</section>
-<section id="tat-ca">
-<div class="label">02 &nbsp; / &nbsp; Danh mục</div>
-<div class="title"><h2>Tất cả dự án <sup id="count"></sup></h2><input id="search" type="search" aria-label="Tìm dự án" placeholder="Tìm tên, kỹ năng, chủ đề…"></div>
-<div id="filters"></div><div id="list"></div>
-</section>
-<section id="ky-nang"><div class="label">03 &nbsp; / &nbsp; Công cụ & phương pháp</div><h2>Kỹ năng</h2><div id="skills"></div></section>
-</main>
-<footer><a href="https://github.com/nhanlt2007?tab=repositories">GitHub ↗</a><a href="#noi-bat">Về đầu trang ↑</a></footer>
-<script src="projects.js"></script>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dự án · Lâm Thành Nhân</title>
+    <meta
+      name="description"
+      content="Tìm và thử các dự án của Lâm Thành Nhân về AI, thị giác máy tính, tài chính và toán học."
+    />
+    <link rel="stylesheet" href="./projects.css?v=3" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="https://github.com/nhanlt2007"
+        ><svg width="40" height="36" viewBox="0 0 20 18" aria-hidden="true">
+          <path fill="#ffb790" d="M1 2h2v2h2v2h10V4h2V2h2v13h-2v2H3v-2H1z" />
+          <path fill="#211827" d="M5 9h2v3H5zm8 0h2v3h-2zm-4 4h2v1H9z" />
+        </svg>
+        Lâm Thành Nhân</a
+      >
+      <nav>
+        <a href="#tat-ca">Dự án</a><a href="#ky-nang">Kỹ năng</a
+        ><a href="./#saigon" class="clock"><span id="hour">Sài Gòn</span> ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section id="noi-bat" aria-label="Xem dự án">
+        <div class="art"><img id="art" alt="" /></div>
+        <div class="feature">
+          <div class="over">
+            <span id="field">Dự án</span><span id="number"></span>
+          </div>
+          <h1 id="title" aria-live="polite">Lâm Thành Nhân</h1>
+          <p id="intro">Khoa học dữ liệu &amp; AI</p>
+          <div class="actions">
+            <a
+              class="primary"
+              href="https://github.com/nhanlt2007?tab=repositories"
+              id="open"
+              >GitHub ↗</a
+            ><a id="code" hidden>Mã nguồn ↗</a
+            ><button id="preview" hidden>Xem thử</button>
+          </div>
+        </div>
+        <div class="arrows">
+          <button id="prev" aria-label="Dự án trước">←</button
+          ><button id="next" aria-label="Dự án tiếp theo">→</button>
+        </div>
+      </section>
+      <section id="tat-ca">
+        <div class="bar">
+          <h2>Danh mục <sup id="count" aria-live="polite"></sup></h2>
+          <div class="tools">
+            <input
+              id="search"
+              type="search"
+              aria-label="Tìm theo tên, kỹ năng hoặc chủ đề"
+              placeholder="Tìm dự án, ngôn ngữ…"
+            /><button id="choose" aria-expanded="false" aria-controls="editor">
+              ✦ Chọn dự án
+            </button>
+          </div>
+        </div>
+        <div id="editor" hidden>
+          <strong>Chọn dự án theo thứ tự bạn muốn</strong>
+          <p>
+            Đánh dấu ở đầu mỗi dòng. Danh sách này chỉ lưu trên trình duyệt của
+            bạn.
+          </p>
+          <div id="selected"></div>
+          <div class="actions">
+            <button id="share">Sao chép liên kết</button
+            ><button id="reset">Khôi phục</button
+            ><button id="clear">Bỏ chọn hết</button
+            ><button id="done">Xong</button>
+          </div>
+          <details>
+            <summary>
+              Dành cho chủ hồ sơ · Cập nhật mục nổi bật trên GitHub
+            </summary>
+            <p>
+              Sao chép danh sách rồi
+              <a
+                href="https://github.com/nhanlt2007/nhanlt2007/edit/main/docs/pins.json"
+                target="_blank"
+                rel="noopener"
+                >mở pins.json ↗</a
+              >, thay nội dung và lưu thay đổi. Các kho có chủ đề
+              <code>featured</code> luôn được ưu tiên trên hồ sơ công khai.
+            </p>
+            <button id="export">Sao chép danh sách</button>
+          </details>
+          <p id="feedback" role="status"></p>
+        </div>
+        <div id="filters" aria-label="Lọc chủ đề"></div>
+        <p hidden id="notice">
+          Đang dùng bản lưu.
+          <a href="https://github.com/nhanlt2007?tab=repositories"
+            >Xem trực tiếp trên GitHub ↗</a
+          >
+        </p>
+        <div id="list"></div>
+        <noscript
+          ><a href="https://github.com/nhanlt2007?tab=repositories"
+            >Xem các kho công khai trên GitHub</a
+          ></noscript
+        >
+      </section>
+      <section id="ky-nang">
+        <h2>Công cụ &amp; phương pháp</h2>
+        <div id="skills"></div>
+      </section>
+    </main>
+    <footer>
+      <a href="https://github.com/nhanlt2007?tab=repositories"
+        >Tất cả kho GitHub ↗</a
+      ><a href="#noi-bat">Về đầu trang ↑</a>
+    </footer>
+    <dialog id="viewer">
+      <form method="dialog">
+        <strong id="caption"></strong><button>Đóng ×</button>
+      </form>
+      <img alt="" id="screen" />
+      <p id="mediaError" hidden>
+        Không tải được bản xem thử. Hãy mở liên kết dự án.
+      </p>
+    </dialog>
+    <script type="module" src="./projects.js?v=3"></script>
+  </body>
 </html>
