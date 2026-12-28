@@ -1,14 +1,50 @@
 <a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Sài Gòn · Xem theo giờ Việt Nam và mùa lễ"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/nhanlt2007/profile-sky/sky.gif?v=2" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
 
 <p align="center">
-  <a href="https://nhanlt2007.github.io/minh-chung-rag/"><b>RAG Lab</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/verifiable-rag/"><b>Financial Data</b></a> &nbsp; · &nbsp; <a href="https://github.com/nhanlt2007?tab=repositories"><b>Projects</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/"><b>3D Lab</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><b>Math Lab</b></a> &nbsp; · &nbsp; <a href="https://gist.github.com/nhanlt2007"><b>Gists</b></a>
+  <a href="https://nhanlt2007.github.io/nhanlt2007/projects.html#noi-bat"><b>✦ Dự án nổi bật</b></a>　 · 　<a href="https://nhanlt2007.github.io/nhanlt2007/projects.html#tat-ca"><b>Tất cả dự án ↗</b></a>　 · 　<a href="https://nhanlt2007.github.io/nhanlt2007/projects.html#ky-nang">Kỹ năng</a>　 · 　<a href="https://gist.github.com/nhanlt2007">Gists</a>
 </p>
 
-**Xin chào, I’m Nhân.** I study **Data Science & AI**. I build Vietnamese search tools and test where models fail, from a misplaced citation to a one-pixel shift.
+**Xin chào, I’m Nhân.** I study Data Science & AI in Vietnam. I build tools for Vietnamese search, visual tracking and financial analysis. I test what happens when a source is missing, a vehicle disappears from view or an input shifts by one pixel.
 
-<picture><source media="(max-width: 600px)" srcset="./toolbox-small.png"><img width="100%" src="./toolbox.png" alt="Tools I use and study · Python, C++, NumPy, PyTorch, Hugging Face and Git"></picture>
+## Skills & tools
 
-## Data Science Lab
+<a href="https://nhanlt2007.github.io/nhanlt2007/projects.html#ky-nang"><picture><source media="(max-width: 600px)" srcset="./skills-mobile.svg"><img width="100%" src="./skills.svg" alt="Tools I use and study · Python, Rust, C++, JavaScript, SQLite, FastAPI, NumPy, SciPy, scikit-learn, PyTorch, OpenCV, Hugging Face, Git, GitHub Actions, pytest, HTML, CSS and PyPI"></picture></a>
+
+**Retrieval** · BM25, E5, RRF, BGE reranking, local LLM evaluation<br>
+**Vision** · Optical flow, object tracking, trajectory prediction<br>
+**Data** · SQL, reconciliation, time series, walk-forward testing
+
+## Dự án nổi bật
+
+| Project | What to explore |
+|:--|:--|
+| [**OpenSight**](https://github.com/nhanlt2007/opensight) | Track highway traffic and inspect two-second trajectory forecasts. |
+| [**EvidRoute**](https://github.com/nhanlt2007/evidroute) | Check quoted evidence and route AI requests within a budget. |
+| [**Minh Chứng**](https://nhanlt2007.github.io/minh-chung-rag/) | Compare Vietnamese retrieval methods on a 3D evidence map. |
+| [**Đối Chiếu**](https://nhanlt2007.github.io/verifiable-rag/) | Trace a change in profit to its original financial statement. |
+
+<details>
+<summary><b>Tất cả dự án trên GitHub</b> · Bấm để mở danh sách</summary>
+
+<!-- repos:start -->
+
+- [`evidroute`](https://github.com/nhanlt2007/evidroute)
+- [`minh-chung-rag`](https://github.com/nhanlt2007/minh-chung-rag)
+- [`opensight`](https://github.com/nhanlt2007/opensight)
+- [`quant-guard`](https://github.com/nhanlt2007/quant-guard)
+- [`settlement-liquidity`](https://github.com/nhanlt2007/settlement-liquidity)
+- [`verifiable-rag`](https://github.com/nhanlt2007/verifiable-rag)
+
+<!-- repos:end -->
+
+**Interactive labs**　[Digit Atlas](https://nhanlt2007.github.io/nhanlt2007/#shift) · [Gradient Lab](https://nhanlt2007.github.io/nhanlt2007/math.html)
+
+</details>
+
+<p align="center"><a href="https://nhanlt2007.github.io/nhanlt2007/projects.html#tat-ca"><b>Xem tất cả dự án và tìm theo kỹ năng →</b></a></p>
+
+<details>
+<summary><b>Data Science Lab</b> · Open experiments, benchmarks and demos</summary>
 
 ### 01　Minh Chứng · Vietnamese retrieval & local LLMs
 
@@ -63,6 +99,8 @@ Adding four shifted copies of each training digit recovered **30.51 percentage p
   <a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><strong>Try the optimizer ↗</strong></a> &nbsp; · &nbsp; <a href="./study/gradient.md">Derivation</a> &nbsp; · &nbsp; <a href="./study/check-loss.cjs">Tests</a>
 </p>
 
+</details>
+
 ## GitHub at a glance
 
 <a href="https://github.com/nhanlt2007?tab=repositories"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/nhanlt2007/profile-sky/languages.svg" alt="Language share by code bytes across my public non-fork repositories, with repository and public Gist counts"></a>
@@ -92,3 +130,5 @@ Data adapted from E. Alpaydin & C. Kaynak, [Optical Recognition of Handwritten D
 The skyline follows Vietnam time (UTC+7). The language chart uses GitHub Linguist byte counts for original public repositories. Gists are counted separately.
 
 </details>
+
+<p align="center"><a href="https://nhanlt2007.github.io/nhanlt2007/projects.html#noi-bat"><b>✦ Xem dự án nổi bật</b></a>　 · 　<a href="https://nhanlt2007.github.io/nhanlt2007/projects.html#tat-ca"><b>Khám phá tất cả dự án ↗</b></a></p>

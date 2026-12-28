@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1080" height="194" viewBox="0 0 1080 194">
+  <title id="title">EvidRoute</title>
+  <desc id="desc">Several paths from retrieved documents converge at a decision point. One selected path continues to a check mark.</desc>
+  <defs>
+    <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.1" fill="#625750"/></pattern>
+    <style>
+      text{font-family:Helvetica,Arial,sans-serif}
+      .mono{font-family:Menlo,Consolas,monospace;letter-spacing:2px}
+      @media (prefers-reduced-motion:no-preference){
+        .flow{animation:travel 9s linear infinite}
+        @keyframes travel{to{stroke-dashoffset:-420}}
+      }
+    </style>
+  </defs>
+  <rect width="1080" height="194" rx="16" fill="#211d1b"/>
+  <rect x="480" y="4" width="590" height="186" fill="url(#dots)" opacity=".72"/>
+  <text x="45" y="111" fill="#fff5df" font-size="85" letter-spacing="-4" font-weight="700">Evid<tspan fill="#ff986b">Route</tspan></text>
+  <text x="51" y="151" class="mono" font-size="16" fill="#e2cdb9">LOCAL RAG  /  RUST + PYTHON</text>
+  <g fill="none" stroke-linecap="round" stroke-width="3.5">
+    <path d="M533 39h57c80 0 77 58 163 58h20M533 155h57c80 0 77-58 163-58" stroke="#8a7163"/>
+    <path d="M533 97H770" stroke="#ff986b"/>
+    <path d="M773 97h54c53 0 53 48 107 48h69" stroke="#8a7163"/>
+    <path d="M773 97h54c53 0 53-48 107-48h65" stroke="#ff986b"/>
+    <path class="flow" d="M533 97h294c53 0 53-48 107-48h65" stroke="#fff2c8" stroke-width="5" stroke-dasharray="10 200"/>
+  </g>
+  <g fill="#211d1b" stroke-width="3.5" stroke="#ad8d78">
+    <circle cx="533" cy="39" r="8"/><circle cx="533" cy="155" r="8"/><circle cx="1003" cy="145" r="8"/>
+    <circle cx="533" cy="97" r="8" fill="#ff986b" stroke="#ff986b"/>
+    <path d="M773 74l23 23-23 23-23-23Z" fill="#211d1b" stroke="#ff986b"/>
+    <circle cx="1003" cy="49" r="22" fill="#ffe7af" stroke="#ffe7af"/>
+  </g>
+  <path d="M993 49l7 7 13-15" fill="none" stroke="#211d1b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
