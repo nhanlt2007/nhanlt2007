@@ -10,6 +10,16 @@ Kho công khai thuộc tài khoản được lấy qua tất cả các trang API
 
 Mở [Chọn dự án](https://nhanlt2007.github.io/nhanlt2007/projects.html#chon) để chọn thứ tự, lưu trong trình duyệt hoặc chia sẻ đường dẫn. Muốn áp dụng công khai, sao chép danh sách và thay nội dung [docs/pins.json](../docs/pins.json) trên nhánh main. Có thể thêm chủ đề `featured` ngay trong GitHub của một kho để ưu tiên nó. Các mục còn lại xếp theo lần đẩy mã gần nhất. Tùy chọn trong docs/collection.json chỉ bổ sung nội dung tiếng Việt, hình theo chủ đề và demo cho những mục đã biên tập.
 
+## Tùy chỉnh danh mục
+
+Tên, mô tả, liên kết và biểu tượng dùng chung bộ quy tắc trong [directory.mjs](../docs/directory.mjs). GitHub Actions sinh biểu tượng trong docs/icons. Trình duyệt vẽ từ cùng một mẫu khi mở danh mục. Dự án mới không cần thêm vào tệp cấu hình.
+
+- Đưa lên đầu bằng topic `featured` hoặc sửa [pins.json](../docs/pins.json).
+- Ẩn khỏi danh mục bằng topic `profile-hidden`. Kho vẫn công khai trên GitHub.
+- Với kho mới, dùng tên, Topics, mô tả và ngôn ngữ để chọn hình. Có thể chỉ định bằng topic `profile-vision`, `profile-finance`, `profile-agents`, `profile-search`, `profile-ml`, `profile-data`, `profile-math` hoặc `profile-systems`.
+- Tùy chỉnh tên hiển thị, tóm tắt, mô tả, liên kết demo hoặc theme trong [collection.json](../docs/collection.json). Cấu hình này ưu tiên hơn dữ liệu tự nhận diện. Topic chỉ định biểu tượng được ưu tiên cao nhất.
+- Tên không khớp chủ đề nào dùng đường chân trời tạo riêng từ tên kho. Đổi tên hay chuyển riêng tư sẽ loại hàng cũ sau lần đồng bộ thành công. Không nhập thông tin nhạy cảm vào mô tả công khai.
+
 ## Đồng hồ tương tác
 
 Trên trang 3D, trình duyệt dùng Asia/Ho_Chi_Minh để cập nhật vị trí mặt trời, mặt trăng và vệt sáng mỗi phút. Kéo thanh thời gian để xem thử. Nút Giờ hiện tại khôi phục cả giờ và mùa lễ. Trang dừng hoạt ảnh khi ra ngoài màn hình và tôn trọng tùy chọn giảm chuyển động.

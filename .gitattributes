@@ -1,2 +1,5 @@
 docs/data.js linguist-generated=true
 docs/scores.js linguist-generated=true
+
+docs/icons/*.svg linguist-generated=true
+docs/repos.json linguist-generated=true

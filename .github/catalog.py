@@ -1,17 +1,15 @@
 """Build the public profile and the Pages fallback from one public snapshot."""
 
-import html
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 owner = "nhanlt2007"
-profile = f"https://github.com/{owner}"
 site = f"https://{owner}.github.io/{owner}/"
 docs = Path("docs")
 catalog = json.loads((docs / "collection.json").read_text())
-pins = json.loads((docs / "pins.json").read_text())
 
 
 def public_repos(pages):
@@ -35,7 +33,14 @@ def public_repos(pages):
                 "description": r.get("description"),
                 "pushed_at": r.get("pushed_at") or "",
             }
-    if not repos:
+    if not repos and not any(
+        r.get("name") == owner
+        and r["owner"]["login"] == owner
+        and r.get("private") is False
+        and r.get("visibility") == "public"
+        for page in pages
+        for r in page
+    ):
         raise ValueError("Empty public directory, preserving snapshot")
     return sorted(repos.values(), key=lambda r: r["pushed_at"], reverse=True)
 
@@ -46,49 +51,54 @@ def plain(text):
     return "".join(f"&#{ord(ch)};" if ch in "|[]!\\<>*_&`~" else ch for ch in text)
 
 
-def gallery(repos):
-    by_name = {r["name"]: r for r in repos}
-    keys = [*by_name, *[k for k in catalog if k.startswith("@")]]
-    selected = list(dict.fromkeys(k for k in pins if k in keys))
-    for k in by_name:
-        if "featured" in by_name[k]["topics"] and k not in selected:
-            selected.append(k)
+def directory(repos):
+    process = subprocess.run(
+        ["node", ".github/build-directory.mjs"],
+        input=json.dumps(repos),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return json.loads(process.stdout)
+
+
+def gallery(repos, output=None):
+    expected = set()
     lines = [
-        "## Dự án & thí nghiệm",
+        '<img width="100%" src="./docs/headings/projects.svg" alt="Dự án &amp; thí nghiệm">',
         "",
         "✦ Mục nổi bật &nbsp; · &nbsp; [Tất cả kho công khai ↗](https://github.com/nhanlt2007?tab=repositories)",
         "",
         "| Dự án | Khám phá |",
         "|:--|:--|",
     ]
-    for key in selected + [k for k in keys if k not in selected]:
-        entry = catalog.get(key)
-        title = entry[0] if entry else key
-        url = site + entry[4][2:] if key.startswith("@") else profile + "/" + key
-        if entry:
-            summary = entry[8]
-            theme = entry[7]
-        else:
-            r = by_name[key]
-            summary = (
-                r["description"]
-                or " · ".join(filter(None, [r["language"], *r["topics"]]))
-                or "GitHub"
-            )
-            theme = "systems"
+    for item in directory(repos):
+        key, title, summary = item["name"], item["title"], item["summary"]
+        key_tag = "lab-" + key[1:] if item["lab"] else "repo-" + key
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+", key_tag):
+            raise ValueError("Invalid project name")
+        filename = key_tag + ".svg"
+        if output is not None:
+            expected.add(filename)
+            (output / filename).write_text(item["art"])
+        url = site + item["link"][2:] if item["lab"] else item["source"]
         summary = (
             summary if len(summary) <= 114 else summary[:110].rsplit(" ", 1)[0] + "…"
         )
-        mark = " ✦" if key in selected else ""
+        mark = " ✦" if item["pinned"] else ""
         demo = (
-            f" · [Demo]({entry[4]})"
-            if entry and entry[4] and entry[4].startswith("https://nhanlt2007.")
+            f" · [Demo]({item['link']})"
+            if item["link"].startswith("https://nhanlt2007.github.io/")
             else ""
         )
-        icon = f'<img width="32" height="32" align="middle" src="./docs/themes/{theme}.svg" alt="">'
+        icon = f'<img width="40" height="40" align="middle" src="./docs/icons/{filename}" alt="">'
         lines.append(
-            f"| {icon} **[{html.escape(title)}]({url})**{mark} | {plain(summary)}{demo} |"
+            f"| {icon} **[{plain(title)}]({url})**{mark} | {plain(summary)}{demo} |"
         )
+    if output is not None:
+        for path in output.glob("*.svg"):
+            if path.name not in expected and path.name.startswith(("repo-", "lab-")):
+                path.unlink()
     return "\n".join(lines) + "\n"
 
 
@@ -110,10 +120,12 @@ def update(scene, repos):
         r'src="\./docs/sky/[^"]+\.gif"', f'src="./docs/sky/{scene}"', before
     )
     if repos is not None:
+        (docs / "icons").mkdir(exist_ok=True)
+        section = gallery(repos, docs / "icons")
         (docs / "repos.json").write_text(
             json.dumps(repos, indent=2, ensure_ascii=False) + "\n"
         )
-        text = before + marker + "\n\n" + gallery(repos) + "\n" + end + after
+        text = before + marker + "\n\n" + section + "\n" + end + after
     else:
         text = before + marker + rest
     path.write_text(text)

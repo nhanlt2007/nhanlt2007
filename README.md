@@ -6,7 +6,7 @@
 
 **Xin chào, mình là Nhân.** Mình học Khoa học dữ liệu và AI. Mình thích thử xem mô hình còn làm đúng đến đâu khi thiếu một nguồn tin, một chiếc xe bị che khuất hay một chữ số lệch đúng một pixel.
 
-## Một pixel đổi cả dự đoán
+<img width="100%" src="./docs/headings/atlas.svg" alt="Một pixel đổi cả dự đoán">
 
 <a href="https://nhanlt2007.github.io/nhanlt2007/#shift"><picture><source media="(max-width: 600px)" srcset="./atlas-small.gif"><img width="100%" src="./atlas.gif" alt="Digit Atlas · Animated 3D t-SNE map of 1,797 handwritten digits, colored by their true labels. After a left shift, 5-NN labels sample 18 as 5. The augmented version recovers the correct label 8."></picture></a>
 
@@ -14,32 +14,32 @@
 
 <!-- repos:start -->
 
-## Dự án & thí nghiệm
+<img width="100%" src="./docs/headings/projects.svg" alt="Dự án &amp; thí nghiệm">
 
 ✦ Mục nổi bật &nbsp; · &nbsp; [Tất cả kho công khai ↗](https://github.com/nhanlt2007?tab=repositories)
 
 | Dự án | Khám phá |
 |:--|:--|
-| <img width="32" height="32" align="middle" src="./docs/themes/agents.svg" alt=""> **[EvidRoute](https://github.com/nhanlt2007/evidroute)** ✦ | Kiểm tra trích dẫn khi thiếu một trong hai nguồn · Rust + Python |
-| <img width="32" height="32" align="middle" src="./docs/themes/vision.svg" alt=""> **[OpenSight](https://github.com/nhanlt2007/opensight)** ✦ | Theo dõi xe và dự báo quỹ đạo trong hai giây tiếp theo |
-| <img width="32" height="32" align="middle" src="./docs/themes/search.svg" alt=""> **[Minh Chứng](https://github.com/nhanlt2007/minh-chung-rag)** ✦ | So sánh bốn cách tìm bằng chứng tiếng Việt trên bản đồ 3D · [Demo](https://nhanlt2007.github.io/minh-chung-rag/) |
-| <img width="32" height="32" align="middle" src="./docs/themes/finance.svg" alt=""> **[Đối Chiếu](https://github.com/nhanlt2007/verifiable-rag)** ✦ | Truy ngược biến động lợi nhuận đến từng dòng báo cáo · [Demo](https://nhanlt2007.github.io/verifiable-rag/) |
-| <img width="32" height="32" align="middle" src="./docs/themes/data.svg" alt=""> **[Settlement Liquidity](https://github.com/nhanlt2007/settlement-liquidity)** | Đối soát giao dịch và mô phỏng nhu cầu thanh khoản |
-| <img width="32" height="32" align="middle" src="./docs/themes/systems.svg" alt=""> **[Quant Guard](https://github.com/nhanlt2007/quant-guard)** | Đo độ tin cậy bằng phép chiếu và bộ lọc Kalman |
-| <img width="32" height="32" align="middle" src="./docs/themes/ml.svg" alt=""> **[Digit Atlas](https://nhanlt2007.github.io/nhanlt2007/#shift)** | Thử đánh lừa 5-NN bằng cách dịch chữ số một pixel |
-| <img width="32" height="32" align="middle" src="./docs/themes/math.svg" alt=""> **[Gradient Lab](https://nhanlt2007.github.io/nhanlt2007/math.html)** | So sánh hai đường tối ưu khi thay đổi tốc độ học |
+| <img width="40" height="40" align="middle" src="./docs/icons/repo-evidroute.svg" alt=""> **[EvidRoute](https://github.com/nhanlt2007/evidroute)** ✦ | Kiểm tra trích dẫn khi thiếu một trong hai nguồn · Rust + Python |
+| <img width="40" height="40" align="middle" src="./docs/icons/repo-opensight.svg" alt=""> **[OpenSight](https://github.com/nhanlt2007/opensight)** ✦ | Theo dõi xe và dự báo quỹ đạo trong hai giây tiếp theo |
+| <img width="40" height="40" align="middle" src="./docs/icons/repo-minh-chung-rag.svg" alt=""> **[Minh Chứng](https://github.com/nhanlt2007/minh-chung-rag)** ✦ | So sánh bốn cách tìm bằng chứng tiếng Việt trên bản đồ 3D · [Demo](https://nhanlt2007.github.io/minh-chung-rag/) |
+| <img width="40" height="40" align="middle" src="./docs/icons/repo-verifiable-rag.svg" alt=""> **[Đối Chiếu](https://github.com/nhanlt2007/verifiable-rag)** ✦ | Truy ngược biến động lợi nhuận đến từng dòng báo cáo · [Demo](https://nhanlt2007.github.io/verifiable-rag/) |
+| <img width="40" height="40" align="middle" src="./docs/icons/repo-settlement-liquidity.svg" alt=""> **[Settlement Liquidity](https://github.com/nhanlt2007/settlement-liquidity)** | Đối soát giao dịch và mô phỏng nhu cầu thanh khoản |
+| <img width="40" height="40" align="middle" src="./docs/icons/repo-quant-guard.svg" alt=""> **[Quant Guard](https://github.com/nhanlt2007/quant-guard)** | Đo độ tin cậy bằng phép chiếu và bộ lọc Kalman |
+| <img width="40" height="40" align="middle" src="./docs/icons/lab-atlas.svg" alt=""> **[Digit Atlas](https://nhanlt2007.github.io/nhanlt2007/#shift)** | Thử đánh lừa 5-NN bằng cách dịch chữ số một pixel |
+| <img width="40" height="40" align="middle" src="./docs/icons/lab-gradient.svg" alt=""> **[Gradient Lab](https://nhanlt2007.github.io/nhanlt2007/math.html)** | So sánh hai đường tối ưu khi thay đổi tốc độ học |
 
 <!-- repos:end -->
 
 <p align="center"><a href="https://nhanlt2007.github.io/nhanlt2007/projects.html#tat-ca"><b>Tìm theo chủ đề, chọn dự án và xem demo ↗</b></a></p>
 
-## Đường đi của thuật toán
+<img width="100%" src="./docs/headings/loss.svg" alt="Đường đi của thuật toán">
 
 <a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><picture><source media="(max-width: 600px)" srcset="./loss-small.gif"><img width="100%" src="./loss.gif" alt="Optimization on a quadratic loss surface. The dashed orange line shows gradient descent, the solid yellow line shows momentum. The chart compares loss on a logarithmic scale."></picture></a>
 
 Ở mỗi bước, hai điểm cùng tìm đáy của một mặt bậc hai. Điểm vàng mang theo động lượng từ bước trước. Với hàm này, gradient descent chỉ hội tụ với mọi điểm khởi đầu khi **0 < η < 2/9**. [Xem chứng minh](./study/gradient.md)
 
-## Công cụ mình dùng
+<img width="100%" src="./docs/headings/tools.svg" alt="Công cụ mình dùng">
 
 <a href="https://nhanlt2007.github.io/nhanlt2007/projects.html#ky-nang"><picture><source media="(max-width: 600px)" srcset="./skills-mobile.svg"><img width="100%" src="./skills.svg" alt="Tools I use and study · Python, Rust, C++, JavaScript, SQLite, FastAPI, NumPy, SciPy, scikit-learn, PyTorch, OpenCV, Hugging Face, Git, GitHub Actions, pytest, HTML, CSS and PyPI"></picture></a>
 
@@ -97,7 +97,7 @@ Adding four shifted copies of each training digit recovered **30.51 percentage p
 
 </details>
 
-## Mã nguồn công khai
+<img width="100%" src="./docs/headings/github.svg" alt="Mã nguồn công khai">
 
 <a href="https://github.com/nhanlt2007?tab=repositories"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/nhanlt2007/profile-sky/languages.svg" alt="Language share by code bytes across my public non-fork repositories, with repository and public Gist counts"></a>
 

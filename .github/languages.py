@@ -40,10 +40,10 @@ def render(totals, count, ngists):
     if len(items) > 4:
         items = items[:3] + [("Other", sum(n for _, n in items[3:]))]
     total = sum(totals.values()) or 1
-    colors = ["#f58a67", "#ffdb91", "#e68fa9", "#ffcf71"]
+    colors = ["#ff906d", "#ffda87", "#cd9aff", "#85e6c8"]
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 268" width="1040" height="268" role="img">',
              '<title>Language share by bytes in original public repositories</title>',
-             '<rect width="1040" height="268" rx="18" fill="#191617"/>',
+             '<rect width="1040" height="268" rx="18" fill="#171528"/>',
              '<style>text{font-family:Arial,sans-serif}.ring{transform-origin:146px 134px;animation:turn 1.4s ease-out}@keyframes turn{from{transform:rotate(-80deg);opacity:.3}to{transform:rotate(0deg);opacity:1}}@media(prefers-reduced-motion:reduce){.ring{animation:none}}</style>']
 
     def text(x,y,content,size=22,color="#f8eadf",weight=500,anchor="start"):
@@ -52,7 +52,7 @@ def render(totals, count, ngists):
     for i in range(72):
         a = i*math.pi/36
         r = 111 if i%6==0 else 108
-        parts.append(f'<path d="M{146+104*math.cos(a):.1f} {134+104*math.sin(a):.1f} L{146+r*math.cos(a):.1f} {134+r*math.sin(a):.1f}" stroke="#917665" stroke-width="1.5"/>')
+        parts.append(f'<path d="M{146+104*math.cos(a):.1f} {134+104*math.sin(a):.1f} L{146+r*math.cos(a):.1f} {134+r*math.sin(a):.1f}" stroke="#856488" stroke-width="1.5"/>')
     start = 0
     parts.append('<g class="ring">')
     for (name,n),color in zip(items,colors):
@@ -70,11 +70,11 @@ def render(totals, count, ngists):
         text(326,y,name[:23],22)
         text(614,y,f"{100*n/total:.1f}%",22,color,700,"end")
     text(297,232,"Share of code bytes · GitHub Linguist",17,"#c6b5a4")
-    parts.append('<path d="M660 38V230" stroke="#463a33" stroke-width="2"/>')
+    parts.append('<path d="M660 38V230" stroke="#443656" stroke-width="2"/>')
     text(705,54,"Public work",28,"#f6e7ce",700)
     text(705,130,count,46,"#ffae95",700)
     text(789,127,"Original repos",22)
-    text(705,201,ngists,46,"#ffdb91",700)
+    text(705,201,ngists,46,"#ffda87",700)
     text(789,198,"Public gists",22)
     return ''.join(parts)+'</svg>'
 

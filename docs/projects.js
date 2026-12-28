@@ -1,3 +1,38 @@
+import { directory, symbol } from "./directory.mjs?v=4";
+const templates = new Map();
+const icons = new Map();
+function picture(node, p) {
+  const theme = p.theme;
+  const key = p.name + "/" + theme;
+  if (!icons.has(key)) {
+    if (!templates.has(theme))
+      templates.set(
+        theme,
+        theme === "sky"
+          ? Promise.resolve("")
+          : fetch("themes/" + theme + ".svg")
+              .then((r) => {
+                if (!r.ok) throw Error("Missing visual");
+                return r.text();
+              })
+              .catch(() => ""),
+      );
+    icons.set(
+      key,
+      templates
+        .get(theme)
+        .then(
+          (raw) =>
+            "data:image/svg+xml;charset=utf-8," +
+            encodeURIComponent(symbol(p.name, raw)),
+        ),
+    );
+  }
+  node.dataset.project = key;
+  icons.get(key).then((src) => {
+    if (node.dataset.project === key) node.src = src;
+  });
+}
 const $ = (id) => document.getElementById(id);
 const owner = "nhanlt2007",
   gh = "https://github.com/" + owner + "/";
@@ -76,76 +111,10 @@ try {
   if (Array.isArray(saved)) custom = saved;
 } catch {}
 if (params.has("pick")) custom = params.getAll("pick");
-function autoTheme(r) {
-  const text = [r.name, r.language, ...(r.topics || [])].join(" ");
-  for (const [match, cat, art] of [
-    [/vision|opencv|detection|tracking/i, "Thị giác máy tính", "vision"],
-    [/rag|search|retrieval|nlp/i, "AI & RAG", "search"],
-    [/llm|agent|gpt/i, "AI & RAG", "agents"],
-    [/financ|money|bank|trading/i, "Tài chính", "finance"],
-    [/data|sql|analytics/i, "Dữ liệu", "data"],
-    [/math|calculus|optim/i, "Toán & ML", "math"],
-    [/learn|pytorch|numpy|scikit/i, "Toán & ML", "ml"],
-  ])
-    if (match.test(text)) return [cat, art];
-  return ["GitHub", "systems"];
-}
 function populate(rows) {
-  const all = new Map();
-  for (const repo of [
-    ...rows,
-    ...Object.keys(collection)
-      .filter((k) => k.startsWith("@"))
-      .map((name) => ({ name })),
-  ]) {
-    const { name, topics = [], language, description } = repo;
-    if (
-      !name ||
-      name === owner ||
-      name === "." ||
-      name === ".." ||
-      (!/^[\w.-]+$/.test(name) && !Object.hasOwn(collection, name))
-    )
-      continue;
-    const [cat, art] = autoTheme(repo),
-      lab = name.startsWith("@");
-    const [title, field, tools, info, url, label, preview, theme] =
-      Object.hasOwn(collection, name)
-        ? collection[name]
-        : [
-            name,
-            cat,
-            [language, ...topics.slice(0, 4)].filter(Boolean).join(" · ") ||
-              "GitHub",
-            description || "Xem mã nguồn và tài liệu trên GitHub.",
-            null,
-            null,
-            null,
-            art,
-          ];
-    const source = lab ? gh + owner + "/tree/main/study" : gh + name;
-    all.set(name, {
-      name,
-      title,
-      field,
-      tools,
-      info,
-      source,
-      link: url || source,
-      label,
-      preview,
-      theme,
-      topics,
-      language,
-      description,
-    });
-  }
-  const priority = custom ?? [
-    ...pins,
-    ...[...all.values()]
-      .filter((r) => r.topics.includes("featured"))
-      .map((r) => r.name),
-  ];
+  const base = directory(rows, collection, pins);
+  const all = new Map(base.map((p) => [p.name, p]));
+  const priority = custom ?? base.filter((p) => p.pinned).map((p) => p.name);
   selected = [...new Set(priority.filter((k) => all.has(k)))];
   records = [
     ...selected.map((k) => all.get(k)),
@@ -164,7 +133,7 @@ function show(name, move = false) {
   const i = records.indexOf(p);
   $("title").textContent = p.title;
   $("title").classList.toggle("long", p.title.length > 14);
-  $("art").src = "themes/" + p.theme + ".svg";
+  picture($("art"), p);
   $("number").textContent = pad(i + 1) + " / " + pad(records.length);
   $("field").textContent = (selected.includes(current) ? "✦ " : "") + p.field;
   $("intro").textContent = p.info;
@@ -232,7 +201,7 @@ function draw() {
         (picked ? "Bỏ chọn " : "Chọn ") + p.title,
       );
       const art = el("img");
-      art.src = "themes/" + p.theme + ".svg";
+      picture(art, p);
       art.alt = "";
       const body = el("div"),
         title = button(p.title, () => show(p.name, true), "name");
@@ -409,7 +378,7 @@ async function init() {
       const latest = await read(
         "https://raw.githubusercontent.com/nhanlt2007/nhanlt2007/main/docs/repos.json",
       );
-      if (Array.isArray(latest) && latest.length) {
+      if (Array.isArray(latest)) {
         snapshot = latest;
         if (!editing) populate(latest);
       }

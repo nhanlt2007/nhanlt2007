@@ -24,9 +24,54 @@ class ProfileTests(unittest.TestCase):
         pages = [[repo(f"demo-{i}") for i in range(100)], [repo("demo-101")]]
         rows = catalog.public_repos(pages)
         gallery = catalog.gallery(rows)
-        self.assertEqual(gallery.count("<img "), 103)
+        self.assertEqual(gallery.count("docs/icons/"), 103)
         self.assertIn("/demo-101)", gallery)
         self.assertIn("/#shift)", gallery)
+
+    def test_new_repos_share_the_same_layout_and_remove_stale_icons(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            extras = [
+                repo("signal", description="Theo dõi bằng thị giác máy tính"),
+                repo("draft", topics=["rag"]),
+                repo("novel", language="Rust"),
+                repo("untitled"),
+            ]
+            for n in [2, 3, 4]:
+                rows = catalog.public_repos(
+                    [[repo(f"original-{i}") for i in range(6)] + extras[:n]]
+                )
+                markdown = catalog.gallery(rows, folder)
+                self.assertEqual(markdown.count('width="40" height="40"'), 8 + n)
+                self.assertEqual(len(list(folder.glob("*.svg"))), 8 + n)
+                for r in extras[:n]:
+                    icon = folder / ("repo-" + r["name"] + ".svg")
+                    ET.parse(icon)
+                    self.assertIn(icon.name, markdown)
+                    self.assertIn(
+                        "https://github.com/nhanlt2007/" + r["name"], markdown
+                    )
+            self.assertEqual(
+                [r["theme"] for r in catalog.directory(extras) if not r["lab"]],
+                ["vision", "search", "systems", "sky"],
+            )
+            prior = (folder / "repo-untitled.svg").read_bytes()
+            catalog.gallery(
+                [repo("untitled"), repo("draft", topics=["profile-hidden"])], folder
+            )
+            self.assertEqual(prior, (folder / "repo-untitled.svg").read_bytes())
+            self.assertFalse((folder / "repo-draft.svg").exists())
+            self.assertFalse((folder / "repo-signal.svg").exists())
+
+    def test_profile_alone_is_a_valid_empty_public_project_list(self):
+        self.assertEqual(
+            catalog.public_repos(
+                [[repo(catalog.owner), repo("private", private=True)]]
+            ),
+            [],
+        )
+        with self.assertRaises(ValueError):
+            catalog.public_repos([[]])
 
     def test_fail_closed(self):
         with self.assertRaises(ValueError):
@@ -38,7 +83,7 @@ class ProfileTests(unittest.TestCase):
                         repo("foreign", owner={"login": "other"}),
                         repo("../bad"),
                         repo(".."),
-                        repo(catalog.owner),
+                        repo(catalog.owner, private=True),
                     ]
                 ]
             )
@@ -48,13 +93,12 @@ class ProfileTests(unittest.TestCase):
             [
                 [
                     repo("new", pushed_at="2026"),
-                    repo("manual"),
+                    repo("manual", topics=["featured"]),
                     repo("other", topics=["featured"]),
                 ]
             ]
         )
-        with patch.object(catalog, "pins", ["manual", "gone", "manual"]):
-            gallery = catalog.gallery(rows)
+        gallery = catalog.gallery(rows)
         self.assertNotIn("gone", gallery)
         self.assertEqual(gallery.count("/manual)"), 1)
         self.assertLess(gallery.index("/manual)"), gallery.index("/other)"))
@@ -80,7 +124,7 @@ class ProfileTests(unittest.TestCase):
     def test_cover_text_and_paths(self):
         self.assertEqual(catalog.plain("a|<b>"), "a&#124;&#60;b&#62;")
         for k in catalog.catalog:
-            ET.parse(catalog.docs / "themes" / (catalog.catalog[k][7] + ".svg"))
+            ET.parse(catalog.docs / "themes" / (catalog.catalog[k]["theme"] + ".svg"))
         with self.assertRaises(ValueError):
             catalog.update("../README.md", None)
 

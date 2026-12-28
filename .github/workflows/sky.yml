@@ -8,7 +8,7 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ['docs/pins.json', 'docs/collection.json', 'docs/sky/**', '.github/catalog.py', '.github/workflows/sky.yml']
+    paths: ['docs/pins.json', 'docs/collection.json', 'docs/directory.mjs', 'docs/themes/**', '.github/build-directory.mjs', 'docs/sky/**', '.github/catalog.py', '.github/workflows/sky.yml']
   schedule:
     # Vietnam 05, 07, 10, 15, 17, 19, and midnight for seasonal changes
     - cron: '2 0,3,8,10,12,17,22 * * *'
@@ -49,7 +49,7 @@ jobs:
             echo "::warning::Keeping previous directory until GitHub API recovers"
             python3 .github/catalog.py "$scene" --sky-only
           fi
-          git add -- README.md docs/repos.json
+          git add -A -- README.md docs/repos.json docs/icons
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
