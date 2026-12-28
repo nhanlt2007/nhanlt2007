@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gradient Lab · Lâm Thành Nhân</title>
 <style>
 :root{color-scheme:dark;--line:#473835;--peach:#ffb391;--sub:#c6b3a4}
@@ -14,23 +14,23 @@ details{padding:13px 0;border-block:1px solid var(--line)}summary{cursor:pointer
 @media(max-width:720px){.chart{grid-template-columns:1fr}#lines{max-width:350px;justify-self:center}button{font-size:13px;padding:8px 10px}.control{gap:14px}.control label{flex-basis:44%;min-width:110px}.control label:last-child{flex-basis:100%}.toolbar{gap:7px}body{font-size:15px}.chart{margin-top:14px}}
 </style></head><body>
 <main>
-<nav><a href="https://github.com/nhanlt2007">Lâm Thành Nhân</a><a href="./">← Digit Atlas</a><a href="./projects.html#tat-ca">Tất cả dự án ↗</a></nav>
+<nav><a href="https://github.com/nhanlt2007">Lâm Thành Nhân</a><a href="./">← Digit Atlas</a><a href="./projects.html?v=en1#projects">All projects ↗</a></nav>
 <h1>Gradient Lab<span>.</span></h1>
-<p class="description">Hai thuật toán xuất phát tại cùng một điểm trên mặt hàm mất mát. Thử đổi tốc độ học η và hệ số động lượng β. Kéo đồ thị 3D để đổi góc nhìn.</p>
-<div class="toolbar"><button id="play">Tạm dừng</button><button id="step">Bước kế →</button><button id="again">Về đầu</button><button id="fast">Thử η quá lớn</button><button id="standard">Mặc định</button></div>
-<div class="chart"><canvas id="surface" width="1200" height="812" aria-label="Hai đường đi trên mặt hàm bậc hai"></canvas><canvas id="lines" width="808" height="812" aria-label="So sánh giá trị hàm mất mát trên thang logarit"></canvas></div>
+<p class="description">Both optimizers start at the same point. Adjust the learning rate η and momentum β, then drag the 3D surface to compare their paths.</p>
+<div class="toolbar"><button id="play">Pause</button><button id="step">Next step →</button><button id="again">Restart</button><button id="fast">Try a high η</button><button id="standard">Defaults</button></div>
+<div class="chart"><canvas id="surface" width="1200" height="812" aria-label="Two optimization paths on a quadratic surface"></canvas><canvas id="lines" width="808" height="812" aria-label="Loss curves on a logarithmic scale"></canvas></div>
 <div class="control">
-<label>Tốc độ học η <output id="ea"></output><input id="eta" type="range" min="0.01" max="0.26" step="0.01" value="0.21"></label>
-<label>Động lượng β <output id="ba"></output><input id="beta" type="range" min="0" max="0.95" step="0.01" value="0.63"></label>
-<label>Bước <output id="sa"></output><input id="slider" type="range" min="0" max="36" value="0"></label>
+<label>Learning rate η <output id="ea"></output><input id="eta" type="range" min="0.01" max="0.26" step="0.01" value="0.21"></label>
+<label>Momentum β <output id="ba"></output><input id="beta" type="range" min="0" max="0.95" step="0.01" value="0.63"></label>
+<label>Step <output id="sa"></output><input id="slider" type="range" min="0" max="36" value="0"></label>
 </div>
 <p id="info"></p>
-<details open><summary>Vì sao tốc độ học quá lớn gây dao động?</summary>
-<p>Với hàm mất mát <code>L(w) = ½(w₁² + 9w₂²)</code>, gradient là <code>∇L = (w₁, 9w₂)</code>. Gradient Descent (cam, nét đứt) cập nhật trọng số theo <code>w ← w − η∇L</code>. Mỗi bước nhân trọng số thứ hai với <code>1 − 9η</code>. Khi η lớn hơn 2/9, hệ số này nhỏ hơn −1. Trọng số đổi dấu và càng lúc càng rời xa 0.</p>
-<p>Momentum (vàng, nét liền) lưu hướng di chuyển trước đó. Bắt đầu với <code>v = 0</code>, mỗi bước tính <code>v ← βv + ∇L</code> rồi <code>w ← w − ηv</code>. Đặt β bằng 0 để kiểm tra hai đường trùng nhau. Động lượng có thể giúp hội tụ nhanh hơn hoặc khiến mô hình đi quá đích.</p>
-<p>Điểm đầu là (−3,7 ; 1,25). Đồ thị bên phải dùng thang logarit với sàn 10⁻⁶. Mặt 3D tự điều chỉnh tỷ lệ khi giá trị tăng. Đây là bài toán tối ưu minh họa, độc lập với mô hình nhận diện chữ số.</p>
+<details open><summary>Why does a high learning rate cause divergence?</summary>
+<p>For the loss <code>L(w) = ½(w₁² + 9w₂²)</code>, the gradient is <code>∇L = (w₁, 9w₂)</code>. Gradient descent (dashed orange) updates the weights with <code>w ← w − η∇L</code>. Each step multiplies the second weight by <code>1 − 9η</code>. When η exceeds 2/9, this factor falls below −1. The weight flips sign and grows in magnitude.</p>
+<p>Momentum (solid gold) carries the previous direction forward. Starting with <code>v = 0</code>, each step computes <code>v ← βv + ∇L</code> and then <code>w ← w − ηv</code>. Set β to zero to see the paths overlap. Momentum can speed up convergence or cause overshooting.</p>
+<p>Both paths start at (−3.7, 1.25). The loss chart uses a logarithmic scale with a display floor of 10⁻⁶. The 3D surface rescales as loss grows. This example is independent of the digit classifiers.</p>
 </details>
-<footer><a href="./">Mở bản đồ 1.797 chữ số →</a><a href="https://github.com/nhanlt2007/nhanlt2007/blob/main/docs/loss.js">Xem thuật toán ↗</a></footer>
+<footer><a href="./">Explore 1,797 digits →</a><a href="https://github.com/nhanlt2007/nhanlt2007/blob/main/docs/loss.js">View the algorithm ↗</a></footer>
 </main><script src="loss.js"></script>
 <script>
 const $=id=>document.getElementById(id),a=$('surface').getContext('2d'),b=$('lines').getContext('2d');
@@ -40,8 +40,8 @@ function draw(){
 const eta=+$('eta').value,beta=+$('beta').value,p=[trace(eta,0),trace(eta,beta)];
 landscape(a,p,k,theta,eta,beta);curves(b,p,k);
 $('ea').textContent=eta.toFixed(2);$('ba').textContent=beta.toFixed(2);$('sa').textContent=k+' / 36';$('slider').value=k;
-$('play').textContent=active?'Tạm dừng':k===36?'Chạy lại':'Tiếp tục';
-$('info').textContent='Bước '+k+' · Gradient Descent '+fmt(p[0][k].L)+'  /  Momentum '+fmt(p[1][k].L)+(eta>2/9?' · η > 2/9, Gradient Descent mất ổn định.':'');
+$('play').textContent=active?'Pause':k===36?'Replay':'Resume';
+$('info').textContent='Step '+k+' · Gradient Descent '+fmt(p[0][k].L)+'  /  Momentum '+fmt(p[1][k].L)+(eta>2/9?' · η > 2/9, gradient descent is unstable.':'');
 }
 function advance(){k=Math.min(36,k+1);if(k===36)active=false;draw()}
 $('play').onclick=()=>{if(k===36)k=0;active=!active;draw()};$('step').onclick=()=>{active=false;advance()};$('again').onclick=()=>{active=false;k=0;draw()};

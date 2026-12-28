@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="t d">
+  <title id="t">DMN year-over-year change, 2023 to 2024</title>
+  <desc id="d">Revenue rose 11.9 percent while operating profit fell 66.3 percent.</desc>
+  <rect width="960" height="360" rx="18" fill="#181822"/>
+  <g font-family="system-ui,sans-serif" fill="#f7eedf">
+    <text x="40" y="51" font-size="28" font-weight="600">Revenue and operating profit</text>
+    <text x="40" y="85" font-size="19" fill="#c0bdca">DMN  ·  Change from 2023 to 2024</text>
+    <path d="M240 116V286M360 116V286M480 116V286M600 116V286M840 116V286" stroke="#393746"/>
+    <rect x="720" y="140" width="71.4" height="44" rx="4" fill="#a3d6c0"/>
+    <rect x="322.2" y="218" width="397.8" height="44" rx="4" fill="#efb891"/>
+    <path d="M720 116V286" stroke="#bbb6cc" stroke-width="2"/>
+    <g font-size="21"><text x="40" y="169">Revenue</text><text x="40" y="247">Operating profit</text></g>
+    <g font-size="21" font-weight="700"><text x="807" y="169" fill="#a3d6c0">+11.9%</text><text x="339" y="247" fill="#211820">−66.3%</text></g>
+    <g text-anchor="middle" font-size="18" fill="#bcbaca"><text x="240" y="322">−80%</text><text x="360" y="322">−60%</text><text x="480" y="322">−40%</text><text x="600" y="322">−20%</text><text x="720" y="322">0%</text><text x="840" y="322">+20%</text></g>
+  </g>
+</svg>

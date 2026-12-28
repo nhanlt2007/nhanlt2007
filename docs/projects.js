@@ -1,4 +1,4 @@
-import { directory, symbol, glyph } from "./directory.mjs?v=7";
+import { directory, symbol, glyph } from "./directory.mjs?v=en1";
 const templates = new Map();
 const icons = new Map();
 function picture(node, p) {
@@ -43,14 +43,14 @@ const owner = "nhanlt2007",
   gh = "https://github.com/" + owner + "/";
 const key = "profile.picks.v1",
   params = new URLSearchParams(location.search);
-const clock = new Intl.DateTimeFormat("vi-VN", {
+const clock = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Ho_Chi_Minh",
   hour: "2-digit",
   minute: "2-digit",
   hourCycle: "h23",
 });
 function tick() {
-  $("hour").textContent = "Sài Gòn " + clock.format(new Date());
+  $("hour").textContent = "Saigon " + clock.format(new Date());
 }
 tick();
 setInterval(tick, 15000);
@@ -135,9 +135,9 @@ function show(name, move = false) {
   const p = visible.find((r) => r.name === name) || visible[0];
   $("prev").disabled = $("next").disabled = visible.length < 2;
   if (!p) {
-    $("field").textContent = "Danh mục";
-    $("title").textContent = "Chưa có kết quả";
-    $("intro").textContent = "Thử đổi chủ đề hoặc từ khóa tìm kiếm.";
+    $("field").textContent = "Directory";
+    $("title").textContent = "No matches";
+    $("intro").textContent = "Try a different topic or search term.";
     $("number").textContent = "0 / 0";
     $("art").hidden =
       $("open").hidden =
@@ -208,9 +208,9 @@ function show(name, move = false) {
   if (move) {
     const u = new URL(location.href);
     u.searchParams.set("project", current);
-    u.hash = "noi-bat";
+    u.hash = "featured";
     history.replaceState(null, "", u);
-    $("noi-bat").scrollIntoView({ block: "nearest" });
+    $("featured").scrollIntoView({ block: "nearest" });
   }
 }
 function draw() {
@@ -256,29 +256,26 @@ function draw() {
         "pin",
       );
       star.setAttribute("aria-pressed", String(picked));
-      star.setAttribute(
-        "aria-label",
-        (picked ? "Bỏ chọn " : "Chọn ") + p.title,
-      );
+      star.setAttribute("aria-label", (picked ? "Unpin " : "Pin ") + p.title);
       const art = el("img");
       picture(art, p);
       art.alt = "";
       const body = el("div"),
         title = button(p.title, () => show(p.name, true), "name");
-      title.setAttribute("aria-label", "Xem " + p.title);
+      title.setAttribute("aria-label", "View " + p.title);
       body.append(title, el("div", p.tools, "tags"));
       const source = el("a", (p.label || "GitHub") + " ↗", "source");
       source.href = p.link;
-      source.setAttribute("aria-label", "Mở " + p.title);
+      source.setAttribute("aria-label", "Open " + p.title);
       row.append(star, art, body, el("span", p.field, "meta"), source);
       return row;
     }),
   );
   if (!results.length) {
-    const empty = el("p", "Không tìm thấy dự án phù hợp. ");
+    const empty = el("p", "No projects match your search. ");
     empty.id = "empty";
     empty.append(
-      button("Xóa bộ lọc", () => {
+      button("Clear filters", () => {
         category = "";
         $("search").value = "";
         filters();
@@ -291,7 +288,7 @@ function draw() {
 function filters() {
   $("filters").replaceChildren(
     ...["", ...new Set(records.map((r) => r.field))].map((cat, i) => {
-      const b = button(cat || "Tất cả", () => {
+      const b = button(cat || "All", () => {
         category = cat;
         filters();
         draw();
@@ -317,7 +314,7 @@ function save() {
   try {
     localStorage.setItem(key, JSON.stringify(custom));
   } catch {
-    $("feedback").textContent = "Trình duyệt không cho phép lưu lựa chọn.";
+    $("feedback").textContent = "This browser could not save your selection.";
   }
   const u = new URL(location.href);
   u.searchParams.delete("pick");
@@ -340,7 +337,7 @@ let snapshot = [];
 function edit(active) {
   editing = active;
   $("editor").hidden = !active;
-  $("choose").setAttribute("aria-expanded", String(active));
+  $("choose-button").setAttribute("aria-expanded", String(active));
   draw();
 }
 function finish() {
@@ -350,12 +347,12 @@ function finish() {
   current = null;
   populate(snapshot);
   const u = new URL(location.href);
-  u.hash = "noi-bat";
+  u.hash = "featured";
   u.searchParams.delete("project");
   history.replaceState(null, "", u);
-  $("noi-bat").scrollIntoView();
+  $("featured").scrollIntoView();
 }
-$("choose").onclick = () => (editing ? finish() : edit(true));
+$("choose-button").onclick = () => (editing ? finish() : edit(true));
 $("done").onclick = () => {
   save();
   finish();
@@ -381,7 +378,7 @@ async function copy(text) {
   const node = $("feedback");
   try {
     await navigator.clipboard.writeText(text);
-    node.textContent = "Đã sao chép.";
+    node.textContent = "Copied.";
   } catch {
     const box = el("textarea");
     box.readOnly = true;
@@ -399,25 +396,37 @@ $("share").onclick = () => {
 $("export").onclick = () => copy(JSON.stringify(selected));
 $("search").oninput = draw;
 for (const [name, items] of Object.entries({
-  "Lập trình": "Python · Rust · JavaScript · SQL · C++",
-  "Học máy": "NumPy · SciPy · scikit-learn · PyTorch · OpenCV",
-  "Tìm kiếm & LLM": "BM25 · E5 · RRF · BGE · Qwen · RAG",
-  "Phát triển": "FastAPI · SQLite · PyO3 · Git · GitHub Actions",
+  Programming: "Python · Rust · JavaScript · SQL · C++",
+  "Machine learning": "NumPy · SciPy · scikit-learn · PyTorch · OpenCV",
+  "Retrieval & LLMs": "BM25 · E5 · RRF · BGE · Qwen · RAG",
+  Development: "FastAPI · SQLite · PyO3 · Git · GitHub Actions",
 })) {
   const group = el("div");
   group.append(el("strong", name), el("span", items));
-  $("skills").append(group);
+  $("skills-list").append(group);
 }
 function navigate() {
-  if (location.hash === "#chon") {
+  // Keep bookmarked URLs from the first portfolio working.
+  const previous = new Map([
+    ["#chon", "#choose"],
+    ["#tat-ca", "#projects"],
+    ["#ve-minh", "#about"],
+    ["#ky-nang", "#skills"],
+    ["#noi-bat", "#featured"],
+  ]);
+  const anchor = previous.get(location.hash);
+  if (anchor) history.replaceState(null, "", anchor);
+  if (location.hash === "#choose") {
     edit(true);
-    $("tat-ca").scrollIntoView();
-  } else if (["#ky-nang", "#tat-ca", "#ve-minh"].includes(location.hash))
+    $("projects").scrollIntoView();
+  } else if (
+    ["#skills", "#projects", "#about", "#featured"].includes(location.hash)
+  )
     $(location.hash.slice(1)).scrollIntoView();
 }
 async function init() {
   [collection, pins, snapshot] = await Promise.all(
-    ["collection.json?v=5", "pins.json", "repos.json"].map(read),
+    ["collection.json?v=en1", "pins.json", "repos.json"].map(read),
   );
   const initial = current;
   populate(snapshot);

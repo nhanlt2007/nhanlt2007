@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="t d">
+  <title id="t">Passage ranks for question 47</title>
+  <desc id="d">BM25, E5, RRF and BGE rank K03 at 7, 2, 3 and 3, and A03 at 2, 1, 1 and 2. Rank 1 is best.</desc>
+  <rect width="960" height="360" rx="18" fill="#181822"/>
+  <g font-family="system-ui,sans-serif" fill="#f7eedf">
+    <text x="40" y="51" font-size="28" font-weight="600">Where the two passages rank</text>
+    <text x="40" y="85" font-size="19" fill="#c0bdca">Question 47  ·  Rank 1 is best</text>
+    <circle cx="707" cy="52" r="8" fill="#efb891"/><text x="727" y="59" font-size="22">K03</text>
+    <rect x="810" y="44" width="16" height="16" fill="#b9b5ed"/><text x="839" y="59" font-size="22">A03</text>
+    <path d="M89 124H914M89 151H914M89 178H914M89 232H914M89 286H914" stroke="#393746"/>
+    <g font-size="18" fill="#bcbaca" text-anchor="end"><text x="66" y="130">1</text><text x="66" y="157">2</text><text x="66" y="184">3</text><text x="66" y="238">5</text><text x="66" y="292">7</text></g>
+    <path d="M157 286L387 151L617 178H847" fill="none" stroke="#efb891" stroke-width="4"/>
+    <path d="M157 151L387 124H617L847 151" fill="none" stroke="#b9b5ed" stroke-width="4"/>
+    <g fill="#efb891" stroke="#181822" stroke-width="3"><circle cx="157" cy="286" r="10"/><circle cx="387" cy="151" r="10"/><circle cx="617" cy="178" r="10"/><circle cx="847" cy="178" r="10"/></g>
+    <path fill="#b9b5ed" stroke="#181822" stroke-width="3" d="M148 142h18v18h-18zM378 115h18v18h-18zM608 115h18v18h-18zM838 142h18v18h-18z"/>
+    <g text-anchor="middle" font-weight="600" font-size="22"><text x="157" y="333">BM25</text><text x="387" y="333">E5</text><text x="617" y="333">RRF</text><text x="847" y="333">BGE</text></g>
+  </g>
+</svg>

@@ -1,56 +1,56 @@
-<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Sài Gòn · Xem theo giờ Việt Nam và mùa lễ"><img width="100%" src="./docs/sky/christmas-night.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
+<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Saigon skyline · Explore the time of day and seasonal themes"><img width="100%" src="./docs/sky/christmas-night.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
 
 <p align="center">
-  <a href="https://nhanlt2007.github.io/nhanlt2007/projects.html"><b>✦ Dự án</b></a>　·　<a href="#về-mình">Về mình</a>　·　<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon">Sài Gòn trực tiếp</a>　·　<a href="https://gist.github.com/nhanlt2007">Gists</a>
+  <a href="https://nhanlt2007.github.io/nhanlt2007/projects.html?v=en1"><b>✦ Projects</b></a>　·　<a href="#about-me">About me</a>　·　<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon">Live skyline</a>　·　<a href="https://gist.github.com/nhanlt2007">Gists</a>
 </p>
 
 **Lâm Thành Nhân** · Data Science & AI student interested in language models, computer vision, and data visualization.
 
-<img width="100%" src="./docs/headings/atlas.1cc1bb557b.svg" alt="Một pixel đổi cả dự đoán">
+<img width="100%" src="./docs/headings/atlas.185a989812.svg" alt="One pixel, a different digit">
 
-<a href="https://nhanlt2007.github.io/nhanlt2007/#shift"><picture><source media="(max-width: 600px)" srcset="./atlas-small.gif"><img width="100%" src="./atlas.gif" alt="Digit Atlas · Animated 3D t-SNE map of 1,797 handwritten digits, colored by their true labels. After a left shift, 5-NN labels sample 18 as 5. The augmented version recovers the correct label 8."></picture></a>
+<a href="https://nhanlt2007.github.io/nhanlt2007/#shift"><picture><source media="(max-width: 600px)" srcset="./atlas-small.gif"><img width="100%" src="./atlas.gif" alt="Digit Atlas · Animated 3D t-SNE map of 1,797 handwritten digits, colored by their true labels. After a left shift, 5-NN classifies sample 18 as a 5. The augmented model correctly predicts 8."></picture></a>
 
-**1.797 chữ số viết tay** trên bản đồ t-SNE 3D. Khi dịch ảnh theo chiều ngang hoặc dọc đúng một pixel, độ chính xác của 5-NN giảm từ **97,89%** xuống **67,22%**. Thêm ảnh dịch chuyển khi huấn luyện đưa kết quả lên **97,73%**. [Xem dữ liệu và cách đo](./study/)
+**What happens when you shift a handwritten digit by one pixel?** On 1,797 test images, 5-NN accuracy fell from **97.89%** to **67.22%** after horizontal or vertical shifts. Training on shifted copies brought it back to **97.73%**. [See the experiment](./study/)
 
 <!-- repos:start -->
 
-<img width="100%" src="./docs/headings/projects.3e877f85bb.svg" alt="Dự án &amp; thí nghiệm">
+<img width="100%" src="./docs/headings/projects.105d2b5bcd.svg" alt="Projects &amp; experiments">
 
-[**Đổi dự án nổi bật**](https://nhanlt2007.github.io/nhanlt2007/projects.html?v=7#chon) &nbsp; · &nbsp; [Sửa thứ tự trên GitHub](https://github.com/nhanlt2007/nhanlt2007/edit/main/docs/pins.json) &nbsp; · &nbsp; ✦ Đã ghim
+[**Choose featured projects**](https://nhanlt2007.github.io/nhanlt2007/projects.html?v=en1#choose) &nbsp; · &nbsp; [Edit pins on GitHub](https://github.com/nhanlt2007/nhanlt2007/edit/main/docs/pins.json) &nbsp; · &nbsp; ✦ Featured
 
-| Dự án | Khám phá |
+| Project | What to explore |
 |:--|:--|
-| <img width="29" height="29" align="middle" src="./docs/icons/repo-evidroute.23594c7cfd.svg" alt=""> [EvidRoute](https://github.com/nhanlt2007/evidroute) ✦ | Kiểm tra trích dẫn khi thiếu một trong hai nguồn · Rust + Python |
-| <img width="29" height="29" align="middle" src="./docs/icons/repo-opensight.28aa145ac0.svg" alt=""> [OpenSight](https://github.com/nhanlt2007/opensight) ✦ | Theo dõi xe và dự báo quỹ đạo trong hai giây tiếp theo |
-| <img width="29" height="29" align="middle" src="./docs/icons/repo-minh-chung-rag.02e1e6bd2a.svg" alt=""> [Minh Chứng](https://github.com/nhanlt2007/minh-chung-rag) ✦ | So sánh bốn cách tìm bằng chứng tiếng Việt trên bản đồ 3D · [Demo](https://nhanlt2007.github.io/minh-chung-rag/) |
-| <img width="29" height="29" align="middle" src="./docs/icons/repo-verifiable-rag.78aae8948d.svg" alt=""> [Đối Chiếu](https://github.com/nhanlt2007/verifiable-rag) ✦ | Truy ngược biến động lợi nhuận đến từng dòng báo cáo · [Demo](https://nhanlt2007.github.io/verifiable-rag/) |
-| <img width="29" height="29" align="middle" src="./docs/icons/repo-settlement-liquidity.40d0ecb742.svg" alt=""> [Settlement Liquidity](https://github.com/nhanlt2007/settlement-liquidity) | Đối soát giao dịch và mô phỏng nhu cầu thanh khoản |
-| <img width="29" height="29" align="middle" src="./docs/icons/repo-quant-guard.107f7ab32a.svg" alt=""> [Quant Guard](https://github.com/nhanlt2007/quant-guard) | Đo độ tin cậy bằng phép chiếu và bộ lọc Kalman |
-| <img width="29" height="29" align="middle" src="./docs/icons/lab-atlas.0874e6dec2.svg" alt=""> [Digit Atlas](https://nhanlt2007.github.io/nhanlt2007/#shift) | Thử đánh lừa 5-NN bằng cách dịch chữ số một pixel |
-| <img width="29" height="29" align="middle" src="./docs/icons/lab-gradient.c40e371a36.svg" alt=""> [Gradient Lab](https://nhanlt2007.github.io/nhanlt2007/math.html) | So sánh hai đường tối ưu khi thay đổi tốc độ học |
+| <img width="29" height="29" align="middle" src="./docs/icons/repo-evidroute.23594c7cfd.svg" alt=""> [EvidRoute](https://github.com/nhanlt2007/evidroute) ✦ | Check citations when one of two required sources is missing. |
+| <img width="29" height="29" align="middle" src="./docs/icons/repo-opensight.28aa145ac0.svg" alt=""> [OpenSight](https://github.com/nhanlt2007/opensight) ✦ | Track vehicles and predict their paths two seconds ahead. |
+| <img width="29" height="29" align="middle" src="./docs/icons/repo-minh-chung-rag.02e1e6bd2a.svg" alt=""> [Minh Chứng](https://github.com/nhanlt2007/minh-chung-rag) ✦ | Compare four retrieval methods on a 3D map of Vietnamese text. · [Demo](https://nhanlt2007.github.io/minh-chung-rag/) |
+| <img width="29" height="29" align="middle" src="./docs/icons/repo-verifiable-rag.78aae8948d.svg" alt=""> [Đối Chiếu](https://github.com/nhanlt2007/verifiable-rag) ✦ | Trace changes in profit back to individual financial statement entries. · [Demo](https://nhanlt2007.github.io/verifiable-rag/) |
+| <img width="29" height="29" align="middle" src="./docs/icons/repo-settlement-liquidity.40d0ecb742.svg" alt=""> [Settlement Liquidity](https://github.com/nhanlt2007/settlement-liquidity) | Reconcile payments and estimate liquidity needs. |
+| <img width="29" height="29" align="middle" src="./docs/icons/repo-quant-guard.107f7ab32a.svg" alt=""> [Quant Guard](https://github.com/nhanlt2007/quant-guard) | Track agent reliability with vector projections and a Kalman filter. |
+| <img width="29" height="29" align="middle" src="./docs/icons/lab-atlas.0874e6dec2.svg" alt=""> [Digit Atlas](https://nhanlt2007.github.io/nhanlt2007/#shift) | Shift a handwritten digit by one pixel and compare 5-NN predictions. |
+| <img width="29" height="29" align="middle" src="./docs/icons/lab-gradient.c40e371a36.svg" alt=""> [Gradient Lab](https://nhanlt2007.github.io/nhanlt2007/math.html) | Compare gradient descent with and without momentum. |
 
 <!-- repos:end -->
 
-<p align="center"><a href="https://nhanlt2007.github.io/nhanlt2007/projects.html#tat-ca"><b>Tìm theo chủ đề, chọn dự án và xem demo ↗</b></a></p>
+<p align="center"><a href="https://nhanlt2007.github.io/nhanlt2007/projects.html?v=en1#projects"><b>Browse projects and try the demos ↗</b></a></p>
 
-<img width="100%" src="./docs/headings/loss.09904bc1cd.svg" alt="Đường đi của thuật toán">
+<img width="100%" src="./docs/headings/loss.26c5d2a906.svg" alt="Gradient descent in 3D">
 
-<a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><picture><source media="(max-width: 600px)" srcset="./loss-small.gif"><img width="100%" src="./loss.gif" alt="Optimization on a quadratic loss surface. The dashed orange line shows gradient descent, the solid yellow line shows momentum. The chart compares loss on a logarithmic scale."></picture></a>
+<a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><picture><source media="(max-width: 600px)" srcset="./loss-small.gif"><img width="100%" src="./loss.gif" alt="Optimization on a quadratic loss surface. The dashed orange line shows gradient descent and the solid yellow line shows momentum. The chart compares loss on a logarithmic scale."></picture></a>
 
-Ở mỗi bước, hai điểm cùng tìm đáy của một mặt bậc hai. Điểm vàng mang theo động lượng từ bước trước. Với hàm này, gradient descent chỉ hội tụ với mọi điểm khởi đầu khi **0 < η < 2/9**. [Xem chứng minh](./study/gradient.md)
+Both optimizers start at the same point. The gold path carries momentum from the previous step. On this quadratic surface, standard gradient descent converges from every starting point exactly when **0 < η < 2/9**. [See the derivation](./study/gradient.md)
 
-<img width="100%" src="./docs/headings/tools.b46a14c81d.svg" alt="Công cụ mình dùng">
+<img width="100%" src="./docs/headings/tools.5d2ad68e1b.svg" alt="Tools &amp; technologies">
 
-<a href="https://nhanlt2007.github.io/nhanlt2007/projects.html#ky-nang"><picture><source media="(max-width: 600px)" srcset="./skills-mobile.svg"><img width="100%" src="./skills.svg" alt="Tools I use and study · Python, Rust, C++, JavaScript, SQLite, FastAPI, NumPy, SciPy, scikit-learn, PyTorch, OpenCV, Hugging Face, Git, GitHub Actions, pytest, HTML, CSS and PyPI"></picture></a>
+<a href="https://nhanlt2007.github.io/nhanlt2007/projects.html?v=en1#skills"><picture><source media="(max-width: 600px)" srcset="./skills-mobile.svg"><img width="100%" src="./skills.svg" alt="Tools I use and study · Python, Rust, C++, JavaScript, SQLite, FastAPI, NumPy, SciPy, scikit-learn, PyTorch, OpenCV, Hugging Face, Git, GitHub Actions, pytest, HTML, CSS and PyPI"></picture></a>
 
 <details>
-<summary><b>Data Science Lab</b> · Open experiments, benchmarks and demos</summary>
+<summary><b>Data Science Lab</b> · Experiments, benchmarks, and demos</summary>
 
 ### 01　Minh Chứng · Vietnamese retrieval & local LLMs
 
 **Can a model find the right passage and still give a poor answer?** Try question 47. BM25 puts one of the two required sources at rank 7. Switch to RRF and both move into the top three.
 
-<a href="https://nhanlt2007.github.io/minh-chung-rag/"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/minh-chung-rag/38fd20defa379b6780cb654dd153ccce5a78aacc/reports/preview.jpg" alt="Minh Chứng · Rotate the 3D evidence map and compare the rankings of four retrieval methods"></a>
+<a href="https://nhanlt2007.github.io/minh-chung-rag/"><img width="100%" src="./docs/showcase/retrieval.svg" alt="Question 47. BM25 ranks K03 seventh. Reciprocal rank fusion moves it to third."></a>
 
 | Experiment | Result |
 |:---|:---|
@@ -62,17 +62,17 @@
 
 In a separate [local QA app](https://nhanlt2007.github.io/minh-chung-rag/qa.html), Qwen selects evidence cards for verbatim quotation. The system passed 88/88 known regression cases, including 22 unsupported questions.
 
-**[Open the 3D lab ↗](https://nhanlt2007.github.io/minh-chung-rag/)** · [Inspect Qwen](https://nhanlt2007.github.io/minh-chung-rag/#probe) · [Ask about my ML experiments](https://nhanlt2007.github.io/minh-chung-rag/qa.html) · [Methods & code](https://github.com/nhanlt2007/minh-chung-rag/blob/main/reports/lab.md)
+**[Open the 3D lab in Vietnamese ↗](https://nhanlt2007.github.io/minh-chung-rag/)** · [Inspect Qwen](https://nhanlt2007.github.io/minh-chung-rag/#probe) · [Ask about my ML experiments](https://nhanlt2007.github.io/minh-chung-rag/qa.html) · [Methods & code](https://github.com/nhanlt2007/minh-chung-rag/blob/main/reports/lab.md)
 
 ### 02　Đối Chiếu · Verifiable financial data
 
 **DMN’s revenue rose 11.9% while operating profit fell 66.3%. Where did the difference come from?** Follow the waterfall from 2023 to 2024. Select an expense to inspect its exact amount, page and original row.
 
-<a href="https://nhanlt2007.github.io/verifiable-rag/"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/verifiable-rag/042513eb630d70b4650aa35676cbce7afbe8cc19/docs/preview.jpg" alt="Đối Chiếu · Interactive operating profit flows and evidence from Vietnamese financial statements"></a>
+<a href="https://nhanlt2007.github.io/verifiable-rag/"><img width="100%" src="./docs/showcase/financials.svg" alt="DMN in 2024. Revenue grew 11.9% and operating profit fell 66.3%."></a>
 
 Across eight reports, SQLite checks reconcile **130 of 133** accounting identities. The other three remain visible for review. The offline answer service skips flagged rows.
 
-**[Explore the statements ↗](https://nhanlt2007.github.io/verifiable-rag/)** · [Trace the change](https://nhanlt2007.github.io/verifiable-rag/#bridge) · [Inspect discrepancies](https://nhanlt2007.github.io/verifiable-rag/#audit) · [Code & offline API](https://github.com/nhanlt2007/verifiable-rag)
+**[Explore the reports in Vietnamese ↗](https://nhanlt2007.github.io/verifiable-rag/)** · [Trace the change](https://nhanlt2007.github.io/verifiable-rag/#bridge) · [Inspect discrepancies](https://nhanlt2007.github.io/verifiable-rag/#audit) · [Code & offline API](https://github.com/nhanlt2007/verifiable-rag)
 
 ### 03　Digit Atlas · One pixel left
 
@@ -97,17 +97,17 @@ Adding four shifted copies of each training digit recovered **30.51 percentage p
 
 </details>
 
-<img width="100%" src="./docs/headings/github.c68945e6a4.svg" alt="Mã nguồn công khai">
+<img width="100%" src="./docs/headings/github.53e89f33f8.svg" alt="Open source">
 
 <a href="https://github.com/nhanlt2007?tab=repositories"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/nhanlt2007/profile-sky/languages.svg" alt="Language share by code bytes across my public non-fork repositories, with repository and public Gist counts"></a>
 
-## Về mình
+## About me
 
-<img width="100%" src="./docs/studio.svg" alt="Góc học tập bên cửa sổ Sài Gòn, một chú mèo đen và màn hình đang vẽ đồ thị">
+<img width="100%" src="./docs/studio.svg" alt="A desk overlooking Saigon, with a black cat by the window and a graph on the monitor">
 
 I study Data Science and Artificial Intelligence, with a focus on language models and computer vision. I use data visualization to understand where models fail and why.
 
-**[Các dự án đang làm](https://github.com/nhanlt2007?tab=repositories)**　·　[Đoạn mã ngắn](https://gist.github.com/nhanlt2007)　·　[Thử các mô hình](https://nhanlt2007.github.io/nhanlt2007/projects.html)
+**[Public repositories](https://github.com/nhanlt2007?tab=repositories)**　·　[Code snippets](https://gist.github.com/nhanlt2007)　·　[Interactive demos](https://nhanlt2007.github.io/nhanlt2007/projects.html?v=en1)
 
 <details>
 <summary><b>Methods &amp; credits</b></summary>

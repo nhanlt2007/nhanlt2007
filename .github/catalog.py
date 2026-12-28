@@ -66,11 +66,11 @@ def directory(repos):
 def gallery(repos, output=None):
     expected = set()
     lines = [
-        '<img width="100%" src="./docs/headings/projects.3e877f85bb.svg" alt="Dự án &amp; thí nghiệm">',
+        '<img width="100%" src="./docs/headings/projects.105d2b5bcd.svg" alt="Projects &amp; experiments">',
         "",
-        "[**Đổi dự án nổi bật**](https://nhanlt2007.github.io/nhanlt2007/projects.html?v=7#chon) &nbsp; · &nbsp; [Sửa thứ tự trên GitHub](https://github.com/nhanlt2007/nhanlt2007/edit/main/docs/pins.json) &nbsp; · &nbsp; ✦ Đã ghim",
+        "[**Choose featured projects**](https://nhanlt2007.github.io/nhanlt2007/projects.html?v=en1#choose) &nbsp; · &nbsp; [Edit pins on GitHub](https://github.com/nhanlt2007/nhanlt2007/edit/main/docs/pins.json) &nbsp; · &nbsp; ✦ Featured",
         "",
-        "| Dự án | Khám phá |",
+        "| Project | What to explore |",
         "|:--|:--|",
     ]
     for item in directory(repos):

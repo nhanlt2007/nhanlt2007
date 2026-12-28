@@ -75,6 +75,23 @@ class ProfileTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             catalog.public_repos([[]])
 
+    def test_english_gallery_with_new_projects(self):
+        rows = catalog.public_repos(
+            [
+                [
+                    repo("street", language="Python", description="Thị giác máy tính"),
+                    repo("model", description="A classifier for documents."),
+                ]
+            ]
+        )
+        result = catalog.gallery(rows)
+        self.assertIn("Choose featured projects", result)
+        self.assertIn("projects.html?v=en1#choose", result)
+        self.assertIn("Computer vision · Python", result)
+        self.assertNotIn("Thị giác", result)
+        self.assertIn("A classifier for documents.", result)
+        self.assertIn("/street)", result)
+
     def test_icon_url_changes_with_topic(self):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)

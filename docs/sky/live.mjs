@@ -1,4 +1,4 @@
-import { vietnam, sceneAt, festivals } from "./calendar.mjs";
+import { vietnam, sceneAt, festivals } from "./calendar.mjs?v=en1";
 import { createScene, W, H, N, delay } from "./scene.mjs";
 
 const get = (id) => document.getElementById(id);
@@ -42,7 +42,7 @@ function update() {
   time.setAttribute("aria-valuetext", display);
   get("sky-clock").textContent = display;
   get("sceneName").textContent =
-    (preview ? "Xem thử · " : "") +
+    (preview ? "Preview · " : "") +
     label +
     (season === "normal" ? "" : " · " + festivals[season]);
   reset.disabled = !preview;
@@ -54,7 +54,7 @@ function update() {
 }
 function animate() {
   clearInterval(timer);
-  pause.textContent = paused ? "Phát tiếp" : "Tạm dừng";
+  pause.textContent = paused ? "Resume" : "Pause";
   if (visible && !paused && !document.hidden) {
     timer = setInterval(() => {
       frame = (frame + 1) % N;

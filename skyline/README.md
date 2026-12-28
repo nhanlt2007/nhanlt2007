@@ -1,45 +1,42 @@
-# Sài Gòn trên GitHub
+# Saigon skyline
 
-[Đổi giờ và xem thử mùa lễ](https://nhanlt2007.github.io/nhanlt2007/#saigon)
+[Preview the skyline in Vietnam time](https://nhanlt2007.github.io/nhanlt2007/#saigon)
 
-README dùng GIF lặp 12 giây. Workflow Saigon skyline chọn trực tiếp đường dẫn theo buổi và mùa trong docs/sky. Mỗi cảnh có URL riêng để tránh dùng lại ảnh cũ. Lịch UTC kiểm tra lúc phút 02 ở các mốc đổi cảnh, sau đó vào phút 13, 33 và 53 mỗi giờ. Lịch danh mục cũng đồng bộ cả hai mục hai lần mỗi ngày. Actions có thể chạy muộn hoặc bỏ lượt. Trang hồ sơ đang mở cần tải lại để lấy README mới. Có thể chạy [Saigon skyline](https://github.com/nhanlt2007/nhanlt2007/actions/workflows/sky.yml) thủ công khi cần.
+The GitHub profile plays a 12-second loop. The [Saigon skyline workflow](https://github.com/nhanlt2007/nhanlt2007/actions/workflows/sky.yml) selects a GIF from `docs/sky` for the current time and season. Each scene has its own URL to avoid stale images. The workflow checks two minutes after scheduled transitions and at minutes 13, 33 and 53 each hour. The directory workflow also refreshes both sections twice daily. Scheduled runs can be delayed or skipped. Reload an open profile to see changes or run the workflow manually.
 
-## Danh mục tự cập nhật
+## Project directory
 
-Kho công khai thuộc tài khoản được lấy qua tất cả các trang API. Kho hồ sơ chứa hai phòng thí nghiệm nên hai mục này xuất hiện riêng. Mỗi kho mới tự có tên, mô tả và liên kết. Không cần tạo thẻ. Trang danh mục lấy dữ liệu mới mỗi lần mở, có bản lưu dự phòng khi GitHub giới hạn truy cập.
+The workflow fetches all pages of public repositories owned by this account. The profile repository contributes two separate labs. Each new repository gets an entry, a link and an icon automatically. The portfolio fetches fresh data on page load and keeps a snapshot for periods when GitHub limits requests.
 
-Mở [Chọn dự án](https://nhanlt2007.github.io/nhanlt2007/projects.html#chon) để chọn thứ tự, lưu trong trình duyệt hoặc chia sẻ đường dẫn. Muốn áp dụng công khai, sao chép danh sách và thay nội dung [docs/pins.json](../docs/pins.json) trên nhánh main. Có thể thêm chủ đề `featured` ngay trong GitHub của một kho để ưu tiên nó. Các mục còn lại xếp theo lần đẩy mã gần nhất. Tùy chọn trong docs/collection.json chỉ bổ sung nội dung tiếng Việt, hình theo chủ đề và demo cho những mục đã biên tập.
+[Choose featured projects](https://nhanlt2007.github.io/nhanlt2007/projects.html?v=en1#choose) to set a local order or share it with a link. To publish the order, copy the list into [pins.json](../docs/pins.json) on `main`. Repositories tagged `featured` follow the explicit pins. The remaining repositories appear in order of most recent push.
 
-## Tùy chỉnh danh mục
+The README and portfolio use [the same rules](../docs/directory.mjs). Actions writes SVG icons to `docs/icons` and the browser renders them from the same templates.
 
-Tên, mô tả, liên kết và biểu tượng dùng chung bộ quy tắc trong [directory.mjs](../docs/directory.mjs). GitHub Actions sinh biểu tượng trong docs/icons. Trình duyệt vẽ từ cùng một mẫu khi mở danh mục. Dự án mới không cần thêm vào tệp cấu hình.
+- Add the `profile-hidden` topic to omit a project from the directory. The repository remains public.
+- Set an icon with `profile-vision`, `profile-finance`, `profile-agents`, `profile-search`, `profile-ml`, `profile-data`, `profile-math` or `profile-systems`. Otherwise the theme comes from [collection.json](../docs/collection.json) or the repository metadata.
+- Use the collection file to override titles, summaries, descriptions, links or themes. Give new projects an English repository description. If the directory detects Vietnamese characters, it uses the category and language for the caption and keeps the description searchable.
+- Unclassified projects get a bar chart icon and a skyline cover. Renamed or newly private repositories lose their old entries after a successful sync. Keep secrets out of public metadata.
 
-- Đưa lên đầu bằng topic `featured` hoặc sửa [pins.json](../docs/pins.json).
-- Ẩn khỏi danh mục bằng topic `profile-hidden`. Kho vẫn công khai trên GitHub.
-- Với kho mới, dùng tên, Topics, mô tả và ngôn ngữ để chọn hình. Có thể chỉ định bằng topic `profile-vision`, `profile-finance`, `profile-agents`, `profile-search`, `profile-ml`, `profile-data`, `profile-math` hoặc `profile-systems`.
-- Tùy chỉnh tên hiển thị, tóm tắt, mô tả, liên kết demo hoặc theme trong [collection.json](../docs/collection.json). Cấu hình này ưu tiên hơn dữ liệu tự nhận diện. Topic chỉ định biểu tượng được ưu tiên cao nhất.
-- Tên không khớp chủ đề nào dùng biểu đồ cột riêng trong danh sách và đường chân trời ở bản xem lớn. Đổi tên hay chuyển riêng tư sẽ loại hàng cũ sau lần đồng bộ thành công. Không nhập thông tin nhạy cảm vào mô tả công khai.
+The navigation strip and arrows cover every project matching the active search and filters. For a local preview, set `preview` to a filename in `docs/showcase`. Reduced motion uses a static cover. Missing animated covers fall back to the project artwork.
 
-Thanh chọn dự án và các nút mũi tên chạy trên toàn bộ kết quả tìm kiếm hoặc lọc. Với bản xem thử GIF trong docs/showcase, trường preview chỉ cần tên tệp. Khi giảm chuyển động, ảnh đại diện tĩnh thay GIF. Nếu thiếu ảnh, thẻ tự quay về biểu tượng của dự án.
+## Interactive skyline
 
-## Đồng hồ tương tác
+The 3D lab uses `Asia/Ho_Chi_Minh` to position the sun, moon and reflections each minute. Drag the time slider to preview a scene. **Live time** restores the current time and season. Animation pauses off screen and respects reduced motion preferences.
 
-Trên trang 3D, trình duyệt dùng Asia/Ho_Chi_Minh để cập nhật vị trí mặt trời, mặt trăng và vệt sáng mỗi phút. Kéo thanh thời gian để xem thử. Nút Giờ hiện tại khôi phục cả giờ và mùa lễ. Trang dừng hoạt ảnh khi ra ngoài màn hình và tôn trọng tùy chọn giảm chuyển động.
-
-| Giờ bắt đầu | Cảnh |
+| Local start | Scene |
 |---|---|
-| 05:00 | Bình minh |
-| 07:00 | Sáng |
-| 10:00 | Giữa ngày |
-| 15:00 | Chiều |
-| 17:00 | Hoàng hôn |
-| 19:00 | Đêm |
+| 05:00 | Dawn |
+| 07:00 | Morning |
+| 10:00 | Midday |
+| 15:00 | Afternoon |
+| 17:00 | Sunset |
+| 19:00 | Night |
 
-Từ 20 đến 30/12 có tuyết, người tuyết và cây thông. Từ 31/12 đến hết 2/1 và ngày 2/9 có pháo hoa. Mèo và cá heo xuất hiện quanh năm.
+Snow, a snowman and a Christmas tree appear December 20–30. Fireworks run from December 31 through January 2 and on September 2. The cat and dolphin appear year-round.
 
-## Dựng lại 18 cảnh
+## Rebuild all 18 scenes
 
-Dùng Node.js 22 trở lên, chạy tại thư mục gốc. Lịch và bộ vẽ dùng chung cho cả GIF và Canvas. Sau khi sửa mã, dựng lại các GIF trước khi commit.
+Run these commands from the repository root with Node.js 22 or newer. Canvas and GIFs share a calendar and renderer. Regenerate the GIFs after changing the artwork.
 
 ```sh
 npm install --no-save --no-package-lock sharp@0.35.5

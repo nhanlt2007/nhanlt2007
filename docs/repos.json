@@ -1,5 +1,12 @@
 [
   {
+    "name": "settlement-liquidity",
+    "language": "HTML",
+    "topics": [],
+    "description": "Evidence-aware merchant reconciliation and walk-forward liquidity decision experiments on synthetic data",
+    "pushed_at": "2026-12-28T16:54:01Z"
+  },
+  {
     "name": "opensight",
     "language": "Python",
     "topics": [
@@ -12,14 +19,7 @@
       "self-supervised-learning"
     ],
     "description": "Track real traffic with Rust and Python. Open-vocabulary queries, self-supervised video training and two-second conformal trajectory maps.",
-    "pushed_at": "2026-12-28T16:48:34Z"
-  },
-  {
-    "name": "settlement-liquidity",
-    "language": "HTML",
-    "topics": [],
-    "description": "Evidence-aware merchant reconciliation and walk-forward liquidity decision experiments on synthetic data",
-    "pushed_at": "2026-12-28T16:46:25Z"
+    "pushed_at": "2026-12-28T16:52:54Z"
   },
   {
     "name": "evidroute",

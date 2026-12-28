@@ -103,7 +103,7 @@ nav {
   font: 13px var(--mono);
   color: var(--accent);
 }
-#noi-bat {
+#featured {
   background: #19172a;
   border-radius: 19px;
   overflow: hidden;
@@ -219,8 +219,8 @@ h1.long {
 section {
   scroll-margin: 18px;
 }
-#tat-ca,
-#ky-nang {
+#projects,
+#skills {
   margin-top: 50px;
 }
 h2 {
@@ -344,13 +344,13 @@ dialog p {
   overflow-wrap: anywhere;
   max-width: 100%;
 }
-#skills {
+#skills-list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   margin: 24px 0 44px;
 }
-#skills span {
+#skills-list span {
   display: block;
   color: var(--soft);
   margin-top: 6px;
@@ -457,8 +457,8 @@ dialog img {
     font-size: 13px;
     padding: 9px;
   }
-  #tat-ca,
-  #ky-nang {
+  #projects,
+  #skills {
     margin-top: 28px;
   }
   .tools {
@@ -500,7 +500,7 @@ dialog img {
   footer {
     font-size: 13px;
   }
-  #skills {
+  #skills-list {
     grid-template-columns: 1fr;
   }
 }
@@ -510,7 +510,7 @@ dialog img {
     font-size: 0;
   }
   .source:after {
-    content: "Mở ↗";
+    content: "Open ↗";
     font-size: 14px;
   }
 }
@@ -563,7 +563,7 @@ dialog img {
   cursor: default;
   opacity: 0.45;
 }
-#tat-ca {
+#projects {
   margin-top: 28px;
 }
 @media (max-width: 660px) {
@@ -576,7 +576,7 @@ dialog img {
     width: 23px;
     height: 23px;
   }
-  #tat-ca {
+  #projects {
     margin-top: 16px;
   }
 }
@@ -593,10 +593,10 @@ dialog img {
 .art.animated:after {
   display: none;
 }
-#noi-bat:has(.animated) .feature {
+#featured:has(.animated) .feature {
   width: 58%;
 }
-#noi-bat:has(.animated) .arrows {
+#featured:has(.animated) .arrows {
   bottom: 10px;
   right: 12px;
 }
@@ -605,38 +605,38 @@ dialog img {
     width: 100%;
     height: min(70vw, 310px);
   }
-  #noi-bat:has(.animated) .feature {
+  #featured:has(.animated) .feature {
     width: 100%;
   }
-  #noi-bat:has(.animated) .arrows {
+  #featured:has(.animated) .arrows {
     position: static;
     justify-content: flex-end;
     margin: -12px 14px 12px;
   }
 }
 
-#ve-minh {
+#about {
   margin: 45px 0;
   background: #1a1729;
   border-radius: 16px;
   overflow: hidden;
 }
-#ve-minh img {
+#about img {
   width: 100%;
   height: auto;
   display: block;
 }
-#ve-minh > div {
+#about > div {
   padding: clamp(22px, 4vw, 50px);
 }
-#ve-minh p {
+#about p {
   max-width: 78ch;
   margin-top: 12px;
   color: #e1d8e5;
   font-size: clamp(16px, 1.6vw, 18px);
 }
-#ve-minh .actions,
-#ve-minh strong {
+#about .actions,
+#about strong {
   color: var(--accent);
 }
 
@@ -670,7 +670,7 @@ article {
   article img {
     width: 28px;
   }
-  #choose {
+  #choose-button {
     font-size: 12px;
     padding: 11px 8px;
   }

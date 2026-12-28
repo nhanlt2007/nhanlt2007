@@ -3,80 +3,80 @@
     "title": "EvidRoute",
     "category": "AI & RAG",
     "tools": "Rust · Python · PyO3",
-    "description": "Nếu truy vấn cần hai nguồn nhưng chỉ tìm thấy một, hệ thống có nên trả lời? Kiểm tra bằng chứng và định tuyến yêu cầu theo ngân sách.",
+    "description": "Can an AI agent answer when only one of two required sources is available? EvidRoute checks the evidence locally and routes requests within a budget.",
     "url": "https://pypi.org/project/evidroute/",
-    "label": "PyPI",
+    "label": "View on PyPI",
     "preview": "evidroute.svg",
     "theme": "agents",
-    "summary": "Kiểm tra trích dẫn khi thiếu một trong hai nguồn · Rust + Python"
+    "summary": "Check citations when one of two required sources is missing."
   },
   "opensight": {
     "title": "OpenSight",
-    "category": "Thị giác máy tính",
+    "category": "Computer vision",
     "tools": "Rust · PyTorch · OpenCV",
-    "description": "Theo dõi từng xe trên đường cao tốc. Xem quỹ đạo dự đoán trong hai giây tiếp theo thay đổi thế nào khi một chiếc xe khuất tầm nhìn.",
+    "description": "Follow individual vehicles in highway footage and see how a two-second forecast changes when a vehicle disappears from view.",
     "preview": "https://raw.githubusercontent.com/nhanlt2007/opensight/0fa35ccae12b3261a995bb7a598ad55e1a672980/assets/demo_preview.gif",
     "theme": "vision",
-    "summary": "Theo dõi xe và dự báo quỹ đạo trong hai giây tiếp theo"
+    "summary": "Track vehicles and predict their paths two seconds ahead."
   },
   "minh-chung-rag": {
     "title": "Minh Chứng",
     "category": "AI & RAG",
     "tools": "Python · BM25 · E5 · Qwen",
-    "description": "Mở câu 47 và chuyển từ BM25 sang RRF. Quan sát hai đoạn văn cần thiết dịch chuyển trên bản đồ truy hồi tiếng Việt.",
+    "description": "Switch from BM25 to reciprocal rank fusion on question 47. Watch how the two passages needed to answer the question move through the rankings.",
     "url": "https://nhanlt2007.github.io/minh-chung-rag/",
-    "label": "Thử truy hồi",
-    "preview": "minh.jpg",
+    "label": "Open the 3D lab",
+    "preview": "retrieval.svg",
     "theme": "search",
-    "summary": "So sánh bốn cách tìm bằng chứng tiếng Việt trên bản đồ 3D"
+    "summary": "Compare four retrieval methods on a 3D map of Vietnamese text."
   },
   "verifiable-rag": {
     "title": "Đối Chiếu",
-    "category": "Tài chính",
+    "category": "Finance",
     "tools": "SQLite · Python · FastAPI",
-    "description": "Doanh thu tăng mà lợi nhuận lại giảm. Lần theo biểu đồ đến đúng trang và dòng dữ liệu trong tám báo cáo tài chính Việt Nam.",
+    "description": "How can revenue rise while operating profit falls? Follow each expense back to its original page and row across eight Vietnamese financial reports.",
     "url": "https://nhanlt2007.github.io/verifiable-rag/",
-    "label": "Mở báo cáo",
-    "preview": "finance.jpg",
+    "label": "Explore reports",
+    "preview": "financials.svg",
     "theme": "finance",
-    "summary": "Truy ngược biến động lợi nhuận đến từng dòng báo cáo"
+    "summary": "Trace changes in profit back to individual financial statement entries."
   },
   "settlement-liquidity": {
     "title": "Settlement Liquidity",
-    "category": "Tài chính",
+    "category": "Finance",
     "tools": "Python · SQL · Simulation",
-    "description": "Đối soát dòng tiền của người bán và so sánh các phương án dự phòng thanh khoản trên dữ liệu mô phỏng.",
+    "description": "Reconcile merchant cash flows and test reserve strategies on simulated transactions. Each decision uses only the information available at the time.",
     "theme": "data",
-    "summary": "Đối soát giao dịch và mô phỏng nhu cầu thanh khoản"
+    "summary": "Reconcile payments and estimate liquidity needs."
   },
   "quant-guard": {
     "title": "Quant Guard",
     "category": "AI & RAG",
     "tools": "Rust · Kalman · Python",
-    "description": "Dùng phép chiếu vector và bộ lọc Kalman để theo dõi độ tin cậy. Chọn mô hình với hai giới hạn về chi phí và độ trễ.",
+    "description": "Estimate how closely a response aligns with its context, track reliability over time, and choose a model under cost and latency constraints.",
     "theme": "systems",
-    "summary": "Đo độ tin cậy bằng phép chiếu và bộ lọc Kalman"
+    "summary": "Track agent reliability with vector projections and a Kalman filter."
   },
   "@atlas": {
     "title": "Digit Atlas",
-    "category": "Toán & ML",
+    "category": "Math & ML",
     "tools": "NumPy · scikit-learn · t-SNE",
-    "description": "Dịch chữ số 8 sang trái một pixel. So sánh dự đoán của 5-NN trước và sau khi tăng cường dữ liệu.",
+    "description": "Move an 8 one pixel to the left. Compare what 5-NN predicts before and after training on shifted examples.",
     "url": "./#shift",
-    "label": "Mở bản đồ 3D",
+    "label": "Open Digit Atlas",
     "preview": "digits.gif",
     "theme": "ml",
-    "summary": "Thử đánh lừa 5-NN bằng cách dịch chữ số một pixel"
+    "summary": "Shift a handwritten digit by one pixel and compare 5-NN predictions."
   },
   "@gradient": {
     "title": "Gradient Lab",
-    "category": "Toán & ML",
+    "category": "Math & ML",
     "tools": "JavaScript · Optimization",
-    "description": "Thay đổi tốc độ học và động lượng. Xem hai thuật toán đi qua bề mặt hàm mất mát trong 36 bước.",
+    "description": "Adjust the learning rate and momentum, then follow both paths across a 3D loss surface for 36 steps.",
     "url": "./math.html",
-    "label": "Thử tối ưu",
+    "label": "Open Gradient Lab",
     "preview": "gradient.gif",
     "theme": "math",
-    "summary": "So sánh hai đường tối ưu khi thay đổi tốc độ học"
+    "summary": "Compare gradient descent with and without momentum."
   }
 }

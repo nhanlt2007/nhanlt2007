@@ -2,12 +2,12 @@
 const themes = [
   [
     "vision",
-    "Thị giác máy tính",
+    "Computer vision",
     "vision|opencv|tracking|yolo|detection|image|camera|segmentation|traffic|thi giac|hinh anh",
   ],
   [
     "finance",
-    "Tài chính",
+    "Finance",
     "financ\\w*|bank\\w*|trading|liquidity|merchant|payment|accounting|stock|cash|tai chinh|thanh khoan",
   ],
   [
@@ -22,22 +22,22 @@ const themes = [
   ],
   [
     "math",
-    "Toán & ML",
+    "Math & ML",
     "math\\w*|calculus|optim\\w*|linear algebra|gradient|statistics|toan hoc|toi uu",
   ],
   [
     "ml",
-    "Toán & ML",
+    "Math & ML",
     "learning|pytorch|keras|predict\\w*|scikit|numpy|tensorflow|ml|hoc may|du doan",
   ],
   [
     "data",
-    "Dữ liệu",
+    "Data",
     "data\\w*|analytics|sql|sqlite|pandas|spark|dashboard|etl|warehouse|du lieu|thong ke",
   ],
   [
     "systems",
-    "Hệ thống",
+    "Systems",
     "rust|golang|cpp|system\\w*|security|network|server|api|cli|backend|bao mat|he thong",
   ],
 ].map(([theme, category, pattern]) => ({
@@ -109,7 +109,18 @@ export function directory(rows, collection, pins) {
         .filter(Boolean)
         .join(" · ") ||
       "GitHub";
-    const info = extra.description || description || tools;
+    // Keep Vietnamese metadata searchable and use it for topic detection.
+    // A curated description always takes precedence over the automatic caption.
+    const localText = /[ĐđĂăƠơƯư\u1ea0-\u1ef9]/u.test(
+      (description || "").normalize("NFC"),
+    );
+    const fallback =
+      field === "GitHub"
+        ? "Explore the repository on GitHub."
+        : [field, language]
+            .filter((s, i, a) => s && a.indexOf(s) === i)
+            .join(" · ");
+    const info = extra.description || (!localText && description) || fallback;
     const source = lab
       ? "https://github.com/nhanlt2007/nhanlt2007/tree/main/study"
       : "https://github.com/nhanlt2007/" + name;

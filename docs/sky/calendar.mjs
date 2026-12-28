@@ -1,17 +1,17 @@
 // All boundaries are civil hours in Vietnam. GIFs show representative positions.
 export const phases = [
-  [0, "night", "Đêm", 22],
-  [5, "dawn", "Bình minh", 6],
-  [7, "morning", "Buổi sáng", 8.5],
-  [10, "day", "Giữa ngày", 12],
-  [15, "afternoon", "Buổi chiều", 16],
-  [17, "sunset", "Hoàng hôn", 18],
-  [19, "night", "Đêm", 22],
+  [0, "night", "Night", 22],
+  [5, "dawn", "Dawn", 6],
+  [7, "morning", "Morning", 8.5],
+  [10, "day", "Midday", 12],
+  [15, "afternoon", "Afternoon", 16],
+  [17, "sunset", "Sunset", 18],
+  [19, "night", "Night", 22],
 ];
 export const festivals = {
-  normal: "Ngày thường",
-  christmas: "Giáng sinh",
-  fireworks: "Pháo hoa",
+  normal: "Standard",
+  christmas: "Christmas",
+  fireworks: "Fireworks",
 };
 const clock = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Ho_Chi_Minh",
