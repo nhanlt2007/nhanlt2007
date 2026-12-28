@@ -42,7 +42,7 @@ class ProfileTests(unittest.TestCase):
                     [[repo(f"original-{i}") for i in range(6)] + extras[:n]]
                 )
                 markdown = catalog.gallery(rows, folder)
-                self.assertEqual(markdown.count('width="40" height="40"'), 8 + n)
+                self.assertEqual(markdown.count('width="29" height="29"'), 8 + n)
                 self.assertEqual(len(list(folder.glob("*.svg"))), 8 + n)
                 for r in extras[:n]:
                     icon = folder / ("repo-" + r["name"] + ".svg")

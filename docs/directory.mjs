@@ -220,3 +220,34 @@ export function symbol(name, template = "") {
     ' 54h16m-13 4h12m-10 4h7"/></svg>'
   );
 }
+// Quiet, high-contrast glyphs for the directory. Keep the skyline artwork for the large preview.
+const paths = {
+  agents: "M8 6h10v13H8z M11 10h4m-4 3h2m0 4 1.5 1.5L19 14",
+  vision:
+    "M4 9V5h4m8 0h4v4m0 6v4h-4M8 19H4v-4 M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0",
+  search: "M5 10a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0 M15 14l5 5M8.5 10h4",
+  finance: "M5 18h14M6 15v-3m6 3V9m6 6V5M5 9l6-4",
+  data: "M5 7a7 2.8 0 1 0 14 0a7 2.8 0 1 0-14 0M5 7v10c0 4 14 4 14 0V7m-14 5c0 4 14 4 14 0",
+  systems: "M12 4 5 7v4c0 4 3 7 7 9 4-2 7-5 7-9V7z M9 12l2 2 4-5",
+  ml: "M5 8a7 4 0 1 0 14 0a7 4 0 1 0-14 0 M5 16a7 4 0 1 0 14 0a7 4 0 1 0-14 0",
+  math: "M4 6c3 17 13 17 16 0M7 7l5 6 5-6 M12 13v5",
+};
+export function glyph(project) {
+  const { name, theme } = project;
+  let seed = 13;
+  for (const c of name) seed = (Math.imul(seed, 31) + c.charCodeAt(0)) >>> 0;
+  const hue = ["#b7caba", "#cfbba5", "#c1bad1", "#b0c7cc"][seed % 4];
+  const line = Object.hasOwn(paths, theme)
+    ? paths[theme]
+    : Array.from({ length: 5 }, (_, i) => {
+        const y = 5 + ((seed >>> (3 * i)) & 7);
+        return "M" + (4 + i * 4) + " 18V" + y;
+      }).join(" ");
+  return (
+    '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24"><rect x=".5" y=".5" width="23" height="23" rx="6" fill="#23252d" stroke="#383a43" stroke-width=".5"/><path fill="none" stroke="' +
+    hue +
+    '" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45" d="' +
+    line +
+    '"/></svg>'
+  );
+}

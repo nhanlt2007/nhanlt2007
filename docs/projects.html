@@ -8,7 +8,7 @@
       name="description"
       content="Tìm và thử các dự án của Lâm Thành Nhân về AI, thị giác máy tính, tài chính và toán học."
     />
-    <link rel="stylesheet" href="./projects.css?v=6" />
+    <link rel="stylesheet" href="./projects.css?v=7" />
   </head>
   <body>
     <header>
@@ -21,7 +21,8 @@
       >
       <nav>
         <a href="#tat-ca">Dự án</a><a href="#ky-nang">Kỹ năng</a
-        ><a href="#ve-minh">Về mình</a><a href="./#saigon" class="clock"><span id="hour">Sài Gòn</span> ↗</a>
+        ><a href="#ve-minh">Về mình</a
+        ><a href="./#saigon" class="clock"><span id="hour">Sài Gòn</span> ↗</a>
       </nav>
     </header>
     <main>
@@ -61,17 +62,17 @@
               id="search"
               type="search"
               aria-label="Tìm theo tên, kỹ năng hoặc chủ đề"
-              placeholder="Tìm dự án, ngôn ngữ…"
+              placeholder="Tìm dự án…"
             /><button id="choose" aria-expanded="false" aria-controls="editor">
-              ✦ Chọn dự án
+              Đổi dự án nổi bật
             </button>
           </div>
         </div>
         <div id="editor" hidden>
-          <strong>Chọn dự án theo thứ tự bạn muốn</strong>
+          <strong>Chọn theo thứ tự muốn hiển thị</strong>
           <p>
-            Đánh dấu ở đầu mỗi dòng. Danh sách này chỉ lưu trên trình duyệt của
-            bạn.
+            Bấm ô cạnh tên dự án để chọn hoặc bỏ chọn. Nút Xong chỉ lưu trên
+            trình duyệt của bạn.
           </p>
           <div id="selected"></div>
           <div class="actions">
@@ -80,22 +81,27 @@
             ><button id="clear">Bỏ chọn hết</button
             ><button id="done">Xong</button>
           </div>
-          <details>
-            <summary>
-              Dành cho chủ hồ sơ · Cập nhật mục nổi bật trên GitHub
-            </summary>
+          <div class="publish">
+            <strong>Đổi trên hồ sơ GitHub công khai</strong>
             <p>
-              Sao chép danh sách rồi
-              <a
+              Bấm “Sao chép danh sách”, mở tệp trên GitHub, thay nội dung bằng
+              danh sách vừa sao chép rồi bấm <b>Commit changes</b>. Chỉ chủ kho
+              hoặc người có quyền ghi mới lưu được.
+            </p>
+            <div class="actions">
+              <button id="export">1 · Sao chép danh sách</button
+              ><a
                 href="https://github.com/nhanlt2007/nhanlt2007/edit/main/docs/pins.json"
                 target="_blank"
                 rel="noopener"
-                >mở pins.json ↗</a
-              >, thay nội dung và lưu thay đổi. Các kho có chủ đề
-              <code>featured</code> luôn được ưu tiên trên hồ sơ công khai.
+                >2 · Mở tệp trên GitHub ↗</a
+              >
+            </div>
+            <p>
+              Kho gắn chủ đề <code>featured</code> luôn được ưu tiên. Các kho
+              còn lại vẫn có trong danh mục.
             </p>
-            <button id="export">Sao chép danh sách</button>
-          </details>
+          </div>
           <p id="feedback" role="status"></p>
         </div>
         <div id="filters" aria-label="Lọc chủ đề"></div>
@@ -128,16 +134,11 @@
           <h2>Về mình</h2>
           <p>
             Mình là <strong>Lâm Thành Nhân</strong>, sinh viên Khoa học dữ liệu
-            và Trí tuệ nhân tạo, theo hướng AI Engineering.
+            và Trí tuệ nhân tạo.
           </p>
           <p>
-            Mình thích thử xem một mô hình đổi quyết định khi nào. Một nguồn
-            trích dẫn biến mất, một chiếc xe bị che khuất hay một chữ số lệch
-            đúng một pixel đều là những điểm khởi đầu hay.
-          </p>
-          <p>
-            Mình dùng Python để thử nghiệm, Rust để tối ưu và đồ thị để chia sẻ
-            cách mô hình đi đến kết quả.
+            Mình thích học máy, mô hình ngôn ngữ lớn, thị giác máy tính và trực
+            quan hóa dữ liệu.
           </p>
           <div class="actions">
             <a href="https://github.com/nhanlt2007">GitHub ↗</a
@@ -161,6 +162,6 @@
         Không tải được bản xem thử. Hãy mở liên kết dự án.
       </p>
     </dialog>
-    <script type="module" src="./projects.js?v=5"></script>
+    <script type="module" src="./projects.js?v=7"></script>
   </body>
 </html>

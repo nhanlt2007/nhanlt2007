@@ -1,7 +1,12 @@
-import { directory, symbol } from "./directory.mjs?v=4";
+import { directory, symbol, glyph } from "./directory.mjs?v=7";
 const templates = new Map();
 const icons = new Map();
 function picture(node, p) {
+  if (node.id !== "art") {
+    node.src =
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(glyph(p));
+    return;
+  }
   const theme = p.theme;
   const key = p.name + "/" + theme;
   if (!icons.has(key)) {

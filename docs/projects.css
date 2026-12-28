@@ -1,10 +1,10 @@
 :root {
   color-scheme: dark;
-  --ink: #fff4df;
+  --ink: #ece9e5;
   --soft: #bcb5c9;
   --muted: #a8a0b8;
   --line: #342e41;
-  --accent: #ffb78d;
+  --accent: #d7bb9e;
   --mono: ui-monospace, Menlo, monospace;
 }
 * {
@@ -244,9 +244,9 @@ sup {
 }
 #filters button[aria-pressed="true"],
 #filters button:hover {
-  background: #39262c;
-  color: #ffcea5;
-  border-color: #754e48;
+  background: #312c30;
+  color: #dabfa9;
+  border-color: #5d5050;
 }
 #list,
 .skills {
@@ -638,4 +638,47 @@ dialog img {
 #ve-minh .actions,
 #ve-minh strong {
   color: var(--accent);
+}
+
+.publish {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+#editor .publish .actions {
+  gap: 16px;
+  margin: 10px 0;
+}
+.art:not(.animated) img {
+  filter: saturate(0.63) brightness(0.88);
+}
+article img {
+  width: 36px;
+}
+article {
+  grid-template-columns: 24px 38px minmax(0, 1fr) minmax(110px, 20%) 135px;
+}
+@media (max-width: 840px) {
+  article {
+    grid-template-columns: 24px 36px minmax(0, 1fr) 105px;
+  }
+}
+@media (max-width: 660px) {
+  article {
+    grid-template-columns: 21px 30px minmax(0, 1fr) 50px;
+  }
+  article img {
+    width: 28px;
+  }
+  #choose {
+    font-size: 12px;
+    padding: 11px 8px;
+  }
+  .tools input {
+    font-size: 14px;
+  }
+  #editor .actions button {
+    font-size: 13px;
+    padding: 9px;
+  }
 }

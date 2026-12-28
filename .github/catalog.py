@@ -67,10 +67,10 @@ def gallery(repos, output=None):
     lines = [
         '<img width="100%" src="./docs/headings/projects.svg" alt="Dự án &amp; thí nghiệm">',
         "",
-        "✦ Mục nổi bật &nbsp; · &nbsp; [Tất cả kho công khai ↗](https://github.com/nhanlt2007?tab=repositories)",
+        "[**Đổi dự án nổi bật**](https://nhanlt2007.github.io/nhanlt2007/projects.html?v=7#chon) &nbsp; · &nbsp; [Sửa thứ tự trên GitHub](https://github.com/nhanlt2007/nhanlt2007/edit/main/docs/pins.json) &nbsp; · &nbsp; ✦ Đã ghim",
         "",
-        "| Dự án | Khám phá | Chủ đề |",
-        "|:--|:--|:--|",
+        "| Dự án | Khám phá |",
+        "|:--|:--|",
     ]
     for item in directory(repos):
         key, title, summary = item["name"], item["title"], item["summary"]
@@ -91,9 +91,9 @@ def gallery(repos, output=None):
             if item["link"].startswith("https://nhanlt2007.github.io/")
             else ""
         )
-        icon = f'<img width="40" height="40" align="middle" src="./docs/icons/{filename}" alt="">'
+        icon = f'<img width="29" height="29" align="middle" src="./docs/icons/{filename}?v=7" alt="">'
         lines.append(
-            f"| {icon} **[{plain(title)}]({url})**{mark} | {plain(summary)}{demo} | {plain(item['field'])} |"
+            f"| {icon} [{plain(title)}]({url}){mark} | {plain(summary)}{demo} |"
         )
     if output is not None:
         for path in output.glob("*.svg"):

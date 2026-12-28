@@ -18,7 +18,7 @@ Tên, mô tả, liên kết và biểu tượng dùng chung bộ quy tắc trong
 - Ẩn khỏi danh mục bằng topic `profile-hidden`. Kho vẫn công khai trên GitHub.
 - Với kho mới, dùng tên, Topics, mô tả và ngôn ngữ để chọn hình. Có thể chỉ định bằng topic `profile-vision`, `profile-finance`, `profile-agents`, `profile-search`, `profile-ml`, `profile-data`, `profile-math` hoặc `profile-systems`.
 - Tùy chỉnh tên hiển thị, tóm tắt, mô tả, liên kết demo hoặc theme trong [collection.json](../docs/collection.json). Cấu hình này ưu tiên hơn dữ liệu tự nhận diện. Topic chỉ định biểu tượng được ưu tiên cao nhất.
-- Tên không khớp chủ đề nào dùng đường chân trời tạo riêng từ tên kho. Đổi tên hay chuyển riêng tư sẽ loại hàng cũ sau lần đồng bộ thành công. Không nhập thông tin nhạy cảm vào mô tả công khai.
+- Tên không khớp chủ đề nào dùng biểu đồ cột riêng trong danh sách và đường chân trời ở bản xem lớn. Đổi tên hay chuyển riêng tư sẽ loại hàng cũ sau lần đồng bộ thành công. Không nhập thông tin nhạy cảm vào mô tả công khai.
 
 Thanh chọn dự án và các nút mũi tên chạy trên toàn bộ kết quả tìm kiếm hoặc lọc. Với bản xem thử GIF trong docs/showcase, trường preview chỉ cần tên tệp. Khi giảm chuyển động, ảnh đại diện tĩnh thay GIF. Nếu thiếu ảnh, thẻ tự quay về biểu tượng của dự án.
 
