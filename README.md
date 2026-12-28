@@ -1,4 +1,4 @@
-<img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/nhanlt2007/profile-sky/sky.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time">
+<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Sài Gòn · Xem theo giờ Việt Nam và mùa lễ"><img width="100%" src="https://raw.githubusercontent.com/nhanlt2007/nhanlt2007/profile-sky/sky.gif?v=2" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
 
 <p align="center">
   <a href="https://nhanlt2007.github.io/minh-chung-rag/"><b>RAG Lab</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/verifiable-rag/"><b>Financial Data</b></a> &nbsp; · &nbsp; <a href="https://github.com/nhanlt2007?tab=repositories"><b>Projects</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/"><b>3D Lab</b></a> &nbsp; · &nbsp; <a href="https://nhanlt2007.github.io/nhanlt2007/math.html"><b>Math Lab</b></a> &nbsp; · &nbsp; <a href="https://gist.github.com/nhanlt2007"><b>Gists</b></a>
