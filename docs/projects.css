@@ -411,8 +411,18 @@ dialog img {
   .brand svg {
     width: 30px;
   }
-  nav a:not(.clock) {
-    display: none;
+  nav {
+    width: 100%;
+    gap: 15px;
+    font-size: 13px;
+  }
+  header {
+    position: relative;
+  }
+  .clock {
+    position: absolute;
+    top: 28px;
+    right: 0;
   }
   .clock {
     font-size: 12px;
