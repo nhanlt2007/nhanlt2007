@@ -105,7 +105,7 @@ Adding four shifted copies of each training digit recovered **30.51 percentage p
 
 <img width="100%" src="./docs/studio.svg" alt="Góc học tập bên cửa sổ Sài Gòn, một chú mèo đen và màn hình đang vẽ đồ thị">
 
-I study Data Science and Artificial Intelligence. I build tools to evaluate how language models use evidence, track moving objects in video, and visualize where models make mistakes.
+I study Data Science and Artificial Intelligence, with a focus on language models and computer vision. I use data visualization to understand where models fail and why.
 
 **[Các dự án đang làm](https://github.com/nhanlt2007?tab=repositories)**　·　[Đoạn mã ngắn](https://gist.github.com/nhanlt2007)　·　[Thử các mô hình](https://nhanlt2007.github.io/nhanlt2007/projects.html)
 
