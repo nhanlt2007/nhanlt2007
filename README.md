@@ -4,7 +4,7 @@
   <a href="https://nhanlt2007.github.io/nhanlt2007/projects.html"><b>✦ Dự án</b></a>　·　<a href="#về-mình">Về mình</a>　·　<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon">Sài Gòn trực tiếp</a>　·　<a href="https://gist.github.com/nhanlt2007">Gists</a>
 </p>
 
-**Chào bạn, mình là Nhân.** Mình học Khoa học dữ liệu và Trí tuệ nhân tạo. Mình thích học máy, mô hình ngôn ngữ lớn và trực quan hóa dữ liệu.
+**Lâm Thành Nhân** · Data Science & AI student interested in language models, computer vision, and data visualization.
 
 <img width="100%" src="./docs/headings/atlas.1cc1bb557b.svg" alt="Một pixel đổi cả dự đoán">
 
@@ -105,9 +105,7 @@ Adding four shifted copies of each training digit recovered **30.51 percentage p
 
 <img width="100%" src="./docs/studio.svg" alt="Góc học tập bên cửa sổ Sài Gòn, một chú mèo đen và màn hình đang vẽ đồ thị">
 
-**Lâm Thành Nhân** · Sinh viên Khoa học dữ liệu và Trí tuệ nhân tạo
-
-Mình thích làm việc với tiếng Việt trong các mô hình ngôn ngữ, thử nghiệm thị giác máy tính và biến dữ liệu thành những biểu đồ dễ hiểu.
+I study Data Science and Artificial Intelligence. I build tools to evaluate how language models use evidence, track moving objects in video, and visualize where models make mistakes.
 
 **[Các dự án đang làm](https://github.com/nhanlt2007?tab=repositories)**　·　[Đoạn mã ngắn](https://gist.github.com/nhanlt2007)　·　[Thử các mô hình](https://nhanlt2007.github.io/nhanlt2007/projects.html)
 
