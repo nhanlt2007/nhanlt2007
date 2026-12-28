@@ -1,5 +1,6 @@
 """Build the public profile and the Pages fallback from one public snapshot."""
 
+import hashlib
 import json
 import re
 import subprocess
@@ -65,7 +66,7 @@ def directory(repos):
 def gallery(repos, output=None):
     expected = set()
     lines = [
-        '<img width="100%" src="./docs/headings/projects.svg" alt="Dự án &amp; thí nghiệm">',
+        '<img width="100%" src="./docs/headings/projects.3e877f85bb.svg" alt="Dự án &amp; thí nghiệm">',
         "",
         "[**Đổi dự án nổi bật**](https://nhanlt2007.github.io/nhanlt2007/projects.html?v=7#chon) &nbsp; · &nbsp; [Sửa thứ tự trên GitHub](https://github.com/nhanlt2007/nhanlt2007/edit/main/docs/pins.json) &nbsp; · &nbsp; ✦ Đã ghim",
         "",
@@ -77,7 +78,8 @@ def gallery(repos, output=None):
         key_tag = "lab-" + key[1:] if item["lab"] else "repo-" + key
         if not re.fullmatch(r"[A-Za-z0-9_.-]+", key_tag):
             raise ValueError("Invalid project name")
-        filename = key_tag + ".svg"
+        fingerprint = hashlib.sha256(item["art"].encode()).hexdigest()[:10]
+        filename = f"{key_tag}.{fingerprint}.svg"
         if output is not None:
             expected.add(filename)
             (output / filename).write_text(item["art"])
@@ -91,7 +93,7 @@ def gallery(repos, output=None):
             if item["link"].startswith("https://nhanlt2007.github.io/")
             else ""
         )
-        icon = f'<img width="29" height="29" align="middle" src="./docs/icons/{filename}?v=7" alt="">'
+        icon = f'<img width="29" height="29" align="middle" src="./docs/icons/{filename}" alt="">'
         lines.append(
             f"| {icon} [{plain(title)}]({url}){mark} | {plain(summary)}{demo} |"
         )

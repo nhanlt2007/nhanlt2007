@@ -45,7 +45,7 @@ class ProfileTests(unittest.TestCase):
                 self.assertEqual(markdown.count('width="29" height="29"'), 8 + n)
                 self.assertEqual(len(list(folder.glob("*.svg"))), 8 + n)
                 for r in extras[:n]:
-                    icon = folder / ("repo-" + r["name"] + ".svg")
+                    icon = next(folder.glob("repo-" + r["name"] + ".*.svg"))
                     ET.parse(icon)
                     self.assertIn(icon.name, markdown)
                     self.assertIn(
@@ -55,13 +55,15 @@ class ProfileTests(unittest.TestCase):
                 [r["theme"] for r in catalog.directory(extras) if not r["lab"]],
                 ["vision", "search", "systems", "sky"],
             )
-            prior = (folder / "repo-untitled.svg").read_bytes()
+            prior = next(folder.glob("repo-untitled.*.svg")).read_bytes()
             catalog.gallery(
                 [repo("untitled"), repo("draft", topics=["profile-hidden"])], folder
             )
-            self.assertEqual(prior, (folder / "repo-untitled.svg").read_bytes())
-            self.assertFalse((folder / "repo-draft.svg").exists())
-            self.assertFalse((folder / "repo-signal.svg").exists())
+            self.assertEqual(
+                prior, next(folder.glob("repo-untitled.*.svg")).read_bytes()
+            )
+            self.assertFalse(any(folder.glob("repo-draft.*.svg")))
+            self.assertFalse(any(folder.glob("repo-signal.*.svg")))
 
     def test_profile_alone_is_a_valid_empty_public_project_list(self):
         self.assertEqual(
@@ -72,6 +74,15 @@ class ProfileTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             catalog.public_repos([[]])
+
+    def test_icon_url_changes_with_topic(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            catalog.gallery([repo("sample", topics=["vision"])], folder)
+            old = next(folder.glob("repo-sample.*.svg"))
+            gallery = catalog.gallery([repo("sample", topics=["finance"])], folder)
+            self.assertFalse(old.exists())
+            self.assertIn(next(folder.glob("repo-sample.*.svg")).name, gallery)
 
     def test_fail_closed(self):
         with self.assertRaises(ValueError):
