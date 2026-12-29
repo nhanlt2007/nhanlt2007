@@ -1,5 +1,26 @@
 [
   {
+    "name": "velotensor",
+    "language": "Python",
+    "topics": [],
+    "description": "Lazy float64 expression fusion and compressed integer DataFrames in Rust, with Python bindings.",
+    "pushed_at": "2026-12-29T17:52:12Z"
+  },
+  {
+    "name": "settlement-liquidity",
+    "language": "HTML",
+    "topics": [],
+    "description": "Evidence-aware merchant reconciliation and walk-forward liquidity decision experiments on synthetic data",
+    "pushed_at": "2026-12-29T17:43:16Z"
+  },
+  {
+    "name": "neurovm",
+    "language": "Rust",
+    "topics": [],
+    "description": "Verify before you execute. Typed Rust VM with relational loop checks, deterministic fuel metering, MCP, a Cranelift JIT and a zero-dependency interpreter build.",
+    "pushed_at": "2026-12-29T17:16:19Z"
+  },
+  {
     "name": "opensight",
     "language": "Python",
     "topics": [
@@ -12,28 +33,7 @@
       "self-supervised-learning"
     ],
     "description": "Track real traffic with Rust and Python. Open-vocabulary queries, self-supervised video training and two-second conformal trajectory maps.",
-    "pushed_at": "2026-12-29T15:54:33Z"
-  },
-  {
-    "name": "neurovm",
-    "language": "Rust",
-    "topics": [],
-    "description": "Verify before you execute. Typed Rust VM with relational loop checks, deterministic fuel metering, MCP, a Cranelift JIT and a zero-dependency interpreter build.",
-    "pushed_at": "2026-12-29T15:51:53Z"
-  },
-  {
-    "name": "settlement-liquidity",
-    "language": "HTML",
-    "topics": [],
-    "description": "Evidence-aware merchant reconciliation and walk-forward liquidity decision experiments on synthetic data",
-    "pushed_at": "2026-12-29T15:12:34Z"
-  },
-  {
-    "name": "velotensor",
-    "language": "Python",
-    "topics": [],
-    "description": "Lazy float64 expression fusion and compressed integer DataFrames in Rust, with Python bindings.",
-    "pushed_at": "2026-12-29T12:11:53Z"
+    "pushed_at": "2026-12-29T17:11:56Z"
   },
   {
     "name": "homebrew-tap",
