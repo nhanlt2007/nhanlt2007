@@ -1,4 +1,4 @@
-<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Saigon skyline · Hourly on GitHub · Click for live Vietnam time"><img width="100%" src="./docs/sky/christmas-morning-07.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
+<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Saigon skyline · Hourly on GitHub · Click for live Vietnam time"><img width="100%" src="./docs/sky/christmas-day-11.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
 
 <p align="center">
   <a href="https://nhanlt2007.github.io/nhanlt2007/projects.html?v=en1"><b>✦ Projects</b></a>　·　<a href="#about-me">About me</a>　·　<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon">Live skyline</a>　·　<a href="https://gist.github.com/nhanlt2007">Gists</a>
@@ -25,6 +25,7 @@
 | <img width="29" height="29" align="middle" src="./docs/icons/repo-minh-chung-rag.02e1e6bd2a.svg" alt=""> [Minh Chứng](https://github.com/nhanlt2007/minh-chung-rag) ✦ | Compare four retrieval methods on a 3D map of Vietnamese text. · [Demo](https://nhanlt2007.github.io/minh-chung-rag/) |
 | <img width="29" height="29" align="middle" src="./docs/icons/repo-verifiable-rag.78aae8948d.svg" alt=""> [Đối Chiếu](https://github.com/nhanlt2007/verifiable-rag) ✦ | Trace changes in profit back to individual financial statement entries. · [Demo](https://nhanlt2007.github.io/verifiable-rag/) |
 | <img width="29" height="29" align="middle" src="./docs/icons/repo-settlement-liquidity.40d0ecb742.svg" alt=""> [Settlement Liquidity](https://github.com/nhanlt2007/settlement-liquidity) | Reconcile payments and estimate liquidity needs. |
+| <img width="29" height="29" align="middle" src="./docs/icons/repo-GhostOS.14e32cf707.svg" alt=""> [GhostOS](https://github.com/nhanlt2007/GhostOS) | A local Rust agent for macOS with verified APFS checkpoints, Ollama planning and file recovery with ghost rewind. |
 | <img width="29" height="29" align="middle" src="./docs/icons/repo-quant-guard.107f7ab32a.svg" alt=""> [Quant Guard](https://github.com/nhanlt2007/quant-guard) | Track agent reliability with vector projections and a Kalman filter. |
 | <img width="29" height="29" align="middle" src="./docs/icons/lab-atlas.0874e6dec2.svg" alt=""> [Digit Atlas](https://nhanlt2007.github.io/nhanlt2007/#shift) | Shift a handwritten digit by one pixel and compare 5-NN predictions. |
 | <img width="29" height="29" align="middle" src="./docs/icons/lab-gradient.c40e371a36.svg" alt=""> [Gradient Lab](https://nhanlt2007.github.io/nhanlt2007/math.html) | Compare gradient descent with and without momentum. |

@@ -4,7 +4,7 @@
     "language": "HTML",
     "topics": [],
     "description": "Evidence-aware merchant reconciliation and walk-forward liquidity decision experiments on synthetic data",
-    "pushed_at": "2026-12-28T17:46:10Z"
+    "pushed_at": "2026-12-29T02:26:30Z"
   },
   {
     "name": "opensight",
@@ -19,7 +19,23 @@
       "self-supervised-learning"
     ],
     "description": "Track real traffic with Rust and Python. Open-vocabulary queries, self-supervised video training and two-second conformal trajectory maps.",
-    "pushed_at": "2026-12-28T17:29:48Z"
+    "pushed_at": "2026-12-29T02:06:58Z"
+  },
+  {
+    "name": "GhostOS",
+    "language": "Rust",
+    "topics": [
+      "ai-agent",
+      "apfs",
+      "apple-silicon",
+      "cli",
+      "local-ai",
+      "macos",
+      "ollama",
+      "rust"
+    ],
+    "description": "A local Rust agent for macOS with verified APFS checkpoints, Ollama planning and file recovery with ghost rewind.",
+    "pushed_at": "2026-12-29T02:05:21Z"
   },
   {
     "name": "evidroute",
