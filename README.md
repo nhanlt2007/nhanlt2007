@@ -1,4 +1,4 @@
-<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Saigon skyline · Explore the time of day and seasonal themes"><img width="100%" src="./docs/sky/christmas-night.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
+<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Saigon skyline · Explore the time of day and seasonal themes"><img width="100%" src="./docs/sky/christmas-morning.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
 
 <p align="center">
   <a href="https://nhanlt2007.github.io/nhanlt2007/projects.html?v=en1"><b>✦ Projects</b></a>　·　<a href="#about-me">About me</a>　·　<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon">Live skyline</a>　·　<a href="https://gist.github.com/nhanlt2007">Gists</a>
