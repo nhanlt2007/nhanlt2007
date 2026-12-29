@@ -1,4 +1,4 @@
-<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Saigon skyline · Hourly on GitHub · Click for live Vietnam time"><img width="100%" src="./docs/sky/christmas-day-14.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
+<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Saigon skyline · Hourly on GitHub · Click for live Vietnam time"><img width="100%" src="./docs/sky/christmas-sunset.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
 
 <p align="center">
   <a href="https://nhanlt2007.github.io/nhanlt2007/projects.html?v=en1"><b>✦ Projects</b></a>　·　<a href="#about-me">About me</a>　·　<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon">Live skyline</a>　·　<a href="https://gist.github.com/nhanlt2007">Gists</a>
@@ -24,7 +24,8 @@
 | <img width="29" height="29" align="middle" src="./docs/icons/repo-opensight.28aa145ac0.svg" alt=""> [OpenSight](https://github.com/nhanlt2007/opensight) ✦ | Track vehicles and predict their paths two seconds ahead. |
 | <img width="29" height="29" align="middle" src="./docs/icons/repo-minh-chung-rag.02e1e6bd2a.svg" alt=""> [Minh Chứng](https://github.com/nhanlt2007/minh-chung-rag) ✦ | Compare four retrieval methods on a 3D map of Vietnamese text. · [Demo](https://nhanlt2007.github.io/minh-chung-rag/) |
 | <img width="29" height="29" align="middle" src="./docs/icons/repo-verifiable-rag.78aae8948d.svg" alt=""> [Đối Chiếu](https://github.com/nhanlt2007/verifiable-rag) ✦ | Trace changes in profit back to individual financial statement entries. · [Demo](https://nhanlt2007.github.io/verifiable-rag/) |
-| <img width="29" height="29" align="middle" src="./docs/icons/repo-neurovm.b60841ffa7.svg" alt=""> [neurovm](https://github.com/nhanlt2007/neurovm) | Verify before you execute. A zero-dependency, pure-Rust bytecode VM with static interval verification,… |
+| <img width="29" height="29" align="middle" src="./docs/icons/repo-neurovm.2da5c2b422.svg" alt=""> [neurovm](https://github.com/nhanlt2007/neurovm) | Verify before you execute. Typed Rust VM with relational loop checks, deterministic fuel metering, MCP, a… |
+| <img width="29" height="29" align="middle" src="./docs/icons/repo-homebrew-tap.c65626f7d1.svg" alt=""> [homebrew-tap](https://github.com/nhanlt2007/homebrew-tap) | Homebrew formulae for TraceDiff |
 | <img width="29" height="29" align="middle" src="./docs/icons/repo-tracediff.b60841ffa7.svg" alt=""> [tracediff](https://github.com/nhanlt2007/tracediff) | Verify what your AI agent actually changed—not what it claims. One offline Rust binary producing… |
 | <img width="29" height="29" align="middle" src="./docs/icons/repo-settlement-liquidity.40d0ecb742.svg" alt=""> [Settlement Liquidity](https://github.com/nhanlt2007/settlement-liquidity) | Reconcile payments and estimate liquidity needs. |
 | <img width="29" height="29" align="middle" src="./docs/icons/repo-GhostOS.14e32cf707.svg" alt=""> [GhostOS](https://github.com/nhanlt2007/GhostOS) | A local Rust agent for macOS with verified APFS checkpoints, Ollama planning and file recovery with ghost rewind. |

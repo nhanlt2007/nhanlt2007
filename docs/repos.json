@@ -3,22 +3,8 @@
     "name": "neurovm",
     "language": "Rust",
     "topics": [],
-    "description": "Verify before you execute. A zero-dependency, pure-Rust bytecode VM with static interval verification, deterministic fuel metering, and native MCP support for AI-generated code.",
-    "pushed_at": "2026-12-29T07:37:49Z"
-  },
-  {
-    "name": "tracediff",
-    "language": "Rust",
-    "topics": [],
-    "description": "Verify what your AI agent actually changed—not what it claims. One offline Rust binary producing deterministic diffs, test/lint receipts, and CI exit codes.",
-    "pushed_at": "2026-12-29T07:36:03Z"
-  },
-  {
-    "name": "settlement-liquidity",
-    "language": "HTML",
-    "topics": [],
-    "description": "Evidence-aware merchant reconciliation and walk-forward liquidity decision experiments on synthetic data",
-    "pushed_at": "2026-12-29T07:06:27Z"
+    "description": "Verify before you execute. Typed Rust VM with relational loop checks, deterministic fuel metering, MCP, a Cranelift JIT and a zero-dependency interpreter build.",
+    "pushed_at": "2026-12-29T11:10:02Z"
   },
   {
     "name": "opensight",
@@ -33,7 +19,28 @@
       "self-supervised-learning"
     ],
     "description": "Track real traffic with Rust and Python. Open-vocabulary queries, self-supervised video training and two-second conformal trajectory maps.",
-    "pushed_at": "2026-12-29T05:41:42Z"
+    "pushed_at": "2026-12-29T10:53:02Z"
+  },
+  {
+    "name": "homebrew-tap",
+    "language": "Ruby",
+    "topics": [],
+    "description": "Homebrew formulae for TraceDiff",
+    "pushed_at": "2026-12-29T08:54:14Z"
+  },
+  {
+    "name": "tracediff",
+    "language": "Rust",
+    "topics": [],
+    "description": "Verify what your AI agent actually changed—not what it claims. One offline Rust binary producing deterministic diffs, test/lint receipts, and CI exit codes.",
+    "pushed_at": "2026-12-29T08:53:48Z"
+  },
+  {
+    "name": "settlement-liquidity",
+    "language": "HTML",
+    "topics": [],
+    "description": "Evidence-aware merchant reconciliation and walk-forward liquidity decision experiments on synthetic data",
+    "pushed_at": "2026-12-29T07:06:27Z"
   },
   {
     "name": "GhostOS",
