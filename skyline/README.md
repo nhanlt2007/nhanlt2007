@@ -2,7 +2,9 @@
 
 [Preview the skyline in Vietnam time](https://nhanlt2007.github.io/nhanlt2007/#saigon)
 
-The GitHub profile plays a 12-second loop. The [Saigon skyline workflow](https://github.com/nhanlt2007/nhanlt2007/actions/workflows/sky.yml) selects a GIF from `docs/sky` for the current time and season. Each scene has its own URL to avoid stale images. The workflow checks two minutes after scheduled transitions and at minutes 13, 33 and 53 each hour. The directory workflow also refreshes both sections twice daily. Scheduled runs can be delayed or skipped. Reload an open profile to see changes or run the workflow manually.
+The profile plays one 12-second loop for each hour of Vietnam time. The [Saigon skyline workflow](https://github.com/nhanlt2007/nhanlt2007/actions/workflows/sky.yml) checks at minutes 02, 07, 17, 32 and 47. Each check uses the current time, so a late job jumps straight to the correct hour. Every hour and season has a distinct GIF URL. The directory workflow also refreshes both sections twice daily.
+
+GitHub can delay or skip scheduled runs. A README already open in a tab will keep looping its current GIF until you reload. The [live view](https://nhanlt2007.github.io/nhanlt2007/#saigon) updates at each minute boundary and resyncs when you return to the tab. To recover a stale README immediately, open the workflow above and choose **Run workflow** on main.
 
 ## Project directory
 
@@ -34,12 +36,12 @@ The 3D lab uses `Asia/Ho_Chi_Minh` to position the sun, moon and reflections eac
 
 Snow, a snowman and a Christmas tree appear December 20–30. Fireworks run from December 31 through January 2 and on September 2. The cat and dolphin appear year-round.
 
-## Rebuild all 18 scenes
+## Rebuild all 72 scenes
 
 Run these commands from the repository root with Node.js 22 or newer. Canvas and GIFs share a calendar and renderer. Regenerate the GIFs after changing the artwork.
 
 ```sh
-npm install --no-save --no-package-lock sharp@0.35.5
+npm install --no-save --no-package-lock sharp@0.35.6
 node skyline/render.mjs
 node --test skyline/*.test.mjs
 ```

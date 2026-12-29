@@ -8,11 +8,10 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ['docs/pins.json', 'docs/collection.json', 'docs/directory.mjs', 'docs/themes/**', '.github/build-directory.mjs', 'docs/sky/**', '.github/catalog.py', '.github/workflows/sky.yml']
+    paths: ['skyline/**', 'docs/pins.json', 'docs/collection.json', 'docs/directory.mjs', 'docs/themes/**', '.github/build-directory.mjs', 'docs/sky/**', '.github/catalog.py', '.github/workflows/sky.yml']
   schedule:
-    # Vietnam 05, 07, 10, 15, 17, 19, and midnight for seasonal changes
-    - cron: '2 0,3,8,10,12,17,22 * * *'
-    - cron: '13,33,53 * * * *'
+    # UTC+7 has the same minute boundaries as UTC. Retry after delayed or dropped events.
+    - cron: '2,7,17,32,47 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -37,13 +36,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Network waits must not lock us into the previous hour.
+          snapshot="$RUNNER_TEMP/repos.json"
+          fetched=false
+          if timeout 45s gh api 'users/nhanlt2007/repos?type=owner&per_page=100' --paginate --slurp > "$snapshot"; then
+            fetched=true
+          fi
           scene=$(node --input-type=module -e '
             import { vietnam, sceneAt } from "./docs/sky/calendar.mjs"
             console.log(sceneAt(vietnam()).file)
           ')
           echo "$(TZ=Asia/Ho_Chi_Minh date -Iseconds) → $scene"
-          if gh api 'users/nhanlt2007/repos?type=owner&per_page=100' --paginate --slurp > "$RUNNER_TEMP/repos.json" &&
-            python3 .github/catalog.py "$scene" < "$RUNNER_TEMP/repos.json"; then
+          if "$fetched" && python3 .github/catalog.py "$scene" < "$snapshot"; then
             echo "Public directory checked"
           else
             echo "::warning::Keeping previous directory until GitHub API recovers"

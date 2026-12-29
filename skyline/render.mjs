@@ -1,13 +1,16 @@
-// Run from the repository root with Node 22+ and sharp 0.35.5.
+// Run from the repository root with Node 22+ and sharp 0.35.6.
 import { createRequire } from "node:module";
-import { phases, festivals, sceneAt } from "../docs/sky/calendar.mjs";
+import { existsSync, renameSync } from "node:fs";
+import { hourlyScenes, festivals, sceneAt } from "../docs/sky/calendar.mjs";
 import { createScene, N, W, H, delay } from "../docs/sky/scene.mjs";
 const sharp = createRequire(import.meta.url)("sharp");
 const preview = process.argv.includes("--preview");
 for (const season of Object.keys(festivals)) {
-  for (const [, , , hour] of phases.slice(0, -1)) {
-    const state = { season, minute: hour * 60 };
+  if (process.env.SKY_SEASON && process.env.SKY_SEASON !== season) continue;
+  for (const state of hourlyScenes(season)) {
     const { file } = sceneAt(state);
+    if (process.argv.includes("--missing") && existsSync("docs/sky/" + file))
+      continue;
     const render = createScene(state);
     const frames = [];
     for (let i = 0; i < (preview ? 1 : N); i++) {
@@ -32,10 +35,11 @@ for (const season of Object.keys(festivals)) {
           loop: 0,
           delay: Array(N).fill(delay),
           dither: 0,
-          effort: 4,
+          effort: 1,
           interFrameMaxError: 3,
         })
-        .toFile("docs/sky/" + file);
+        .toFile("docs/sky/.partial-" + file);
+      renameSync("docs/sky/.partial-" + file, "docs/sky/" + file);
       console.log(file, output.size);
     }
   }

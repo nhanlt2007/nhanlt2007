@@ -2,16 +2,15 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sceneAt, festivals, phases } from "../docs/sky/calendar.mjs";
+import { sceneAt, festivals, hourlyScenes } from "../docs/sky/calendar.mjs";
 import { createScene, N, W, H, delay } from "../docs/sky/scene.mjs";
 const sharp = createRequire(import.meta.url)("sharp");
 
-test("all six phases in each season have a looping animation", async () => {
+test("all 24 hours in each season have a looping animation", async () => {
   const files = new Set();
   for (const season of Object.keys(festivals))
-    for (const [, , , hour] of phases) {
-      const { file } = sceneAt({ minute: hour * 60, season });
-      if (files.has(file)) continue;
+    for (const state of hourlyScenes(season)) {
+      const { file } = sceneAt(state);
       files.add(file);
       const image = await sharp(
         readFileSync(new URL("../docs/sky/" + file, import.meta.url)),
@@ -23,7 +22,7 @@ test("all six phases in each season have a looping animation", async () => {
       );
       assert.ok(image.delay.every((d) => d === delay));
     }
-  assert.equal(files.size, 18);
+  assert.equal(files.size, 72);
 });
 test("walking cat and dolphin leave the text readable", () => {
   const render = createScene({ minute: 540, season: "christmas" });

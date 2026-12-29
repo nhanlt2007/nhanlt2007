@@ -1,4 +1,4 @@
-<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Saigon skyline · Explore the time of day and seasonal themes"><img width="100%" src="./docs/sky/christmas-morning.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
+<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Saigon skyline · Hourly on GitHub · Click for live Vietnam time"><img width="100%" src="./docs/sky/christmas-morning-07.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
 
 <p align="center">
   <a href="https://nhanlt2007.github.io/nhanlt2007/projects.html?v=en1"><b>✦ Projects</b></a>　·　<a href="#about-me">About me</a>　·　<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon">Live skyline</a>　·　<a href="https://gist.github.com/nhanlt2007">Gists</a>
@@ -116,6 +116,6 @@ The Digit Atlas map uses t-SNE to project 64 pixel values into 3D. The models us
 
 Data adapted from E. Alpaydin & C. Kaynak, [Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), UCI, 1998 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), via scikit-learn. Tool logos from [Simple Icons](https://simpleicons.org/).
 
-The skyline follows Vietnam time (UTC+7). The language chart uses GitHub Linguist byte counts for original public repositories. Gists are counted separately.
+The skyline follows Vietnam time (UTC+7). GitHub Actions selects an hourly animation. Refresh this profile after a change or open the [live skyline](https://nhanlt2007.github.io/nhanlt2007/#saigon) for minute-by-minute updates. The language chart uses GitHub Linguist byte counts for original public repositories. Gists are counted separately.
 
 </details>

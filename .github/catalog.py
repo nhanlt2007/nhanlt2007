@@ -106,7 +106,7 @@ def gallery(repos, output=None):
 
 def update(scene, repos):
     if not re.fullmatch(
-        r"(?:christmas-|fireworks-)?(?:night|morning|day|afternoon|sunset|dawn)\.gif",
+        r"(?:christmas-|fireworks-)?(?:night|morning|day|afternoon|sunset|dawn)(?:-(?:[01][0-9]|2[0-3]))?\.gif",
         scene,
     ):
         raise ValueError("Unexpected scene")

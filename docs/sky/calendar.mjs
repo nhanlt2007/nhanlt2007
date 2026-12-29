@@ -1,4 +1,5 @@
-// All boundaries are civil hours in Vietnam. GIFs show representative positions.
+// All boundaries are civil hours in Vietnam. Keep the original filenames
+// for the hours already covered by the six representative renders.
 export const phases = [
   [0, "night", "Night", 22],
   [5, "dawn", "Dawn", 6],
@@ -42,10 +43,31 @@ export function sceneAt({ minute, season }) {
     !Object.hasOwn(festivals, season)
   )
     throw new RangeError("Invalid local time or festival");
-  const [, mode, label] = phases.findLast(([hour]) => minute >= hour * 60);
+  const hour = Math.floor(minute / 60);
+  const [, mode, label, representative] = phases.findLast(
+    ([start]) => hour >= start,
+  );
+  const suffix =
+    hour === Math.floor(representative)
+      ? ""
+      : "-" + String(hour).padStart(2, "0");
   return {
     mode,
     label,
-    file: (season === "normal" ? "" : season + "-") + mode + ".gif",
+    file: (season === "normal" ? "" : season + "-") + mode + suffix + ".gif",
   };
+}
+
+// Render each hourly slot once. Keep the original sample minute for legacy assets.
+export function hourlyScenes(season) {
+  return Array.from({ length: 24 }, (_, hour) => {
+    const [, , , representative] = phases.findLast(([start]) => hour >= start);
+    return {
+      season,
+      minute:
+        Math.floor(representative) === hour
+          ? representative * 60
+          : hour * 60 + 30,
+    };
+  });
 }

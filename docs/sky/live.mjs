@@ -1,4 +1,4 @@
-import { vietnam, sceneAt, festivals } from "./calendar.mjs?v=en1";
+import { vietnam, sceneAt, festivals } from "./calendar.mjs?v=hourly1";
 import { createScene, W, H, N, delay } from "./scene.mjs";
 
 const get = (id) => document.getElementById(id);
@@ -81,12 +81,18 @@ new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   animate();
 }).observe(canvas);
-document.addEventListener("visibilitychange", () => {
+// Align the next tick with the wall clock. Re-read it after sleep or tab suspension.
+let tick;
+function syncClock() {
+  clearTimeout(tick);
+  if (document.hidden) return;
   update();
+  tick = setTimeout(syncClock, 60000 - (Date.now() % 60000));
+}
+document.addEventListener("visibilitychange", () => {
+  syncClock();
   animate();
 });
-window.addEventListener("pageshow", update);
-update();
-setInterval(() => {
-  if (!document.hidden) update();
-}, 5000);
+window.addEventListener("pageshow", syncClock);
+window.addEventListener("focus", syncClock);
+syncClock();
