@@ -1,10 +1,41 @@
 [
   {
+    "name": "GhostOS",
+    "language": "Rust",
+    "topics": [
+      "ai-agent",
+      "apfs",
+      "apple-silicon",
+      "cli",
+      "local-ai",
+      "macos",
+      "ollama",
+      "rust"
+    ],
+    "description": "A local Rust agent for macOS with verified APFS checkpoints, Ollama planning and file recovery with ghost rewind.",
+    "pushed_at": "2026-12-30T09:21:15Z"
+  },
+  {
     "name": "velotensor",
     "language": "Python",
     "topics": [],
     "description": "Lazy float64 expression fusion and compressed integer DataFrames in Rust, with Python bindings.",
-    "pushed_at": "2026-12-30T02:55:44Z"
+    "pushed_at": "2026-12-30T08:45:32Z"
+  },
+  {
+    "name": "opensight",
+    "language": "Python",
+    "topics": [
+      "computer-vision",
+      "conformal-prediction",
+      "multi-object-tracking",
+      "open-vocabulary",
+      "pytorch",
+      "rust",
+      "self-supervised-learning"
+    ],
+    "description": "Track real traffic with Rust and Python. Open-vocabulary queries, self-supervised video training and two-second conformal trajectory maps.",
+    "pushed_at": "2026-12-30T08:44:30Z"
   },
   {
     "name": "settlement-liquidity",
@@ -28,42 +59,11 @@
     "pushed_at": "2026-12-30T02:20:41Z"
   },
   {
-    "name": "opensight",
-    "language": "Python",
-    "topics": [
-      "computer-vision",
-      "conformal-prediction",
-      "multi-object-tracking",
-      "open-vocabulary",
-      "pytorch",
-      "rust",
-      "self-supervised-learning"
-    ],
-    "description": "Track real traffic with Rust and Python. Open-vocabulary queries, self-supervised video training and two-second conformal trajectory maps.",
-    "pushed_at": "2026-12-29T17:11:56Z"
-  },
-  {
     "name": "homebrew-tap",
     "language": "Ruby",
     "topics": [],
     "description": "Homebrew formulae for TraceDiff",
     "pushed_at": "2026-12-29T08:54:14Z"
-  },
-  {
-    "name": "GhostOS",
-    "language": "Rust",
-    "topics": [
-      "ai-agent",
-      "apfs",
-      "apple-silicon",
-      "cli",
-      "local-ai",
-      "macos",
-      "ollama",
-      "rust"
-    ],
-    "description": "A local Rust agent for macOS with verified APFS checkpoints, Ollama planning and file recovery with ghost rewind.",
-    "pushed_at": "2026-12-29T02:05:21Z"
   },
   {
     "name": "evidroute",
