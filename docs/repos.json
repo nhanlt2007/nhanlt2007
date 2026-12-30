@@ -1,24 +1,31 @@
 [
   {
+    "name": "neurovm",
+    "language": "Rust",
+    "topics": [],
+    "description": "Verify before you execute. Typed Rust VM with relational loop checks, deterministic fuel metering, MCP, a Cranelift JIT and a zero-dependency interpreter build.",
+    "pushed_at": "2026-12-30T02:37:00Z"
+  },
+  {
     "name": "velotensor",
     "language": "Python",
     "topics": [],
     "description": "Lazy float64 expression fusion and compressed integer DataFrames in Rust, with Python bindings.",
-    "pushed_at": "2026-12-29T17:52:12Z"
+    "pushed_at": "2026-12-30T02:26:45Z"
+  },
+  {
+    "name": "tracediff",
+    "language": "Rust",
+    "topics": [],
+    "description": "Verify what your AI agent actually changed—not what it claims. One offline Rust binary producing deterministic diffs, test/lint receipts, and CI exit codes.",
+    "pushed_at": "2026-12-30T02:20:41Z"
   },
   {
     "name": "settlement-liquidity",
     "language": "HTML",
     "topics": [],
     "description": "Evidence-aware merchant reconciliation and walk-forward liquidity decision experiments on synthetic data",
-    "pushed_at": "2026-12-29T17:43:16Z"
-  },
-  {
-    "name": "neurovm",
-    "language": "Rust",
-    "topics": [],
-    "description": "Verify before you execute. Typed Rust VM with relational loop checks, deterministic fuel metering, MCP, a Cranelift JIT and a zero-dependency interpreter build.",
-    "pushed_at": "2026-12-29T17:16:19Z"
+    "pushed_at": "2026-12-30T02:14:12Z"
   },
   {
     "name": "opensight",
@@ -41,13 +48,6 @@
     "topics": [],
     "description": "Homebrew formulae for TraceDiff",
     "pushed_at": "2026-12-29T08:54:14Z"
-  },
-  {
-    "name": "tracediff",
-    "language": "Rust",
-    "topics": [],
-    "description": "Verify what your AI agent actually changed—not what it claims. One offline Rust binary producing deterministic diffs, test/lint receipts, and CI exit codes.",
-    "pushed_at": "2026-12-29T08:53:48Z"
   },
   {
     "name": "GhostOS",
