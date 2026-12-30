@@ -1,5 +1,19 @@
 [
   {
+    "name": "velotensor",
+    "language": "Python",
+    "topics": [],
+    "description": "Lazy float64 expression fusion and compressed integer DataFrames in Rust, with Python bindings.",
+    "pushed_at": "2026-12-30T02:55:44Z"
+  },
+  {
+    "name": "settlement-liquidity",
+    "language": "HTML",
+    "topics": [],
+    "description": "Evidence-aware merchant reconciliation and walk-forward liquidity decision experiments on synthetic data",
+    "pushed_at": "2026-12-30T02:48:18Z"
+  },
+  {
     "name": "neurovm",
     "language": "Rust",
     "topics": [],
@@ -7,25 +21,11 @@
     "pushed_at": "2026-12-30T02:37:00Z"
   },
   {
-    "name": "velotensor",
-    "language": "Python",
-    "topics": [],
-    "description": "Lazy float64 expression fusion and compressed integer DataFrames in Rust, with Python bindings.",
-    "pushed_at": "2026-12-30T02:26:45Z"
-  },
-  {
     "name": "tracediff",
     "language": "Rust",
     "topics": [],
     "description": "Verify what your AI agent actually changed—not what it claims. One offline Rust binary producing deterministic diffs, test/lint receipts, and CI exit codes.",
     "pushed_at": "2026-12-30T02:20:41Z"
-  },
-  {
-    "name": "settlement-liquidity",
-    "language": "HTML",
-    "topics": [],
-    "description": "Evidence-aware merchant reconciliation and walk-forward liquidity decision experiments on synthetic data",
-    "pushed_at": "2026-12-30T02:14:12Z"
   },
   {
     "name": "opensight",
