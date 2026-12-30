@@ -1,4 +1,4 @@
-<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Saigon skyline · Hourly on GitHub · Click for live Vietnam time"><img width="100%" src="./docs/sky/christmas-afternoon.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
+<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon" title="Saigon skyline · Hourly on GitHub · Click for live Vietnam time"><img width="100%" src="./docs/sky/christmas-sunset-17.gif" alt="Lâm Thành Nhân · AI Engineer · Saigon skyline in local time"></a>
 
 <p align="center">
   <a href="https://nhanlt2007.github.io/nhanlt2007/projects.html?v=en1"><b>✦ Projects</b></a>　·　<a href="#about-me">About me</a>　·　<a href="https://nhanlt2007.github.io/nhanlt2007/#saigon">Live skyline</a>　·　<a href="https://gist.github.com/nhanlt2007">Gists</a>

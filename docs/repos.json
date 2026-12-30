@@ -13,7 +13,7 @@
       "rust"
     ],
     "description": "A local Rust agent for macOS with verified APFS checkpoints, Ollama planning and file recovery with ghost rewind.",
-    "pushed_at": "2026-12-30T09:21:15Z"
+    "pushed_at": "2026-12-30T10:17:18Z"
   },
   {
     "name": "velotensor",
