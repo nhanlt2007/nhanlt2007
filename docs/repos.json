@@ -1,26 +1,10 @@
 [
   {
-    "name": "GhostOS",
+    "name": "neurovm",
     "language": "Rust",
-    "topics": [
-      "ai-agent",
-      "apfs",
-      "apple-silicon",
-      "cli",
-      "local-ai",
-      "macos",
-      "ollama",
-      "rust"
-    ],
-    "description": "A local Rust agent for macOS with verified APFS checkpoints, Ollama planning and file recovery with ghost rewind.",
-    "pushed_at": "2026-12-30T10:17:18Z"
-  },
-  {
-    "name": "velotensor",
-    "language": "Python",
     "topics": [],
-    "description": "Lazy float64 expression fusion and compressed integer DataFrames in Rust, with Python bindings.",
-    "pushed_at": "2026-12-30T08:45:32Z"
+    "description": "Verify before you execute. Typed Rust VM with relational loop checks, deterministic fuel metering, MCP, a Cranelift JIT and a zero-dependency interpreter build.",
+    "pushed_at": "2026-12-31T00:51:46Z"
   },
   {
     "name": "opensight",
@@ -35,7 +19,30 @@
       "self-supervised-learning"
     ],
     "description": "Track real traffic with Rust and Python. Open-vocabulary queries, self-supervised video training and two-second conformal trajectory maps.",
-    "pushed_at": "2026-12-30T08:44:30Z"
+    "pushed_at": "2026-12-31T00:13:17Z"
+  },
+  {
+    "name": "velotensor",
+    "language": "Python",
+    "topics": [],
+    "description": "Lazy float64 expression fusion and compressed integer DataFrames in Rust, with Python bindings.",
+    "pushed_at": "2026-12-31T00:07:19Z"
+  },
+  {
+    "name": "GhostOS",
+    "language": "Rust",
+    "topics": [
+      "ai-agent",
+      "apfs",
+      "apple-silicon",
+      "cli",
+      "local-ai",
+      "macos",
+      "ollama",
+      "rust"
+    ],
+    "description": "A local Rust agent for macOS with verified APFS checkpoints, Ollama planning and file recovery with ghost rewind.",
+    "pushed_at": "2026-12-30T23:41:10Z"
   },
   {
     "name": "settlement-liquidity",
@@ -43,13 +50,6 @@
     "topics": [],
     "description": "Evidence-aware merchant reconciliation and walk-forward liquidity decision experiments on synthetic data",
     "pushed_at": "2026-12-30T02:48:18Z"
-  },
-  {
-    "name": "neurovm",
-    "language": "Rust",
-    "topics": [],
-    "description": "Verify before you execute. Typed Rust VM with relational loop checks, deterministic fuel metering, MCP, a Cranelift JIT and a zero-dependency interpreter build.",
-    "pushed_at": "2026-12-30T02:37:00Z"
   },
   {
     "name": "tracediff",
