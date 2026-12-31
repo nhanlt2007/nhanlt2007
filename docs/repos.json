@@ -1,12 +1,5 @@
 [
   {
-    "name": "neurovm",
-    "language": "Rust",
-    "topics": [],
-    "description": "Verify before you execute. Typed Rust VM with relational loop checks, deterministic fuel metering, MCP, a Cranelift JIT and a zero-dependency interpreter build.",
-    "pushed_at": "2026-12-31T00:51:46Z"
-  },
-  {
     "name": "opensight",
     "language": "Python",
     "topics": [
@@ -19,7 +12,14 @@
       "self-supervised-learning"
     ],
     "description": "Track real traffic with Rust and Python. Open-vocabulary queries, self-supervised video training and two-second conformal trajectory maps.",
-    "pushed_at": "2026-12-31T00:13:17Z"
+    "pushed_at": "2026-12-31T09:22:55Z"
+  },
+  {
+    "name": "neurovm",
+    "language": "Rust",
+    "topics": [],
+    "description": "Verify before you execute. Typed Rust VM with relational loop checks, deterministic fuel metering, MCP, a Cranelift JIT and a zero-dependency interpreter build.",
+    "pushed_at": "2026-12-31T00:51:46Z"
   },
   {
     "name": "velotensor",
