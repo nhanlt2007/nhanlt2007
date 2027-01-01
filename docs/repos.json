@@ -13,7 +13,7 @@
       "rust"
     ],
     "description": "A local Rust agent for macOS with verified APFS checkpoints, Ollama planning and file recovery with ghost rewind.",
-    "pushed_at": "2027-01-01T10:27:17Z"
+    "pushed_at": "2027-01-01T12:00:26Z"
   },
   {
     "name": "opensight",
@@ -28,7 +28,7 @@
       "self-supervised-learning"
     ],
     "description": "Track real traffic with Rust and Python. Open-vocabulary queries, self-supervised video training and two-second conformal trajectory maps.",
-    "pushed_at": "2027-01-01T09:42:39Z"
+    "pushed_at": "2027-01-01T11:53:03Z"
   },
   {
     "name": "llvm-project",
