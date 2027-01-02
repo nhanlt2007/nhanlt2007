@@ -1,12 +1,5 @@
 [
   {
-    "name": "velotensor",
-    "language": "Python",
-    "topics": [],
-    "description": "Lazy float64 expression fusion and compressed integer DataFrames in Rust, with Python bindings.",
-    "pushed_at": "2027-01-02T04:12:40Z"
-  },
-  {
     "name": "GhostOS",
     "language": "Rust",
     "topics": [
@@ -20,7 +13,14 @@
       "rust"
     ],
     "description": "A local Rust agent for macOS with verified APFS checkpoints, Ollama planning and file recovery with ghost rewind.",
-    "pushed_at": "2027-01-02T04:07:24Z"
+    "pushed_at": "2027-01-02T11:13:06Z"
+  },
+  {
+    "name": "velotensor",
+    "language": "Python",
+    "topics": [],
+    "description": "Lazy float64 expression fusion and compressed integer DataFrames in Rust, with Python bindings.",
+    "pushed_at": "2027-01-02T04:12:40Z"
   },
   {
     "name": "neurovm",
