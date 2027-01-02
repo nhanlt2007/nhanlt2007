@@ -1,18 +1,10 @@
 [
   {
-    "name": "opensight",
+    "name": "velotensor",
     "language": "Python",
-    "topics": [
-      "computer-vision",
-      "conformal-prediction",
-      "multi-object-tracking",
-      "open-vocabulary",
-      "pytorch",
-      "rust",
-      "self-supervised-learning"
-    ],
-    "description": "Track real traffic with Rust and Python. Open-vocabulary queries, self-supervised video training and two-second conformal trajectory maps.",
-    "pushed_at": "2027-01-01T18:40:24Z"
+    "topics": [],
+    "description": "Lazy float64 expression fusion and compressed integer DataFrames in Rust, with Python bindings.",
+    "pushed_at": "2027-01-02T04:12:40Z"
   },
   {
     "name": "GhostOS",
@@ -28,14 +20,29 @@
       "rust"
     ],
     "description": "A local Rust agent for macOS with verified APFS checkpoints, Ollama planning and file recovery with ghost rewind.",
-    "pushed_at": "2027-01-01T18:27:17Z"
+    "pushed_at": "2027-01-02T04:07:24Z"
   },
   {
     "name": "neurovm",
     "language": "Rust",
     "topics": [],
     "description": "Verify before you execute. Typed Rust VM with relational loop checks, deterministic fuel metering, MCP, a Cranelift JIT and a zero-dependency interpreter build.",
-    "pushed_at": "2027-01-01T18:23:56Z"
+    "pushed_at": "2027-01-02T03:59:39Z"
+  },
+  {
+    "name": "opensight",
+    "language": "Python",
+    "topics": [
+      "computer-vision",
+      "conformal-prediction",
+      "multi-object-tracking",
+      "open-vocabulary",
+      "pytorch",
+      "rust",
+      "self-supervised-learning"
+    ],
+    "description": "Track real traffic with Rust and Python. Open-vocabulary queries, self-supervised video training and two-second conformal trajectory maps.",
+    "pushed_at": "2027-01-01T18:40:24Z"
   },
   {
     "name": "llvm-project",
@@ -50,13 +57,6 @@
     "topics": [],
     "description": "A computer algebra system written in pure Python",
     "pushed_at": "2027-01-01T04:34:53Z"
-  },
-  {
-    "name": "velotensor",
-    "language": "Python",
-    "topics": [],
-    "description": "Lazy float64 expression fusion and compressed integer DataFrames in Rust, with Python bindings.",
-    "pushed_at": "2026-12-31T00:07:19Z"
   },
   {
     "name": "settlement-liquidity",
